@@ -15,16 +15,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  yayin:
+  derle:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+  # Ayrı iş: paket, yayın başlamadan önce GitHub'a tam kaydedilmiş olur
+  yayin:
+    needs: derle
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
       - id: pages
         uses: actions/deploy-pages@v4
