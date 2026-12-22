@@ -9,6 +9,7 @@ const DIST_DIR = path.join(ROOT, 'dist');
 const ASSETS_DIR = path.join(ROOT, 'assets');
 
 const tr = require('./src/i18n/tr');
+const en = require('./src/i18n/en');
 const renderHomePage = require('./src/pages/home');
 const renderCardiologyPage = require('./src/pages/cardiology');
 const renderContactPage = require('./src/pages/contact');
@@ -49,14 +50,22 @@ function build() {
   copyDirRecursive(ASSETS_DIR, path.join(DIST_DIR, 'assets'));
 
   // 1. Aşama: Türkçe ana sayfa
-  writePage('index.html', renderHomePage({ t: tr, basePath: '' }));
+  writePage('index.html', renderHomePage({ t: tr, basePath: '', langSwitchHref: 'en/' }));
 
-  // 2. Aşama: Kardiyoloji, İletişim ve 404
-  writePage('kardiyoloji/index.html', renderCardiologyPage({ t: tr, basePath: '../' }));
-  writePage('iletisim/index.html', renderContactPage({ t: tr, basePath: '../' }));
-  writePage('404.html', renderNotFoundPage({ t: tr, basePath: '' }));
+  // 2. Aşama: Kardiyoloji, İletişim ve 404 (TR)
+  writePage('kardiyoloji/index.html', renderCardiologyPage({ t: tr, basePath: '../', langSwitchHref: '../en/cardiology/' }));
+  writePage('iletisim/index.html', renderContactPage({ t: tr, basePath: '../', langSwitchHref: '../en/contact/' }));
+  writePage('404.html', renderNotFoundPage({ t: tr, basePath: '', langSwitchHref: 'en/404.html', isRoot404: true }));
 
-  console.log('Derleme tamamlandı: dist/index.html, dist/kardiyoloji/index.html, dist/iletisim/index.html, dist/404.html');
+  // 3. Aşama: İngilizce sürüm (/en/, /en/cardiology/, /en/contact/, /en/404.html)
+  writePage('en/index.html', renderHomePage({ t: en, basePath: '../', langSwitchHref: '../' }));
+  writePage('en/cardiology/index.html', renderCardiologyPage({ t: en, basePath: '../../', langSwitchHref: '../../kardiyoloji/' }));
+  writePage('en/contact/index.html', renderContactPage({ t: en, basePath: '../../', langSwitchHref: '../../iletisim/' }));
+  writePage('en/404.html', renderNotFoundPage({ t: en, basePath: '../', langSwitchHref: '../404.html', isRoot404: false }));
+
+  console.log(
+    'Derleme tamamlandı: TR (index.html, kardiyoloji/, iletisim/, 404.html) ve EN (en/, en/cardiology/, en/contact/, en/404.html)'
+  );
 }
 
 build();

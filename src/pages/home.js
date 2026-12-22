@@ -71,7 +71,8 @@ function renderFloorPanel({ code, panel, t, basePath }) {
 </div>`;
 }
 
-function renderHomePage({ t, basePath = '' }) {
+function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
+  const linkOpts = { isHome: true, homeHref: t.site.homeHref };
   const assetPrefix = basePath || './';
   const importMap = `  <script type="importmap">
   {
@@ -120,11 +121,11 @@ function renderHomePage({ t, basePath = '' }) {
     .map(
       (row) => `<tr data-floor="${escapeHtml(row.floor)}">
               <td class="cell-dept">${escapeHtml(row.dept)}</td>
-              <td class="cell-room">${floorBadge(row.floor)}<span class="mono-text">Oda ${escapeHtml(row.room)}</span></td>
+              <td class="cell-room">${floorBadge(row.floor)}<span class="mono-text">${escapeHtml(t.site.roomPrefix)} ${escapeHtml(row.room)}</span></td>
               <td class="cell-doc">${escapeHtml(row.doctor)}</td>
               <td class="cell-hours">${escapeHtml(row.hours)}</td>
               <td class="cell-slot">${escapeHtml(row.slot)}</td>
-              <td class="cell-act"><a class="row-link" href="${escapeHtml(resolveHref(row.href, basePath))}">${escapeHtml(t.today.actionLabel)}</a></td>
+              <td class="cell-act"><a class="row-link" href="${escapeHtml(resolveHref(row.href, basePath, linkOpts))}">${escapeHtml(t.today.actionLabel)}</a></td>
             </tr>`
     )
     .join('\n            ');
@@ -212,7 +213,7 @@ function renderHomePage({ t, basePath = '' }) {
           </div>
           <div class="doctor-room">
             ${floorBadge(doc.floor)}
-            <span class="mono-text">Oda ${escapeHtml(doc.room)}</span>
+            <span class="mono-text">${escapeHtml(t.site.roomPrefix)} ${escapeHtml(doc.room)}</span>
           </div>
           <div class="doctor-days">
             <span class="doctor-days-label">${escapeHtml(t.doctors.daysLabel)}</span>
@@ -221,7 +222,7 @@ function renderHomePage({ t, basePath = '' }) {
             </div>
           </div>
           <div class="doctor-action">
-            <a class="row-link row-link--lg" href="${escapeHtml(resolveHref(doc.href || t.doctors.actionHref, basePath))}">${escapeHtml(t.doctors.actionLabel)}</a>
+            <a class="row-link row-link--lg" href="${escapeHtml(resolveHref(doc.href || t.doctors.actionHref, basePath, linkOpts))}">${escapeHtml(t.doctors.actionLabel)}</a>
           </div>
         </li>`;
     })
@@ -586,9 +587,9 @@ function renderHomePage({ t, basePath = '' }) {
     basePath,
     styles: ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css', 'styles/home.css'],
     extraHead: importMap,
-    headerHtml: siteHeader({ t, basePath }),
+    headerHtml: siteHeader({ t, basePath, isHome: true, langSwitchHref }),
     mainHtml,
-    footerHtml: siteFooter({ t, basePath }),
+    footerHtml: siteFooter({ t, basePath, isHome: true }),
     scripts: ['scripts/site.js'],
     dataBina3d: 'scripts/bina3d.js',
   });

@@ -9,6 +9,7 @@ function pageLayout({
   basePath = '',
   bodyClass = '',
   styles = ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css'],
+  headPrefix = '',
   extraHead = '',
   headerHtml = '',
   mainHtml = '',
@@ -30,6 +31,8 @@ function pageLayout({
     })
     .join('\n');
 
+  const prefixBlock = headPrefix ? `${headPrefix}\n` : '';
+
   return `<!DOCTYPE html>
 <html lang="${escapeHtml(lang)}">
 <head>
@@ -38,7 +41,7 @@ function pageLayout({
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="data:,">
-${styleLinks}
+${prefixBlock}${styleLinks}
 ${extraHead}
 </head>
 <body${bodyClass ? ` class="${escapeHtml(bodyClass)}"` : ''}>

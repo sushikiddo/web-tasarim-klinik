@@ -12,7 +12,7 @@ const siteHeader = require('../components/header');
 const siteFooter = require('../components/footer');
 const pageLayout = require('../components/layout');
 
-function renderCardiologyPage({ t, basePath = '../' }) {
+function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
   const c = t.cardiology;
   const v = t.formValidation;
 
@@ -417,9 +417,9 @@ function renderCardiologyPage({ t, basePath = '../' }) {
     basePath,
     bodyClass: 'inner-page',
     styles: ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css', 'styles/inner.css'],
-    headerHtml: siteHeader({ t, basePath, activeNav: 'bolumler' }),
+    headerHtml: siteHeader({ t, basePath, activeNav: 'bolumler', isHome: false, langSwitchHref }),
     mainHtml,
-    footerHtml: siteFooter({ t, basePath }),
+    footerHtml: siteFooter({ t, basePath, isHome: false }),
     scripts: ['scripts/site.js'],
   });
 }

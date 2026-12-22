@@ -1,11 +1,33 @@
 'use strict';
 
-const { escapeHtml, resolveHref } = require('./html');
+const { escapeHtml, resolveHref, resolveBrandHref } = require('./html');
 const { logoMark, icon } = require('./icons');
 const button = require('./button');
 const floorBadge = require('./floorBadge');
 
-function siteHeader({ t, basePath = '', activeNav = null }) {
+function renderLangSwitch({ t, langSwitchHref, className = '' }) {
+  const ls = t.header.langSwitch;
+  const isTr = t.lang === 'tr';
+  const classes = ['lang-switch', className].filter(Boolean).join(' ');
+
+  const trItem = isTr
+    ? '<span class="lang-switch__item is-active" aria-current="true">TR</span>'
+    : `<a class="lang-switch__item" href="${escapeHtml(langSwitchHref)}" lang="tr" hreflang="tr" aria-label="${escapeHtml(ls.switchToTr)}">TR</a>`;
+
+  const enItem = isTr
+    ? `<a class="lang-switch__item" href="${escapeHtml(langSwitchHref)}" lang="en" hreflang="en" aria-label="${escapeHtml(ls.switchToEn)}">EN</a>`
+    : '<span class="lang-switch__item is-active" aria-current="true">EN</span>';
+
+  return `<div class="${escapeHtml(classes)}" role="group" aria-label="${escapeHtml(ls.ariaLabel)}">
+        ${trItem}
+        <span class="lang-switch__sep" aria-hidden="true">/</span>
+        ${enItem}
+      </div>`;
+}
+
+function siteHeader({ t, basePath = '', activeNav = null, isHome = false, langSwitchHref = '' }) {
+  const linkOpts = { isHome, homeHref: t.site.homeHref };
+
   const navHtml = t.header.navItems
     .map((item) => {
       const isActive = activeNav === item.slug;
@@ -23,7 +45,7 @@ function siteHeader({ t, basePath = '', activeNav = null }) {
           </button>
         </div>`;
       }
-      const href = resolveHref(item.href, basePath);
+      const href = resolveHref(item.href, basePath, linkOpts);
       return `<div class="nav-item">
         <a class="nav-link${activeClass}" href="${escapeHtml(href)}"${isActive ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>
       </div>`;
@@ -35,7 +57,7 @@ function siteHeader({ t, basePath = '', activeNav = null }) {
       const floor = t.floors[col.code];
       const itemsHtml = col.items
         .map((it) => {
-          const href = resolveHref(it.href, basePath);
+          const href = resolveHref(it.href, basePath, linkOpts);
           const hlClass = it.highlight ? ' is-highlight' : '';
           return `<li>
             <a class="mega-item${hlClass}" href="${escapeHtml(href)}" data-dropdown-close>
@@ -61,14 +83,14 @@ function siteHeader({ t, basePath = '', activeNav = null }) {
 
   const mobileLinksHtml = t.header.navItems
     .map((item) => {
-      const href = resolveHref(item.href, basePath);
+      const href = resolveHref(item.href, basePath, linkOpts);
       const isActive = activeNav === item.slug;
       const mainLink = `<a href="${escapeHtml(href)}"${isActive ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`;
       if (item.hasDropdown && t.header.mobileSubLinks && t.header.mobileSubLinks.length > 0) {
         const subLinks = t.header.mobileSubLinks
           .map(
             (sub) =>
-              `<a class="mobile-menu-sub" href="${escapeHtml(resolveHref(sub.href, basePath))}">${escapeHtml(sub.label)}</a>`
+              `<a class="mobile-menu-sub" href="${escapeHtml(resolveHref(sub.href, basePath, linkOpts))}">${escapeHtml(sub.label)}</a>`
           )
           .join('\n          ');
         return `${mainLink}\n          ${subLinks}`;
@@ -77,7 +99,19 @@ function siteHeader({ t, basePath = '', activeNav = null }) {
     })
     .join('\n          ');
 
-  const brandHref = basePath ? `${basePath}index.html` : './';
+  const brandHref = resolveBrandHref(t.site.homeHref, basePath, { isHome });
+  const ctaResolvedHref = resolveHref(t.header.ctaHref, basePath, linkOpts);
+  const allLinkResolvedHref = resolveHref(t.header.dropdown.allLinkHref, basePath, linkOpts);
+  const otherLang = t.lang === 'tr' ? 'en' : 'tr';
+  const mobileLangHtml = langSwitchHref
+    ? `<a class="mobile-menu-lang" href="${escapeHtml(langSwitchHref)}" lang="${otherLang}" hreflang="${otherLang}">${escapeHtml(t.header.langSwitch.mobileSwitchText)}</a>`
+    : '';
+  const desktopLangHtml = langSwitchHref
+    ? renderLangSwitch({ t, langSwitchHref })
+    : '';
+  const mobileBarLangHtml = langSwitchHref
+    ? renderLangSwitch({ t, langSwitchHref, className: 'lang-switch--mobile' })
+    : '';
 
   return `<header class="site-header">
   <div class="container header-inner">
@@ -95,29 +129,32 @@ function siteHeader({ t, basePath = '', activeNav = null }) {
         ${icon('phone', { size: 15, strokeWidth: 1.5 })}
         <span>${escapeHtml(t.site.phone)}</span>
       </a>
+      ${desktopLangHtml}
       ${button({
         variant: 'primary',
         label: t.header.ctaLabel,
-        href: t.header.ctaHref,
-        basePath,
+        href: ctaResolvedHref,
         className: 'btn--header',
       })}
     </div>
 
-    <details class="mobile-menu">
-      <summary class="mobile-menu-summary">${escapeHtml(t.header.mobileMenuLabel)}</summary>
-      <nav class="mobile-menu-nav" aria-label="${escapeHtml(t.header.mobileNavLabel)}">
-        ${mobileLinksHtml}
-        <a class="mobile-menu-phone" href="${escapeHtml(t.site.phoneHref)}">${escapeHtml(t.site.phone)}</a>
-        ${button({
-          variant: 'primary',
-          label: t.header.ctaLabel,
-          href: t.header.ctaHref,
-          basePath,
-          className: 'mobile-menu-cta',
-        })}
-      </nav>
-    </details>
+    <div class="mobile-header-tools">
+      ${mobileBarLangHtml}
+      <details class="mobile-menu">
+        <summary class="mobile-menu-summary">${escapeHtml(t.header.mobileMenuLabel)}</summary>
+        <nav class="mobile-menu-nav" aria-label="${escapeHtml(t.header.mobileNavLabel)}">
+          ${mobileLinksHtml}
+          ${mobileLangHtml}
+          <a class="mobile-menu-phone" href="${escapeHtml(t.site.phoneHref)}">${escapeHtml(t.site.phone)}</a>
+          ${button({
+            variant: 'primary',
+            label: t.header.ctaLabel,
+            href: ctaResolvedHref,
+            className: 'mobile-menu-cta',
+          })}
+        </nav>
+      </details>
+    </div>
   </div>
 
   <!-- Bölümler açılır menüsü (web-comp-02_menu_acik) -->
@@ -128,7 +165,7 @@ function siteHeader({ t, basePath = '', activeNav = null }) {
           ${dropdownColsHtml}
         </div>
         <div class="mega-foot">
-          <a class="mega-foot__link" href="${escapeHtml(resolveHref(t.header.dropdown.allLinkHref, basePath))}" data-dropdown-close>${escapeHtml(t.header.dropdown.allLinkLabel)}</a>
+          <a class="mega-foot__link" href="${escapeHtml(allLinkResolvedHref)}" data-dropdown-close>${escapeHtml(t.header.dropdown.allLinkLabel)}</a>
           <span class="mega-foot__note">${escapeHtml(t.header.dropdown.elevatorNote)}</span>
         </div>
       </div>

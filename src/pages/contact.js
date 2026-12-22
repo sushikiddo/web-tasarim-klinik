@@ -12,7 +12,7 @@ const siteHeader = require('../components/header');
 const siteFooter = require('../components/footer');
 const pageLayout = require('../components/layout');
 
-function renderContactPage({ t, basePath = '../' }) {
+function renderContactPage({ t, basePath = '../', langSwitchHref = '' }) {
   const cp = t.contactPage;
   const v = t.formValidation;
 
@@ -267,9 +267,9 @@ function renderContactPage({ t, basePath = '../' }) {
     basePath,
     bodyClass: 'inner-page',
     styles: ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css', 'styles/inner.css'],
-    headerHtml: siteHeader({ t, basePath, activeNav: 'iletisim' }),
+    headerHtml: siteHeader({ t, basePath, activeNav: 'iletisim', isHome: false, langSwitchHref }),
     mainHtml,
-    footerHtml: siteFooter({ t, basePath }),
+    footerHtml: siteFooter({ t, basePath, isHome: false }),
     scripts: ['scripts/site.js'],
   });
 }

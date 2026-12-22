@@ -1,16 +1,17 @@
 'use strict';
 
-const { escapeHtml, resolveHref } = require('./html');
+const { escapeHtml, resolveHref, resolveBrandHref } = require('./html');
 const { logoMark } = require('./icons');
 
-function siteFooter({ t, basePath = '' }) {
-  const brandHref = basePath ? `${basePath}index.html` : './';
+function siteFooter({ t, basePath = '', isHome = false }) {
+  const linkOpts = { isHome, homeHref: t.site.homeHref };
+  const brandHref = resolveBrandHref(t.site.homeHref, basePath, { isHome });
 
   const colsHtml = t.footer.columns
     .map((col, idx) => {
       const linksHtml = col.links
         .map((link) => {
-          const href = resolveHref(link.href, basePath);
+          const href = resolveHref(link.href, basePath, linkOpts);
           return `<li><a href="${escapeHtml(href)}">${escapeHtml(link.label)}</a></li>`;
         })
         .join('\n          ');

@@ -653,6 +653,68 @@
   display: none;
 }
 
+.mobile-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0 4px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-btn);
+  background-color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.lang-switch--mobile {
+  min-height: 44px;
+  height: 44px;
+}
+
+.lang-switch__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: var(--r-paper);
+  color: var(--ink-secondary);
+}
+
+.lang-switch--mobile .lang-switch__item {
+  min-width: 32px;
+  height: 34px;
+}
+
+a.lang-switch__item:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lang-switch__item.is-active {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.lang-switch__sep {
+  color: var(--ink-subtle);
+  font-weight: 400;
+  padding: 0 1px;
+  user-select: none;
+}
+
 .mobile-menu {
   position: relative;
 }
@@ -716,9 +778,19 @@
   font-size: 12.5px;
 }
 
+.mobile-menu-lang {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background-color: var(--bg);
+}
+
 .mobile-menu-cta {
   margin: 10px 16px 6px;
   padding: 10px 14px;
+}
+
+.mobile-menu-nav a.mobile-menu-cta {
+  color: var(--paper);
 }
 
 .mega-menu-shell {
@@ -726,6 +798,7 @@
 }
 
 @media (min-width: 960px) {
+  .mobile-header-tools,
   .mobile-menu {
     display: none;
   }
@@ -815,7 +888,7 @@
 
   .btn--header {
     min-height: 40px;
-    width: 136px;
+    min-width: 136px;
     height: 40px;
     padding: 0 16px;
     font-size: 13.5px;
@@ -952,15 +1025,25 @@
 
 @media (min-width: 1120px) {
   .main-nav {
-    gap: 28px;
+    gap: 22px;
   }
 
   .header-actions {
-    gap: 24px;
+    gap: 16px;
   }
 
   .header-phone {
     display: inline-flex;
+  }
+}
+
+@media (min-width: 1280px) {
+  .main-nav {
+    gap: 28px;
+  }
+
+  .header-actions {
+    gap: 20px;
   }
 }
 

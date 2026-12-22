@@ -8,13 +8,128 @@ const siteHeader = require('../components/header');
 const siteFooter = require('../components/footer');
 const pageLayout = require('../components/layout');
 
-function renderNotFoundPage({ t, basePath = '' }) {
+const NOT_FOUND_STYLES = [
+  'assets/fonts/fonts.css',
+  'styles/tokens.css',
+  'styles/base.css',
+  'styles/components.css',
+  'styles/inner.css',
+];
+
+function buildNotFoundAssetLoader({ basePath, isRoot404 }) {
+  const stylesJson = JSON.stringify(NOT_FOUND_STYLES);
+  const noscriptLinks = NOT_FOUND_STYLES
+    .map((href) => `    <link rel="stylesheet" href="${escapeHtml(`${basePath}${href}`)}">`)
+    .join('\n');
+
+  if (isRoot404) {
+    return `  <script>
+    (function () {
+      var styles = ${stylesJson};
+      var scriptSrc = 'scripts/site.js';
+      var isFile = window.location.protocol === 'file:';
+      var path = window.location.pathname || '/';
+      var isDirect = isFile || /\\/404\\.html$/i.test(path);
+      var root = '';
+
+      if (!isDirect) {
+        var segs = path.split('/').filter(Boolean);
+        var isGhPages = /\\.github\\.io$/i.test(window.location.hostname);
+        var known = { en: 1, kardiyoloji: 1, iletisim: 1, assets: 1, styles: 1, scripts: 1 };
+        root = isGhPages && segs.length >= 2 && !known[segs[0]] ? '/' + segs[0] + '/' : '/';
+        var rest = path.slice(root.length);
+        if (/^en(\\/|$)/i.test(rest)) {
+          window.location.replace(root + 'en/404.html');
+          return;
+        }
+        var base = document.createElement('base');
+        base.href = root;
+        document.head.appendChild(base);
+      }
+
+      function appendAssets(prefix, withFallback) {
+        var head = document.head;
+        var fellBack = false;
+        styles.forEach(function (href, idx) {
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = prefix + href;
+          if (withFallback && idx === 0) {
+            link.onerror = function () {
+              if (fellBack) return;
+              fellBack = true;
+              var baseEl = document.querySelector('base');
+              if (baseEl) baseEl.href = '/';
+              document.querySelectorAll('link[data-nf-asset], script[data-nf-asset]').forEach(function (n) {
+                n.remove();
+              });
+              appendAssets('/', false);
+            };
+          }
+          link.setAttribute('data-nf-asset', '1');
+          head.appendChild(link);
+        });
+        var sc = document.createElement('script');
+        sc.src = prefix + scriptSrc;
+        sc.defer = true;
+        sc.setAttribute('data-nf-asset', '1');
+        head.appendChild(sc);
+      }
+
+      appendAssets(isDirect ? '' : root, !isDirect && root !== '/');
+    })();
+  </script>
+  <noscript>
+${noscriptLinks}
+  </noscript>`;
+  }
+
+  return `  <script>
+    (function () {
+      var styles = ${stylesJson};
+      var scriptSrc = 'scripts/site.js';
+      var isFile = window.location.protocol === 'file:';
+      var path = window.location.pathname || '/';
+      var isDirect = isFile || /\\/404\\.html$/i.test(path);
+      var prefix = '../';
+
+      if (!isDirect) {
+        var idx = path.toLowerCase().indexOf('/en/');
+        if (idx !== -1) {
+          var root = path.slice(0, idx + 1);
+          var base = document.createElement('base');
+          base.href = root + 'en/';
+          document.head.appendChild(base);
+          prefix = root;
+        }
+      }
+
+      var head = document.head;
+      styles.forEach(function (href) {
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = prefix + href;
+        head.appendChild(link);
+      });
+      var sc = document.createElement('script');
+      sc.src = prefix + scriptSrc;
+      sc.defer = true;
+      head.appendChild(sc);
+    })();
+  </script>
+  <noscript>
+${noscriptLinks}
+  </noscript>`;
+}
+
+function renderNotFoundPage({ t, basePath = '', langSwitchHref = '', isRoot404 = false }) {
   const nf = t.notFound;
+  const linkOpts = { isHome: false, homeHref: t.site.homeHref };
 
   const quickLinksHtml = nf.quickLinks
     .map(
       (link) => `<li>
-          <a href="${escapeHtml(resolveHref(link.href, basePath))}">
+          <a href="${escapeHtml(resolveHref(link.href, basePath, linkOpts))}">
             <span class="notfound-link__left">
               ${floorBadge(link.code)}
               <span class="notfound-link__label">${escapeHtml(link.label)}</span>
@@ -47,14 +162,12 @@ function renderNotFoundPage({ t, basePath = '' }) {
             ${button({
               variant: 'primary',
               label: nf.primaryCta.label,
-              href: nf.primaryCta.href,
-              basePath,
+              href: resolveHref(nf.primaryCta.href, basePath, linkOpts),
             })}
             ${button({
               variant: 'secondary',
               label: nf.secondaryCta.label,
-              href: nf.secondaryCta.href,
-              basePath,
+              href: resolveHref(nf.secondaryCta.href, basePath, linkOpts),
             })}
           </div>
 
@@ -75,11 +188,12 @@ function renderNotFoundPage({ t, basePath = '' }) {
     description: t.meta.notFoundDescription,
     basePath,
     bodyClass: 'inner-page',
-    styles: ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css', 'styles/inner.css'],
-    headerHtml: siteHeader({ t, basePath, activeNav: null }),
+    styles: [],
+    headPrefix: buildNotFoundAssetLoader({ basePath, isRoot404 }),
+    headerHtml: siteHeader({ t, basePath, activeNav: null, isHome: false, langSwitchHref }),
     mainHtml,
-    footerHtml: siteFooter({ t, basePath }),
-    scripts: ['scripts/site.js'],
+    footerHtml: siteFooter({ t, basePath, isHome: false }),
+    scripts: [],
   });
 }
 

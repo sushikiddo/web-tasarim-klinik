@@ -11,6 +11,8 @@ module.exports = {
     address: 'Şirinyalı Mah. Lara Cad. No: 142, Muratpaşa / Antalya',
     addressShort: 'Lara Cad. No: 142, Muratpaşa / Antalya',
     emergencyNote: "Acil durumda 112'yi arayın; kliniğimizde acil servis yoktur.",
+    roomPrefix: 'Oda',
+    homeHref: 'index.html',
   },
   meta: {
     homeTitle: 'Akıllı Klinik — Muratpaşa / Antalya',
@@ -57,6 +59,12 @@ module.exports = {
     navLabel: 'Ana menü',
     mobileMenuLabel: 'Menü',
     mobileNavLabel: 'Mobil menü',
+    langSwitch: {
+      ariaLabel: 'Dil seçimi',
+      switchToTr: 'Türkçe sürüme geç',
+      switchToEn: 'İngilizce sürüme geç',
+      mobileSwitchText: 'English (EN)',
+    },
     ctaLabel: 'Randevu Al',
     ctaHref: 'kardiyoloji/#randevu',
     navItems: [

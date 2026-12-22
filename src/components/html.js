@@ -9,7 +9,7 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function resolveHref(href, basePath = '') {
+function resolveHref(href, basePath = '', { isHome = false, homeHref = 'index.html' } = {}) {
   if (!href) return '#';
   if (
     href.startsWith('#') ||
@@ -20,10 +20,21 @@ function resolveHref(href, basePath = '') {
   ) {
     return href;
   }
-  if (!basePath && href.startsWith('index.html#')) {
-    return href.slice('index.html'.length);
+  if (isHome && href.startsWith(`${homeHref}#`)) {
+    return href.slice(homeHref.length);
+  }
+  if (href.startsWith('en/') && basePath === '../') {
+    return href.slice('en/'.length);
+  }
+  if (href.startsWith('en/') && basePath === '../../') {
+    return `../${href.slice('en/'.length)}`;
   }
   return `${basePath}${href}`;
+}
+
+function resolveBrandHref(homeHref = 'index.html', basePath = '', { isHome = false } = {}) {
+  if (isHome) return './';
+  return resolveHref(homeHref, basePath, { isHome: false, homeHref });
 }
 
 function renderAttrs(attrs = {}) {
@@ -36,5 +47,6 @@ function renderAttrs(attrs = {}) {
 module.exports = {
   escapeHtml,
   resolveHref,
+  resolveBrandHref,
   renderAttrs,
 };

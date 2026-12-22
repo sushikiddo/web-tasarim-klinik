@@ -864,7 +864,7 @@
 
 .btn--lab {
   margin-top: 12px;
-  width: 162px;
+  min-width: 162px;
   height: 48px;
   font-size: 14px;
 }
@@ -1204,7 +1204,7 @@
 
   .btn--hero {
     flex: 0 0 auto;
-    width: 162px;
+    min-width: 162px;
   }
 
   .lab-sheet {

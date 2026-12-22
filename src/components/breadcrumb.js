@@ -3,7 +3,7 @@
 const { escapeHtml, resolveHref } = require('./html');
 
 // İç sayfaların üstünde tek satır ekmek kırıntısı (web.js drawBreadcrumb)
-function breadcrumb(items, { basePath = '', ariaLabel = 'Sayfa konumu' } = {}) {
+function breadcrumb(items, { basePath = '', ariaLabel = '' } = {}) {
   const listHtml = items
     .map((item, idx) => {
       const isLast = idx === items.length - 1;
