@@ -1,4 +1,405 @@
 /* =========================================================================
+   01b. Mobil ana ekran üstü ve alt sekme çubuğu (mobil-ekran1.jpg, < 768 px)
+   ========================================================================= */
+body.home-page {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+.mobile-home-top > .container {
+  padding-top: 10px;
+  padding-bottom: 24px;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center bottom / calc(100% - 2 * var(--gutter-x)) 1px no-repeat;
+}
+
+.m-ticket {
+  position: relative;
+  background-color: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-paper);
+}
+
+.m-ticket__upper {
+  padding: 10px 16px 12px;
+}
+
+.m-ticket__eyebrow-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-ticket__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+}
+
+.m-ticket__queue {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.m-ticket__datetime {
+  margin-top: 4px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-ticket__date {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.m-ticket__time {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.m-ticket__doctor {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.m-ticket__room-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.m-ticket__room {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-ticket__room-code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.m-ticket__desk {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+
+.m-ticket__prep {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+
+.m-ticket__tear {
+  position: relative;
+  height: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.m-ticket__tear-line {
+  display: block;
+  width: 100%;
+  margin-inline: 10px;
+  border-top: 1px dashed var(--line-dark);
+}
+
+.m-ticket__tear::before,
+.m-ticket__tear::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 14px;
+  transform: translateY(-50%);
+  background-color: var(--bg);
+  border: 1px solid var(--line-strong);
+}
+
+.m-ticket__tear::before {
+  left: -1px;
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
+}
+
+.m-ticket__tear::after {
+  right: -1px;
+  border-right: 0;
+  border-radius: 7px 0 0 7px;
+}
+
+.m-ticket__lower {
+  padding: 8px 14px 14px;
+  display: grid;
+  grid-template-columns: minmax(136px, 165px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.m-ticket__plan {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 640;
+  border: 1px solid var(--line);
+  border-radius: var(--r-paper);
+  background-color: var(--paper);
+  overflow: hidden;
+  align-self: center;
+}
+
+.m-ticket__plan img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.m-ticket__route {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.m-ticket__plan-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+}
+
+.m-ticket__plan-dist {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.m-ticket__plan-guide {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+
+.m-ticket__link {
+  display: inline-flex;
+  align-items: flex-end;
+  min-height: 44px;
+  padding-bottom: 2px;
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.m-ticket__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.m-home-actions {
+  margin-top: 14px;
+}
+
+.m-action-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.m-action-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.m-action-list li:last-child {
+  border-bottom-color: var(--line-strong);
+}
+
+.m-action-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--ink);
+}
+
+.m-action-row:hover {
+  background-color: var(--paper);
+}
+
+.m-action-row__icon {
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+.m-action-row__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.m-action-row__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.m-action-row__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--ink-secondary);
+}
+
+.m-action-row__chevron {
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.m-home-result {
+  margin-top: 16px;
+}
+
+.m-result-card {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  background-color: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-paper);
+}
+
+.m-result-card:hover {
+  border-color: var(--ink);
+}
+
+.m-result-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.m-result-card__title {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.m-result-card__meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+
+.m-result-card__action {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mobile-tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background-color: var(--bg);
+  border-top: 1px solid var(--line-strong);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body.is-menu-open .mobile-tab-bar {
+  visibility: hidden;
+}
+
+.mobile-tab-bar__inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mobile-tab-bar__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 60px;
+  padding: 8px 4px;
+  color: var(--ink-secondary);
+}
+
+.mobile-tab-bar__item.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.mobile-tab-bar__item.is-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 36px;
+  height: 2px;
+  transform: translateX(-50%);
+  background-color: var(--ink);
+}
+
+.mobile-tab-bar__label {
+  font-size: 12px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+/* =========================================================================
    02. Giriş (Hero + 3B Bina Kesiti) — Mobile First
    ========================================================================= */
 .hero > .container {
@@ -235,8 +636,11 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 0 0 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
@@ -485,6 +889,9 @@
 }
 
 .floor-panel__reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border: 0;
   padding: 0;
   background: transparent;
@@ -1119,6 +1526,12 @@
   word-break: break-word;
 }
 
+.contact-tel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .contact-tel a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1183,6 +1596,15 @@
    Tablet (min-width: 768px)
    ========================================================================= */
 @media (min-width: 768px) {
+  body.home-page {
+    padding-bottom: 0;
+  }
+
+  .mobile-home-top,
+  .mobile-tab-bar {
+    display: none;
+  }
+
   .hero-copy {
     padding-top: 44px;
   }
@@ -1269,9 +1691,100 @@
 }
 
 /* =========================================================================
+   Tablet ara düzen (768px – 1119px; 1440px masaüstü etkilenmez)
+   ========================================================================= */
+@media (min-width: 768px) and (max-width: 1119px) {
+  .hero-stage {
+    grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.85fr);
+    column-gap: 24px;
+    row-gap: 0;
+    align-items: center;
+  }
+
+  .floor-rail {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .floor-rail-item:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+  }
+
+  .floor-rail-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .dept-table {
+    min-width: 640px;
+  }
+
+  .floor-panel__grid--with-map {
+    grid-template-columns: 272px minmax(0, 1fr);
+    column-gap: 20px;
+  }
+
+  .wayfinding-left .step-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .floor-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+  }
+
+  .lab-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  .lab-notes .btn--lab {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .mobile-grid {
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 28px;
+    row-gap: 0;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    column-gap: 28px;
+    row-gap: 0;
+  }
+}
+
+/* =========================================================================
    Masaüstü 12 kolon ızgara (min-width: 1120px & 1440px tam uyum)
    ========================================================================= */
 @media (min-width: 1120px) {
+  .filter-btn {
+    min-height: 0;
+    min-width: 0;
+    justify-content: flex-start;
+    padding: 0 0 6px;
+  }
+
+  .floor-panel__reset {
+    display: inline;
+    min-height: 0;
+  }
+
+  .contact-tel a {
+    display: inline;
+    min-height: 0;
+  }
+
   .hero-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--grid-gap);

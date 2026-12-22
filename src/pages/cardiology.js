@@ -1,6 +1,7 @@
 'use strict';
 
-const { escapeHtml } = require('../components/html');
+const { escapeHtml, resolveBrandHref } = require('../components/html');
+const { logoMark, icon } = require('../components/icons');
 const breadcrumb = require('../components/breadcrumb');
 const button = require('../components/button');
 const floorBadge = require('../components/floorBadge');
@@ -82,9 +83,117 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
     .join('\n            ');
 
   const infoLinesHtml = c.form.infoLines.map(escapeHtml).join('<br>');
+  const md = t.mobile.appointmentDetail;
+  const brandHref = resolveBrandHref(t.site.homeHref, basePath, { isHome: false });
+  const subbarLangHtml = siteHeader.renderLangSwitch({ t, langSwitchHref, className: 'lang-switch--mobile' });
 
-  const mainHtml = `  <!-- 02. Bölüm başlığı ve özet rayı -->
-  <section class="page-hero" aria-labelledby="page-title">
+  const mobilePrepHtml = md.prepItems
+    .map(
+      (it) => `<li>
+          <span class="m-prep-list__num" aria-hidden="true">${escapeHtml(it.num)}</span>
+          <span class="m-prep-list__text">${escapeHtml(it.text)}</span>
+        </li>`
+    )
+    .join('\n        ');
+
+  const mobileDetailTopHtml = `  <!-- Mobil randevu detayı görünümü (mobil-ekran3, yalnız < 768 px) -->
+  <section class="mobile-detail-top" aria-label="${escapeHtml(md.regionLabel)}">
+    <div class="container">
+      <article class="m-detail-card">
+        <div class="m-ticket__bar floor-k2" aria-hidden="true"></div>
+        <div class="m-detail-card__body">
+          <div class="m-detail-card__top">
+            <p class="m-detail-card__date">${escapeHtml(md.dateLabel)}</p>
+            <p class="m-detail-card__time">${escapeHtml(md.time)}</p>
+          </div>
+          <p class="m-detail-card__doctor">${escapeHtml(md.deptDoctor)}</p>
+          <div class="m-ticket__divider" aria-hidden="true"></div>
+          <div class="m-detail-card__loc">
+            ${floorBadge('K2')}
+            <div class="m-detail-card__loc-text">
+              <p class="m-detail-card__room">${escapeHtml(md.roomCode)}</p>
+              <p class="m-detail-card__sub">${escapeHtml(md.subInfo)}</p>
+            </div>
+          </div>
+          <p class="m-detail-card__dur">${escapeHtml(md.duration)}</p>
+        </div>
+      </article>
+
+      <div class="m-detail-route">
+        <div class="m-detail-route__head">
+          <p class="m-section-label">${escapeHtml(md.routeTitle)}</p>
+          <span class="m-detail-route__meta">${escapeHtml(md.routeMeta)}</span>
+        </div>
+        <div class="m-detail-map-frame">
+          <div class="m-detail-map-stage">
+            <img
+              src="${escapeHtml(`${basePath}assets/3d/kat-2-rota-mobil.png`)}"
+              width="800"
+              height="640"
+              alt="${escapeHtml(md.routeAlt)}">
+            <svg class="m-plan-dots" viewBox="0 0 800 640" aria-hidden="true">
+              <circle cx="161.5" cy="137.8" r="14" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="5.5"/>
+              <circle cx="435.7" cy="439.3" r="16" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="5.5"/>
+            </svg>
+          </div>
+        </div>
+        <p class="m-detail-route__desc">${escapeHtml(md.routeDesc)}</p>
+      </div>
+
+      <div class="m-detail-prep">
+        <p class="m-section-label">${escapeHtml(md.prepTitle)}</p>
+        <ol class="m-prep-list">
+          ${mobilePrepHtml}
+        </ol>
+      </div>
+
+      <div class="m-detail-actions">
+        ${button({
+          variant: 'primary',
+          label: md.startDirectionsLabel,
+          href: md.startDirectionsHref,
+          icon: 'navigation',
+          iconSize: 16,
+          className: 'btn--mobile-full',
+        })}
+        ${button({
+          variant: 'secondary',
+          label: md.rescheduleLabel,
+          href: md.rescheduleHref,
+          icon: 'calendar',
+          iconSize: 16,
+          className: 'btn--mobile-full',
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobil alt gezinme şeridi: Kardiyoloji bölüm ayrıntıları + menü ve dil erişimi -->
+  <div class="m-page-subbar">
+    <div class="container m-page-subbar__inner">
+      <a class="brand" href="${escapeHtml(brandHref)}">
+        ${logoMark({ size: 28, inverted: false })}
+        <span class="brand-name brand-name--subbar">${escapeHtml(t.site.name)}</span>
+      </a>
+      <div class="m-page-subbar__tools">
+        ${subbarLangHtml}
+        <button
+          type="button"
+          class="m-icon-btn"
+          data-mobile-menu-open
+          aria-expanded="false"
+          aria-controls="mobile-menu-drawer"
+          aria-label="${escapeHtml(t.mobile.menu.openLabel)}">
+          ${icon('menu', { size: 20, strokeWidth: 1.6 })}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02. Bölüm başlığı ve özet rayı -->
+`;
+
+  const mainHtml = `${mobileDetailTopHtml}  <section class="page-hero" aria-labelledby="page-title">
     <div class="container">
       ${breadcrumb(c.breadcrumb, { basePath, ariaLabel: t.breadcrumbLabel })}
 
@@ -415,9 +524,9 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
     title: t.meta.cardiologyTitle,
     description: t.meta.cardiologyDescription,
     basePath,
-    bodyClass: 'inner-page',
+    bodyClass: 'inner-page cardiology-page',
     styles: ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css', 'styles/inner.css'],
-    headerHtml: siteHeader({ t, basePath, activeNav: 'bolumler', isHome: false, langSwitchHref }),
+    headerHtml: siteHeader({ t, basePath, activeNav: 'bolumler', isHome: false, langSwitchHref, mobileBar: 'detail' }),
     mainHtml,
     footerHtml: siteFooter({ t, basePath, isHome: false }),
     scripts: ['scripts/site.js'],

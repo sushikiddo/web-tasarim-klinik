@@ -14,6 +14,7 @@ function pageLayout({
   headerHtml = '',
   mainHtml = '',
   footerHtml = '',
+  afterFooterHtml = '',
   scripts = ['scripts/site.js'],
   dataBina3d = null,
 }) {
@@ -50,7 +51,7 @@ ${headerHtml}
 ${mainHtml}
 </main>
 ${footerHtml}
-${scriptTags}
+${afterFooterHtml ? `${afterFooterHtml}\n` : ''}${scriptTags}
 </body>
 </html>
 `;

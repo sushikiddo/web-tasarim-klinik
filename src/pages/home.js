@@ -38,13 +38,13 @@ function renderFloorPanel({ code, panel, t, basePath }) {
         <circle cx="121.7" cy="48.4" r="4" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="1.5"/>
         <circle cx="214.8" cy="177.7" r="4.5" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="1.5"/>
         <rect x="223" y="169" width="34" height="18" rx="2" fill="#FAF8F3" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1"/>
-        <text x="240" y="182" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#1C1F1E">204</text>
+        <text x="240" y="182" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#1C1F1E">204</text>
         <circle cx="197.2" cy="80.6" r="4.5" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="1.5"/>
         <rect x="205" y="72" width="34" height="18" rx="2" fill="#FAF8F3" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1"/>
-        <text x="222" y="85" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#1C1F1E">208</text>
+        <text x="222" y="85" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#1C1F1E">208</text>
         <circle cx="323.7" cy="130.5" r="4.5" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="1.5"/>
         <rect x="332" y="122" width="34" height="18" rx="2" fill="#FAF8F3" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1"/>
-        <text x="349" y="135" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#1C1F1E">211</text>
+        <text x="349" y="135" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#1C1F1E">211</text>
       </svg>
     </div>`
     : '';
@@ -249,7 +249,118 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
     )
     .join('\n                ');
 
-  const mainHtml = `  <!-- Giriş: başlık + 3B bina kesiti ve kat etiketleri -->
+  const mh = t.mobile.home;
+  const mobileActionsHtml = mh.actions
+    .map((act) => {
+      const href = resolveHref(act.href, basePath, linkOpts);
+      const metaHtml = act.meta
+        ? `<span class="m-action-row__meta">${escapeHtml(act.meta)}</span>`
+        : '';
+      return `<li>
+          <a class="m-action-row" href="${escapeHtml(href)}">
+            ${icon(act.icon, { size: 18, strokeWidth: 1.5, className: 'm-action-row__icon' })}
+            <span class="m-action-row__label">${escapeHtml(act.label)}</span>
+            <span class="m-action-row__right">
+              ${metaHtml}
+              ${icon('chevronRight', { size: 16, strokeWidth: 1.5, className: 'm-action-row__chevron' })}
+            </span>
+          </a>
+        </li>`;
+    })
+    .join('\n        ');
+
+  const mobileTabsHtml = mh.tabs
+    .map((tab) => {
+      const href = resolveHref(tab.href, basePath, linkOpts);
+      return `<a class="mobile-tab-bar__item${tab.active ? ' is-active' : ''}" href="${escapeHtml(href)}"${tab.active ? ' aria-current="page"' : ''}>
+      ${icon(tab.icon, { size: 18, strokeWidth: tab.active ? 1.8 : 1.4, className: 'mobile-tab-bar__icon' })}
+      <span class="mobile-tab-bar__label">${escapeHtml(tab.label)}</span>
+    </a>`;
+    })
+    .join('\n    ');
+
+  const mobileHomeTopHtml = `  <!-- Mobil ana ekran üstü (mobil-ekran1, yalnız < 768 px) -->
+  <section class="mobile-home-top" aria-label="${escapeHtml(mh.regionLabel)}">
+    <div class="container">
+      <article class="m-ticket">
+        <div class="m-ticket__bar floor-k2" aria-hidden="true"></div>
+        <div class="m-ticket__upper">
+          <div class="m-ticket__eyebrow-row">
+            <span class="m-ticket__eyebrow">${escapeHtml(mh.ticket.eyebrow)}</span>
+            <span class="m-ticket__queue">${escapeHtml(mh.ticket.queue)}</span>
+          </div>
+          <div class="m-ticket__datetime">
+            <p class="m-ticket__date">${escapeHtml(mh.ticket.dateShort)}</p>
+            <p class="m-ticket__time">${escapeHtml(mh.ticket.time)}</p>
+          </div>
+          <p class="m-ticket__doctor">${escapeHtml(mh.ticket.deptDoctor)}</p>
+          <div class="m-ticket__divider" aria-hidden="true"></div>
+          <div class="m-ticket__room-row">
+            <span class="m-ticket__room">
+              ${floorBadge('K2')}
+              <span class="m-ticket__room-code">${escapeHtml(mh.ticket.roomCode)}</span>
+            </span>
+            <span class="m-ticket__desk">${escapeHtml(mh.ticket.deskNote)}</span>
+          </div>
+          <p class="m-ticket__prep">${escapeHtml(mh.ticket.prepNote)}</p>
+        </div>
+
+        <div class="m-ticket__tear" aria-hidden="true">
+          <span class="m-ticket__tear-line"></span>
+        </div>
+
+        <div class="m-ticket__lower">
+          <div class="m-ticket__plan">
+            <img
+              src="${escapeHtml(`${basePath}assets/3d/kat-2-rota-mobil.png`)}"
+              width="800"
+              height="640"
+              alt="${escapeHtml(mh.ticket.planAlt)}">
+            <svg class="m-plan-dots" viewBox="0 0 800 640" aria-hidden="true">
+              <circle cx="161.5" cy="137.8" r="17" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="7"/>
+              <circle cx="435.7" cy="439.3" r="19" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="7"/>
+            </svg>
+          </div>
+          <div class="m-ticket__route">
+            <div class="m-ticket__route-top">
+              <p class="m-ticket__plan-eyebrow">${escapeHtml(mh.ticket.planEyebrow)}</p>
+              <p class="m-ticket__plan-dist">${escapeHtml(mh.ticket.planDistance)}</p>
+              <p class="m-ticket__plan-guide">${escapeHtml(mh.ticket.planGuide)}</p>
+            </div>
+            <a class="m-ticket__link" href="${escapeHtml(resolveHref(mh.ticket.detailHref, basePath, linkOpts))}">${escapeHtml(mh.ticket.detailLinkLabel)}</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="m-home-actions">
+        <p class="m-section-label">${escapeHtml(mh.actionsTitle)}</p>
+        <ul class="m-action-list">
+          ${mobileActionsHtml}
+        </ul>
+      </div>
+
+      <div class="m-home-result">
+        <p class="m-section-label">${escapeHtml(mh.lastResultTitle)}</p>
+        <a class="m-result-card" href="${escapeHtml(resolveHref(mh.lastResult.href, basePath, linkOpts))}">
+          <span class="m-result-card__info">
+            <span class="m-result-card__title">${escapeHtml(mh.lastResult.title)}</span>
+            <span class="m-result-card__meta">${escapeHtml(mh.lastResult.meta)}</span>
+          </span>
+          <span class="m-result-card__action">${escapeHtml(mh.lastResult.actionLabel)}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+`;
+
+  const mobileTabBarHtml = `<nav class="mobile-tab-bar" aria-label="${escapeHtml(mh.bottomNavLabel)}">
+  <div class="mobile-tab-bar__inner">
+    ${mobileTabsHtml}
+  </div>
+</nav>`;
+
+  const mainHtml = `${mobileHomeTopHtml}  <!-- Giriş: başlık + 3B bina kesiti ve kat etiketleri -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
       <div class="hero-grid">
@@ -585,11 +696,13 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
     title: t.meta.homeTitle,
     description: t.meta.homeDescription,
     basePath,
+    bodyClass: 'home-page',
     styles: ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css', 'styles/home.css'],
     extraHead: importMap,
-    headerHtml: siteHeader({ t, basePath, isHome: true, langSwitchHref }),
+    headerHtml: siteHeader({ t, basePath, isHome: true, langSwitchHref, mobileBar: 'home' }),
     mainHtml,
     footerHtml: siteFooter({ t, basePath, isHome: true }),
+    afterFooterHtml: mobileTabBarHtml,
     scripts: ['scripts/site.js'],
     dataBina3d: 'scripts/bina3d.js',
   });

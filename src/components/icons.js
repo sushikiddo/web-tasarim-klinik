@@ -27,6 +27,16 @@ const ICON_MARKUP = {
     '<path d="M4 11.2L20 4L12.8 20L11 13Z"/>',
   fileText:
     '<rect x="5" y="3.5" width="13.5" height="17" rx="1.5"/><path d="M8.5 9H15M8.5 12.8H15M8.5 16.5H12.5"/>',
+  flask:
+    '<path d="M9 3.5H15M10 3.5V9.5L5.2 18.6H18.8L14 9.5V3.5M7.4 14.5H16.6"/>',
+  pill:
+    '<g transform="translate(12 12) rotate(-45)"><rect x="-7.5" y="-3.5" width="15" height="7" rx="3.5"/><path d="M0 -3.5V3.5"/></g>',
+  bell:
+    '<path d="M6.2 15.5V10.5A5.8 5.8 0 0 1 17.8 10.5V15.5L19.5 17.5H4.5Z"/><path d="M10.5 19.3A1.5 1.5 0 0 0 13.5 19.3"/>',
+  home:
+    '<path d="M4 10.8L12 4L20 10.8V20H4Z"/><path d="M9.6 20V14H14.4V20"/>',
+  user:
+    '<circle cx="12" cy="8.2" r="3.6"/><path d="M5.2 19.8Q5.2 14.8 12 14.8Q18.8 14.8 18.8 19.8"/>',
   download:
     '<path d="M12 4.5V14.5M8 10.8L12 14.8L16 10.8M5 18.5H19"/>',
   chevronDown:

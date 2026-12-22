@@ -19,6 +19,10 @@ body {
   color: var(--ink);
 }
 
+body.is-menu-open {
+  overflow: hidden;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -82,6 +86,12 @@ textarea:focus-visible {
 }
 
 .row-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 2px;
   font-size: 13.5px;
   line-height: 18px;
   font-weight: 600;
@@ -198,5 +208,14 @@ textarea:focus-visible {
 @media (min-width: 1200px) {
   .section--last > .container {
     padding-bottom: 80px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .row-link {
+    display: inline;
+    min-width: 0;
+    min-height: 0;
+    padding-inline: 0;
   }
 }

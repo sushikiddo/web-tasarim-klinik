@@ -95,14 +95,98 @@
     applyFloorFilter('all');
   }
 
-  // 3. Mobil menü linkine tıklanınca <details> açılır listesini kapat
-  const mobileMenu = document.querySelector('.mobile-menu');
-  if (mobileMenu) {
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileMenu.open = false;
+  // 3. Tam ekran mobil hamburger menü (mobil-ekran2: X, Esc, odak tuzağı)
+  const mobileDrawer = document.getElementById('mobile-menu-drawer');
+  const mobileCloseBtn = document.getElementById('mobile-menu-close');
+  const mobileOpenBtns = Array.from(document.querySelectorAll('[data-mobile-menu-open]'));
+  const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  let lastDrawerTrigger = null;
+
+  function getDrawerFocusables() {
+    if (!mobileDrawer) return [];
+    return Array.from(mobileDrawer.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+      (el) => !el.hidden && el.offsetParent !== null
+    );
+  }
+
+  function openMobileDrawer(trigger) {
+    if (!mobileDrawer) return;
+    lastDrawerTrigger = trigger || null;
+    mobileDrawer.hidden = false;
+    document.body.classList.add('is-menu-open');
+    mobileOpenBtns.forEach((btn) => btn.setAttribute('aria-expanded', 'true'));
+    if (mobileCloseBtn) {
+      mobileCloseBtn.focus();
+    } else {
+      const focusables = getDrawerFocusables();
+      if (focusables.length > 0) focusables[0].focus();
+    }
+  }
+
+  function closeMobileDrawer({ restoreFocus = true } = {}) {
+    if (!mobileDrawer || mobileDrawer.hidden) return;
+    mobileDrawer.hidden = true;
+    document.body.classList.remove('is-menu-open');
+    mobileOpenBtns.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+    if (restoreFocus && lastDrawerTrigger && typeof lastDrawerTrigger.focus === 'function') {
+      lastDrawerTrigger.focus();
+    }
+  }
+
+  if (mobileDrawer && mobileOpenBtns.length > 0) {
+    mobileOpenBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openMobileDrawer(btn);
       });
     });
+
+    if (mobileCloseBtn) {
+      mobileCloseBtn.addEventListener('click', () => {
+        closeMobileDrawer({ restoreFocus: true });
+      });
+    }
+
+    mobileDrawer.querySelectorAll('[data-mobile-menu-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        closeMobileDrawer({ restoreFocus: false });
+      });
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (mobileDrawer.hidden) return;
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeMobileDrawer({ restoreFocus: true });
+        return;
+      }
+      if (ev.key === 'Tab') {
+        const focusables = getDrawerFocusables();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (ev.shiftKey) {
+          if (document.activeElement === first || !mobileDrawer.contains(document.activeElement)) {
+            ev.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !mobileDrawer.contains(document.activeElement)) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    window.addEventListener(
+      'resize',
+      () => {
+        if (window.innerWidth >= 960 && !mobileDrawer.hidden) {
+          closeMobileDrawer({ restoreFocus: false });
+        }
+      },
+      { passive: true }
+    );
   }
 
   // 4. PNG modunda leader çizgilerini bina-kesit.json noktalarına hizala

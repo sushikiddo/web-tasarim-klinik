@@ -4,6 +4,221 @@
    ========================================================================= */
 
 /* =========================================================================
+   Mobil randevu detayı görünümü (mobil-ekran3.jpg, Kardiyoloji < 768 px)
+   ========================================================================= */
+.mobile-detail-top > .container {
+  padding-top: 12px;
+  padding-bottom: 24px;
+}
+
+.m-detail-card {
+  background-color: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-paper);
+}
+
+.m-detail-card__body {
+  padding: 12px 16px 14px;
+}
+
+.m-detail-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-detail-card__date {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 23px;
+  font-weight: 700;
+  letter-spacing: -0.006em;
+  color: var(--ink);
+}
+
+.m-detail-card__time {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 23px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.m-detail-card__doctor {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.m-detail-card__loc {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.m-detail-card__loc-text {
+  min-width: 0;
+}
+
+.m-detail-card__room {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.m-detail-card__sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+
+.m-detail-card__dur {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+
+.m-detail-route {
+  margin-top: 16px;
+}
+
+.m-detail-route__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.m-detail-route__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.m-detail-map-frame {
+  margin-top: 8px;
+  padding: 4px;
+  background-color: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-paper);
+}
+
+.m-detail-map-stage {
+  position: relative;
+  height: 182px;
+  aspect-ratio: 800 / 640;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.m-detail-map-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.m-detail-route__desc {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+
+.m-detail-prep {
+  margin-top: 16px;
+}
+
+.m-prep-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.m-prep-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.m-prep-list li:last-child {
+  border-bottom-color: var(--line-strong);
+}
+
+.m-prep-list__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.m-prep-list__text {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--ink);
+}
+
+.m-detail-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn--mobile-full {
+  width: 100%;
+  min-height: 48px;
+  height: 48px;
+  font-size: 14px;
+}
+
+.m-page-subbar {
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  background-color: var(--bg);
+}
+
+.m-page-subbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.brand-name--subbar {
+  font-size: 16.5px;
+}
+
+.m-page-subbar__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
    Ortak iç sayfa başlık kabuğu
    ========================================================================= */
 .page-hero > .container {
@@ -535,7 +750,9 @@
 }
 
 .form-aside__phone {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: 4px;
   font-family: var(--font-mono);
   font-size: 16px;
@@ -645,6 +862,12 @@
   font-size: 14px;
   font-weight: 700;
   word-break: break-word;
+}
+
+.contact-strip__value a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .contact-strip__value a:hover {
@@ -993,6 +1216,11 @@
    Tablet (min-width: 768px)
    ========================================================================= */
 @media (min-width: 768px) {
+  .mobile-detail-top,
+  .m-page-subbar {
+    display: none;
+  }
+
   .page-hero > .container {
     padding-top: 32px;
     padding-bottom: 48px;
@@ -1064,9 +1292,103 @@
 }
 
 /* =========================================================================
+   Tablet ara düzen (768px – 1119px; 1440px masaüstü etkilenmez)
+   ========================================================================= */
+@media (min-width: 768px) and (max-width: 1119px) {
+  .dept-hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    column-gap: 24px;
+    row-gap: 0;
+  }
+
+  .symptoms-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+    column-gap: 24px;
+    row-gap: 0;
+  }
+
+  .proc-table {
+    min-width: 640px;
+  }
+
+  .doctor-detail-grid {
+    grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.15fr);
+    column-gap: 24px;
+    row-gap: 0;
+  }
+
+  .schedule-table {
+    min-width: 0;
+  }
+
+  .prep-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .prep-list + .prep-list {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .contact-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  .contact-strip__item {
+    position: relative;
+    padding: 18px 0 0;
+    border-bottom: 0;
+  }
+
+  .contact-strip__item + .contact-strip__item::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 14px;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--line);
+  }
+
+  .contact-info-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    column-gap: 24px;
+    row-gap: 0;
+  }
+
+  .faq-item {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 20px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .faq-a {
+    padding-left: 0;
+  }
+
+  .notfound-grid {
+    grid-template-columns: 120px minmax(0, 1fr);
+    column-gap: 28px;
+    row-gap: 0;
+  }
+}
+
+/* =========================================================================
    Masaüstü 12 kolon ızgara (min-width: 1120px & 1440px tam uyum)
    ========================================================================= */
 @media (min-width: 1120px) {
+  .form-aside__phone {
+    display: inline-block;
+    min-height: 0;
+  }
+
+  .contact-strip__value a {
+    display: inline;
+    min-height: 0;
+  }
+
   .inner-page .section > .container {
     padding-top: 64px;
     padding-bottom: 68px;
