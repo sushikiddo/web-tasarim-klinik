@@ -91,7 +91,8 @@ function initBina3D() {
   sunLight.position.set(-18.9, TARGET_Y + 41.7, 38.8);
   sunLight.target.position.set(0, TARGET_Y, 0);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(2048, 2048);
+  const shadowSize = window.innerWidth < 768 ? 1024 : 2048;
+  sunLight.shadow.mapSize.set(shadowSize, shadowSize);
   sunLight.shadow.camera.left = -26;
   sunLight.shadow.camera.right = 26;
   sunLight.shadow.camera.top = 26;
@@ -107,12 +108,13 @@ function initBina3D() {
   fillLight.position.set(24, TARGET_Y + 26, -28);
   scene.add(fillLight);
 
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, TARGET_Y, 0);
   controls.enableZoom = false;
   controls.enablePan = false;
   controls.enableRotate = true;
-  controls.enableDamping = true;
+  controls.enableDamping = !reducedMotion;
   controls.dampingFactor = 0.08;
   controls.autoRotate = false;
   controls.minPolarAngle = POLAR_ANGLE;
@@ -345,6 +347,17 @@ function initBina3D() {
       modelBox.classList.add('is-3d-ready');
 
       controls.addEventListener('change', requestRender);
+      modelBox.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+        ev.preventDefault();
+        const delta = ev.key === 'ArrowLeft' ? 0.24 : -0.24;
+        const offset = camera.position.clone().sub(controls.target);
+        offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), delta);
+        camera.position.copy(controls.target).add(offset);
+        camera.lookAt(controls.target);
+        controls.update();
+        requestRender();
+      });
       window.addEventListener('resize', handleResize, { passive: true });
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(handleResize);

@@ -7,6 +7,7 @@ const floorBadge = require('../components/floorBadge');
 const siteHeader = require('../components/header');
 const siteFooter = require('../components/footer');
 const pageLayout = require('../components/layout');
+const { getPageSeo } = require('../site.config');
 
 const NOT_FOUND_STYLES = [
   'assets/fonts/fonts.css',
@@ -50,6 +51,8 @@ function buildNotFoundAssetLoader({ basePath, isRoot404 }) {
       function appendAssets(prefix, withFallback) {
         var head = document.head;
         var fellBack = false;
+        var fav = document.querySelector('link[rel="icon"]');
+        if (fav) fav.href = prefix + 'assets/img/favicon.svg';
         styles.forEach(function (href, idx) {
           var link = document.createElement('link');
           link.rel = 'stylesheet';
@@ -105,6 +108,8 @@ ${noscriptLinks}
       }
 
       var head = document.head;
+      var fav = document.querySelector('link[rel="icon"]');
+      if (fav) fav.href = prefix + 'assets/img/favicon.svg';
       styles.forEach(function (href) {
         var link = document.createElement('link');
         link.rel = 'stylesheet';
@@ -182,12 +187,21 @@ function renderNotFoundPage({ t, basePath = '', langSwitchHref = '', isRoot404 =
     </div>
   </section>`;
 
+  const seo = getPageSeo(null, t.lang);
+
   return pageLayout({
     lang: t.lang,
+    siteName: t.site.name,
     title: t.meta.notFoundTitle,
     description: t.meta.notFoundDescription,
     basePath,
     bodyClass: 'inner-page',
+    skipLabel: t.meta.skipToMain,
+    noindex: true,
+    ogImageUrl: seo.ogImageUrl,
+    ogImageWidth: seo.ogImageWidth,
+    ogImageHeight: seo.ogImageHeight,
+    ogImageAlt: t.meta.ogImageAlt,
     styles: [],
     headPrefix: buildNotFoundAssetLoader({ basePath, isRoot404 }),
     headerHtml: siteHeader({ t, basePath, activeNav: null, isHome: false, langSwitchHref }),

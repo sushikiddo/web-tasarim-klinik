@@ -15,7 +15,10 @@ module.exports = {
     homeHref: 'en/index.html',
   },
   meta: {
-    homeTitle: 'Akıllı Klinik — Muratpaşa / Antalya',
+    skipToMain: 'Skip to main content',
+    ogImageAlt:
+      'Akıllı Klinik: 9 departments, 4 floors, one building — floor plans, indoor wayfinding, and lab results (Muratpaşa, Antalya)',
+    homeTitle: 'Akıllı Klinik — Outpatient Clinic in Muratpaşa, Antalya',
     homeDescription:
       'Akıllı Klinik: 9 departments, 4 floors, one building. See which floor your department is on, the route from the elevator to your exam room, and your lab results before you arrive.',
     cardiologyTitle: 'Cardiology · K2 · Room 204 — Akıllı Klinik',

@@ -257,6 +257,7 @@ body.home-page {
   min-height: 44px;
   padding: 10px 0;
   color: var(--ink);
+  transition: background-color 120ms ease;
 }
 
 .m-action-row:hover {
@@ -310,6 +311,7 @@ body.home-page {
   background-color: var(--paper);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-paper);
+  transition: border-color 120ms ease;
 }
 
 .m-result-card:hover {
@@ -375,6 +377,11 @@ body.is-menu-open .mobile-tab-bar {
   min-height: 60px;
   padding: 8px 4px;
   color: var(--ink-secondary);
+  transition: color 120ms ease;
+}
+
+.mobile-tab-bar__item:focus-visible {
+  outline-offset: -2px;
 }
 
 .mobile-tab-bar__item.is-active {
@@ -650,6 +657,7 @@ body.is-menu-open .mobile-tab-bar {
   font-weight: 600;
   color: var(--ink-secondary);
   cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease;
 }
 
 .filter-btn--code {
@@ -820,6 +828,7 @@ body.is-menu-open .mobile-tab-bar {
   border-left-width: 4px;
   border-radius: var(--r-paper);
   padding: 16px;
+  animation: panelReveal 150ms ease;
 }
 
 .floor-panel--z { border-left-color: var(--floor-z); }
@@ -1205,7 +1214,7 @@ body.is-menu-open .mobile-tab-bar {
 .lab-normal {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ink-subtle);
+  color: var(--ink-secondary);
 }
 
 .lab-flag {

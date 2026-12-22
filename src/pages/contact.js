@@ -11,6 +11,7 @@ const locationMap = require('../components/kroki');
 const siteHeader = require('../components/header');
 const siteFooter = require('../components/footer');
 const pageLayout = require('../components/layout');
+const { ROUTES, getPageSeo, buildBreadcrumbJsonLd } = require('../site.config');
 
 function renderContactPage({ t, basePath = '../', langSwitchHref = '' }) {
   const cp = t.contactPage;
@@ -260,12 +261,29 @@ function renderContactPage({ t, basePath = '../', langSwitchHref = '' }) {
     </div>
   </section>`;
 
+  const seo = getPageSeo('contact', t.lang);
+  const homePath = ROUTES.home[t.lang];
+  const contactPath = ROUTES.contact[t.lang];
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: cp.breadcrumb[0].label, path: homePath },
+    { name: cp.breadcrumb[1].label, path: contactPath },
+  ]);
+
   return pageLayout({
     lang: t.lang,
+    siteName: t.site.name,
     title: t.meta.contactTitle,
     description: t.meta.contactDescription,
     basePath,
     bodyClass: 'inner-page',
+    skipLabel: t.meta.skipToMain,
+    canonicalUrl: seo.canonicalUrl,
+    alternates: seo.alternates,
+    ogImageUrl: seo.ogImageUrl,
+    ogImageWidth: seo.ogImageWidth,
+    ogImageHeight: seo.ogImageHeight,
+    ogImageAlt: t.meta.ogImageAlt,
+    jsonLd: breadcrumbJsonLd,
     styles: ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css', 'styles/inner.css'],
     headerHtml: siteHeader({ t, basePath, activeNav: 'iletisim', isHome: false, langSwitchHref }),
     mainHtml,

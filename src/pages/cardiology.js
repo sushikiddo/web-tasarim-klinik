@@ -12,6 +12,7 @@ const formField = require('../components/formField');
 const siteHeader = require('../components/header');
 const siteFooter = require('../components/footer');
 const pageLayout = require('../components/layout');
+const { ROUTES, getPageSeo, buildBreadcrumbJsonLd } = require('../site.config');
 
 function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
   const c = t.cardiology;
@@ -127,9 +128,10 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
         <div class="m-detail-map-frame">
           <div class="m-detail-map-stage">
             <img
-              src="${escapeHtml(`${basePath}assets/3d/kat-2-rota-mobil.png`)}"
-              width="800"
-              height="640"
+              src="${escapeHtml(`${basePath}assets/3d/kat-2-rota-mobil.webp`)}"
+              width="600"
+              height="480"
+              decoding="async"
               alt="${escapeHtml(md.routeAlt)}">
             <svg class="m-plan-dots" viewBox="0 0 800 640" aria-hidden="true">
               <circle cx="161.5" cy="137.8" r="14" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="5.5"/>
@@ -381,9 +383,11 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
           <figure class="route-figure">
             <div class="route-map">
               <img
-                src="${escapeHtml(`${basePath}assets/3d/kat-2-rota.png`)}"
-                width="1600"
-                height="1000"
+                src="${escapeHtml(`${basePath}assets/3d/kat-2-rota.webp`)}"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
                 alt="${escapeHtml(c.route.imageAlt)}">
 
               <svg class="route-leaders" viewBox="0 0 845 528" aria-hidden="true">
@@ -519,12 +523,30 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
     </div>
   </section>`;
 
+  const seo = getPageSeo('cardiology', t.lang);
+  const homePath = ROUTES.home[t.lang];
+  const cardiologyPath = ROUTES.cardiology[t.lang];
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: c.breadcrumb[0].label, path: homePath },
+    { name: c.breadcrumb[1].label, path: `${homePath}#bolumler` },
+    { name: c.breadcrumb[2].label, path: cardiologyPath },
+  ]);
+
   return pageLayout({
     lang: t.lang,
+    siteName: t.site.name,
     title: t.meta.cardiologyTitle,
     description: t.meta.cardiologyDescription,
     basePath,
     bodyClass: 'inner-page cardiology-page',
+    skipLabel: t.meta.skipToMain,
+    canonicalUrl: seo.canonicalUrl,
+    alternates: seo.alternates,
+    ogImageUrl: seo.ogImageUrl,
+    ogImageWidth: seo.ogImageWidth,
+    ogImageHeight: seo.ogImageHeight,
+    ogImageAlt: t.meta.ogImageAlt,
+    jsonLd: breadcrumbJsonLd,
     styles: ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css', 'styles/inner.css'],
     headerHtml: siteHeader({ t, basePath, activeNav: 'bolumler', isHome: false, langSwitchHref, mobileBar: 'detail' }),
     mainHtml,

@@ -17,10 +17,26 @@
       setDropdownOpen(!isOpen);
     });
 
+    dropdownTrigger.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        setDropdownOpen(true);
+        const firstLink = dropdownPanel.querySelector('a[href]');
+        if (firstLink) firstLink.focus();
+      }
+    });
+
     dropdownPanel.querySelectorAll('[data-dropdown-close]').forEach((link) => {
       link.addEventListener('click', () => {
         setDropdownOpen(false);
       });
+    });
+
+    dropdownPanel.addEventListener('focusout', (ev) => {
+      if (dropdownPanel.hidden) return;
+      const next = ev.relatedTarget;
+      if (next && (dropdownPanel.contains(next) || dropdownTrigger.contains(next))) return;
+      setDropdownOpen(false);
     });
 
     document.addEventListener('click', (ev) => {
@@ -86,9 +102,21 @@
       });
     });
 
+    const allFilterBtn = filterButtons.find((btn) => btn.dataset.floor === 'all') || filterButtons[0];
+
     document.querySelectorAll('[data-filter-reset]').forEach((resetBtn) => {
       resetBtn.addEventListener('click', () => {
         applyFloorFilter('all');
+        if (allFilterBtn) allFilterBtn.focus();
+      });
+    });
+
+    floorPanels.forEach((panel) => {
+      panel.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && !panel.hidden) {
+          applyFloorFilter('all');
+          if (allFilterBtn) allFilterBtn.focus();
+        }
       });
     });
 
@@ -111,11 +139,28 @@
     );
   }
 
+  function setBackgroundInert(inert) {
+    const targets = [
+      document.querySelector('main'),
+      document.querySelector('footer'),
+      document.querySelector('.mobile-tab-bar'),
+    ];
+    targets.forEach((el) => {
+      if (!el) return;
+      if (inert) {
+        el.setAttribute('inert', '');
+      } else {
+        el.removeAttribute('inert');
+      }
+    });
+  }
+
   function openMobileDrawer(trigger) {
     if (!mobileDrawer) return;
     lastDrawerTrigger = trigger || null;
     mobileDrawer.hidden = false;
     document.body.classList.add('is-menu-open');
+    setBackgroundInert(true);
     mobileOpenBtns.forEach((btn) => btn.setAttribute('aria-expanded', 'true'));
     if (mobileCloseBtn) {
       mobileCloseBtn.focus();
@@ -129,6 +174,7 @@
     if (!mobileDrawer || mobileDrawer.hidden) return;
     mobileDrawer.hidden = true;
     document.body.classList.remove('is-menu-open');
+    setBackgroundInert(false);
     mobileOpenBtns.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
     if (restoreFocus && lastDrawerTrigger && typeof lastDrawerTrigger.focus === 'function') {
       lastDrawerTrigger.focus();
@@ -243,14 +289,102 @@
   window.addEventListener('load', syncPngLeaders, { once: true });
   syncPngLeaders();
 
-  // 5. HTTP üzerinden açıldığında 3B bina modülünü yükle (file:// protokolünde PNG kalır)
+  // 5. 3B bina modülünü sayfa yüklendikten sonra ve yalnız gerektiğinde yükle (file:// protokolünde PNG/WebP kalır)
   const selfScript = document.currentScript;
   const bina3dSrc = selfScript && selfScript.dataset.bina3d;
   if (bina3dSrc && modelBox && window.location.protocol !== 'file:') {
-    const modScript = document.createElement('script');
-    modScript.type = 'module';
-    modScript.src = bina3dSrc;
-    document.body.appendChild(modScript);
+    let loaded3d = false;
+    let loadRequested = false;
+    let pageLoaded = document.readyState === 'complete';
+    let modelVisible = false;
+    let userInteracted = false;
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+
+    function inject3dModule() {
+      if (loaded3d) return;
+      loaded3d = true;
+      const modScript = document.createElement('script');
+      modScript.type = 'module';
+      modScript.src = bina3dSrc;
+      document.body.appendChild(modScript);
+    }
+
+    function request3dLoad({ immediate = false } = {}) {
+      if (loaded3d) return;
+      loadRequested = true;
+      if (!pageLoaded) return;
+      if (immediate) {
+        inject3dModule();
+        return;
+      }
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(inject3dModule, { timeout: 800 });
+      } else {
+        window.setTimeout(inject3dModule, 120);
+      }
+    }
+
+    function maybeLoadWhenVisible() {
+      if (loaded3d || saveData) return;
+      if (pageLoaded && userInteracted && modelVisible) {
+        request3dLoad({ immediate: false });
+      }
+    }
+
+    const heroVisual = modelBox.closest('.hero-visual') || modelBox;
+    ['pointerdown', 'touchstart', 'focus'].forEach((evt) => {
+      modelBox.addEventListener(evt, () => request3dLoad({ immediate: true }), { once: true, passive: true });
+    });
+    modelBox.addEventListener(
+      'keydown',
+      (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+          request3dLoad({ immediate: true });
+        }
+      },
+      { once: true }
+    );
+    if (!saveData) {
+      heroVisual.addEventListener('pointerenter', () => request3dLoad({ immediate: true }), { once: true, passive: true });
+    }
+
+    function onFirstUserGesture() {
+      userInteracted = true;
+      maybeLoadWhenVisible();
+    }
+    ['pointermove', 'scroll', 'keydown', 'touchstart'].forEach((evt) => {
+      window.addEventListener(evt, onFirstUserGesture, { once: true, passive: true });
+    });
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(
+        (entries) => {
+          modelVisible = entries.some((entry) => entry.isIntersecting);
+          if (modelVisible) {
+            maybeLoadWhenVisible();
+          }
+        },
+        { rootMargin: '120px 0px' }
+      );
+      io.observe(modelBox);
+    } else {
+      modelVisible = true;
+    }
+
+    if (!pageLoaded) {
+      window.addEventListener(
+        'load',
+        () => {
+          pageLoaded = true;
+          if (loadRequested) {
+            request3dLoad({ immediate: true });
+          } else {
+            maybeLoadWhenVisible();
+          }
+        },
+        { once: true }
+      );
+    }
   }
 
   // 6. Klinik formları (Kardiyoloji randevu + İletişim yazışma): doğrulama ve örnek onay

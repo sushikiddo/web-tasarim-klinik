@@ -16,7 +16,11 @@
   white-space: nowrap;
   cursor: pointer;
   border: 1.5px solid transparent;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 90ms ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .btn--primary {
@@ -224,6 +228,7 @@
   font-size: 14px;
   line-height: 18px;
   color: var(--ink);
+  transition: border-color 120ms ease, background-color 120ms ease;
 }
 
 .form-control::placeholder {
@@ -234,6 +239,11 @@
   outline: none;
   border: 2px solid var(--ink);
   padding: 11px;
+}
+
+.form-control:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .form-control.is-invalid {
@@ -309,6 +319,7 @@
   background-color: var(--paper);
   color: transparent;
   flex-shrink: 0;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
 .form-check__input.is-invalid + .form-check__box {
@@ -361,6 +372,7 @@
   border: 1px solid var(--ink);
   border-left: 4px solid var(--ink);
   border-radius: var(--r-paper);
+  animation: panelReveal 160ms ease;
 }
 
 .form-status[hidden] {
@@ -868,6 +880,7 @@ body.is-menu-open .site-header {
   padding: 0 6px;
   border-radius: var(--r-paper);
   color: var(--ink-secondary);
+  transition: color 120ms ease, background-color 120ms ease;
 }
 
 .lang-switch--mobile .lang-switch__item,
@@ -925,6 +938,7 @@ a.lang-switch__item:hover {
   padding: 12px var(--gutter-x) 24px;
   display: flex;
   flex-direction: column;
+  animation: panelReveal 160ms ease;
 }
 
 .mobile-drawer__head {
@@ -978,6 +992,7 @@ a.lang-switch__item:hover {
   line-height: 20px;
   font-weight: 600;
   color: var(--ink);
+  transition: background-color 120ms ease;
 }
 
 .m-drawer-row:hover {
@@ -1028,6 +1043,7 @@ a.lang-switch__item:hover {
   gap: 10px;
   min-height: 52px;
   padding: 7px 0;
+  transition: background-color 120ms ease;
 }
 
 .m-drawer-floor:hover,
@@ -1258,6 +1274,7 @@ a.lang-switch__item:hover {
     border: 1px solid var(--line-dark);
     border-top: 0;
     border-radius: 0 0 var(--r-paper) var(--r-paper);
+    animation: panelReveal 150ms ease;
   }
 
   .mega-grid {
@@ -1459,6 +1476,11 @@ a.lang-switch__item:hover {
   color: var(--ink-on-dark);
 }
 
+.site-footer a:focus-visible,
+.site-footer button:focus-visible {
+  outline-color: var(--ink-on-dark);
+}
+
 .site-footer > .container {
   padding-top: 48px;
   padding-bottom: 26px;
@@ -1531,6 +1553,7 @@ a.lang-switch__item:hover {
   font-size: 13px;
   line-height: 18px;
   color: var(--ink-on-dark-muted);
+  transition: color 120ms ease;
 }
 
 .footer-bottom {
@@ -1606,5 +1629,11 @@ a.lang-switch__item:hover {
 
   .footer-school-note {
     text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled) {
+    transform: none;
   }
 }

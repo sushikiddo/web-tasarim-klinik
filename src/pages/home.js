@@ -11,6 +11,7 @@ const locationMap = require('../components/kroki');
 const siteHeader = require('../components/header');
 const siteFooter = require('../components/footer');
 const pageLayout = require('../components/layout');
+const { getPageSeo, buildClinicJsonLd } = require('../site.config');
 
 function renderFloorPanel({ code, panel, t, basePath }) {
   const floorKey = code.toLowerCase();
@@ -30,9 +31,11 @@ function renderFloorPanel({ code, panel, t, basePath }) {
   const mapHtml = panel.hasPlanImage
     ? `<div class="floor-panel__map">
       <img
-        src="${escapeHtml(`${basePath}assets/3d/kat-2-rota.png`)}"
-        width="1600"
-        height="1000"
+        src="${escapeHtml(`${basePath}assets/3d/kat-2-rota.webp`)}"
+        width="1280"
+        height="800"
+        loading="lazy"
+        decoding="async"
         alt="${escapeHtml(panel.planAlt)}">
       <svg class="floor-panel__pins" viewBox="0 0 416 260" aria-hidden="true">
         <circle cx="121.7" cy="48.4" r="4" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="1.5"/>
@@ -200,7 +203,7 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
       const dayBoxes = t.doctors.dayShort
         .map(
           (short, i) =>
-            `<span class="day-box${doc.days[i] ? ' is-on' : ''}">${escapeHtml(short)}</span>`
+            `<span class="day-box${doc.days[i] ? ' is-on' : ''}" aria-hidden="true">${escapeHtml(short)}</span>`
         )
         .join('\n              ');
 
@@ -217,7 +220,7 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
           </div>
           <div class="doctor-days">
             <span class="doctor-days-label">${escapeHtml(t.doctors.daysLabel)}</span>
-            <div class="day-boxes" aria-label="${escapeHtml(activeDayNames)}">
+            <div class="day-boxes" role="img" aria-label="${escapeHtml(activeDayNames)}">
               ${dayBoxes}
             </div>
           </div>
@@ -312,9 +315,10 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
         <div class="m-ticket__lower">
           <div class="m-ticket__plan">
             <img
-              src="${escapeHtml(`${basePath}assets/3d/kat-2-rota-mobil.png`)}"
-              width="800"
-              height="640"
+              src="${escapeHtml(`${basePath}assets/3d/kat-2-rota-mobil.webp`)}"
+              width="600"
+              height="480"
+              decoding="async"
               alt="${escapeHtml(mh.ticket.planAlt)}">
             <svg class="m-plan-dots" viewBox="0 0 800 640" aria-hidden="true">
               <circle cx="161.5" cy="137.8" r="17" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="7"/>
@@ -395,15 +399,17 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
         <div class="hero-visual">
           <div class="hero-stage" id="hero-stage">
             <div class="hero-model-col">
-              <div class="hero-model-box" id="bina-model-box">
+              <div class="hero-model-box" id="bina-model-box" role="group" tabindex="0" aria-label="${escapeHtml(t.hero.modelCanvasLabel)}">
                 <img
                   class="hero-model-img"
                   id="bina-model-img"
-                  src="${escapeHtml(`${basePath}assets/3d/bina-kesit.png`)}"
-                  width="1600"
-                  height="1400"
+                  src="${escapeHtml(`${basePath}assets/3d/bina-kesit.webp`)}"
+                  width="1040"
+                  height="910"
+                  decoding="async"
+                  fetchpriority="high"
                   alt="${escapeHtml(t.hero.modelAlt)}">
-                <div class="hero-canvas-host" id="bina-canvas-host" aria-label="${escapeHtml(t.hero.modelCanvasLabel)}"></div>
+                <div class="hero-canvas-host" id="bina-canvas-host"></div>
               </div>
               <p class="hero-model-hint">
                 ${icon('rotate3d', { size: 16, strokeWidth: 1.5 })}
@@ -506,9 +512,11 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
           <figure class="route-figure">
             <div class="route-map">
               <img
-                src="${escapeHtml(`${basePath}assets/3d/kat-2-rota.png`)}"
-                width="1600"
-                height="1000"
+                src="${escapeHtml(`${basePath}assets/3d/kat-2-rota.webp`)}"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
                 alt="${escapeHtml(t.wayfinding.routeImageAlt)}">
 
               <svg class="route-leaders" viewBox="0 0 845 528" aria-hidden="true">
@@ -613,9 +621,11 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
         <div class="phone-col">
           <div class="phone-frame">
             <img
-              src="${escapeHtml(`${basePath}assets/img/mobil-ekran.jpg`)}"
+              src="${escapeHtml(`${basePath}assets/img/mobil-ekran.webp`)}"
               width="390"
               height="844"
+              loading="lazy"
+              decoding="async"
               alt="${escapeHtml(t.mobileApp.screenAlt)}">
           </div>
         </div>
@@ -691,12 +701,23 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
     </div>
   </section>`;
 
+  const seo = getPageSeo('home', t.lang);
+
   return pageLayout({
     lang: t.lang,
+    siteName: t.site.name,
     title: t.meta.homeTitle,
     description: t.meta.homeDescription,
     basePath,
     bodyClass: 'home-page',
+    skipLabel: t.meta.skipToMain,
+    canonicalUrl: seo.canonicalUrl,
+    alternates: seo.alternates,
+    ogImageUrl: seo.ogImageUrl,
+    ogImageWidth: seo.ogImageWidth,
+    ogImageHeight: seo.ogImageHeight,
+    ogImageAlt: t.meta.ogImageAlt,
+    jsonLd: buildClinicJsonLd({ t, pageUrl: seo.canonicalUrl, imageUrl: seo.ogImageUrl }),
     styles: ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css', 'styles/home.css'],
     extraHead: importMap,
     headerHtml: siteHeader({ t, basePath, isHome: true, langSwitchHref, mobileBar: 'home' }),

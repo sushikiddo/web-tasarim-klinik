@@ -15,6 +15,9 @@ module.exports = {
     homeHref: 'index.html',
   },
   meta: {
+    skipToMain: 'İçeriğe atla',
+    ogImageAlt:
+      'Akıllı Klinik: 9 bölüm, 4 kat, tek bina — kat planları, bina içi yol bulma ve tahlil sonuçları (Muratpaşa / Antalya)',
     homeTitle: 'Akıllı Klinik — Muratpaşa / Antalya',
     homeDescription:
       'Akıllı Klinik: 9 bölüm, 4 kat, tek bina. Hangi bölümün hangi katta olduğunu, asansörden muayene odasına giden yolu ve tahlil sonuçlarınızı kliniğe gelmeden önce görün.',
