@@ -10,6 +10,9 @@ const ASSETS_DIR = path.join(ROOT, 'assets');
 
 const tr = require('./src/i18n/tr');
 const renderHomePage = require('./src/pages/home');
+const renderCardiologyPage = require('./src/pages/cardiology');
+const renderContactPage = require('./src/pages/contact');
+const renderNotFoundPage = require('./src/pages/notFound');
 
 function ensureDir(dirPath) {
   fs.mkdirSync(dirPath, { recursive: true });
@@ -46,10 +49,14 @@ function build() {
   copyDirRecursive(ASSETS_DIR, path.join(DIST_DIR, 'assets'));
 
   // 1. Aşama: Türkçe ana sayfa
-  const homeHtml = renderHomePage({ t: tr, basePath: '' });
-  writePage('index.html', homeHtml);
+  writePage('index.html', renderHomePage({ t: tr, basePath: '' }));
 
-  console.log('Derleme tamamlandı: dist/index.html');
+  // 2. Aşama: Kardiyoloji, İletişim ve 404
+  writePage('kardiyoloji/index.html', renderCardiologyPage({ t: tr, basePath: '../' }));
+  writePage('iletisim/index.html', renderContactPage({ t: tr, basePath: '../' }));
+  writePage('404.html', renderNotFoundPage({ t: tr, basePath: '' }));
+
+  console.log('Derleme tamamlandı: dist/index.html, dist/kardiyoloji/index.html, dist/iletisim/index.html, dist/404.html');
 }
 
 build();

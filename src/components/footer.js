@@ -4,7 +4,7 @@ const { escapeHtml, resolveHref } = require('./html');
 const { logoMark } = require('./icons');
 
 function siteFooter({ t, basePath = '' }) {
-  const brandHref = basePath ? `${basePath}index.html` : '#';
+  const brandHref = basePath ? `${basePath}index.html` : './';
 
   const colsHtml = t.footer.columns
     .map((col, idx) => {

@@ -6,6 +6,7 @@ const button = require('../components/button');
 const floorBadge = require('../components/floorBadge');
 const doorPlate = require('../components/doorPlate');
 const sectionHead = require('../components/sectionHead');
+const emergencyNote = require('../components/emergencyNote');
 const locationMap = require('../components/kroki');
 const siteHeader = require('../components/header');
 const siteFooter = require('../components/footer');
@@ -220,7 +221,7 @@ function renderHomePage({ t, basePath = '' }) {
             </div>
           </div>
           <div class="doctor-action">
-            <a class="row-link row-link--lg" href="${escapeHtml(resolveHref(t.doctors.actionHref, basePath))}">${escapeHtml(t.doctors.actionLabel)}</a>
+            <a class="row-link row-link--lg" href="${escapeHtml(resolveHref(doc.href || t.doctors.actionHref, basePath))}">${escapeHtml(t.doctors.actionLabel)}</a>
           </div>
         </li>`;
     })
@@ -567,7 +568,7 @@ function renderHomePage({ t, basePath = '' }) {
             <p class="contact-text">${escapeHtml(t.contact.insuranceText)}</p>
           </div>
 
-          <p class="emergency-note">${escapeHtml(t.site.emergencyNote)}</p>
+          ${emergencyNote(t.site.emergencyNote)}
         </div>
 
         <div class="contact-right">

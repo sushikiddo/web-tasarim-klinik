@@ -7,6 +7,7 @@ function pageLayout({
   title,
   description,
   basePath = '',
+  bodyClass = '',
   styles = ['assets/fonts/fonts.css', 'styles/tokens.css', 'styles/base.css', 'styles/components.css'],
   extraHead = '',
   headerHtml = '',
@@ -40,7 +41,7 @@ function pageLayout({
 ${styleLinks}
 ${extraHead}
 </head>
-<body>
+<body${bodyClass ? ` class="${escapeHtml(bodyClass)}"` : ''}>
 ${headerHtml}
 <main>
 ${mainHtml}

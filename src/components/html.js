@@ -20,6 +20,9 @@ function resolveHref(href, basePath = '') {
   ) {
     return href;
   }
+  if (!basePath && href.startsWith('index.html#')) {
+    return href.slice('index.html'.length);
+  }
   return `${basePath}${href}`;
 }
 

@@ -168,4 +168,118 @@
     modScript.src = bina3dSrc;
     document.body.appendChild(modScript);
   }
+
+  // 6. Klinik formları (Kardiyoloji randevu + İletişim yazışma): doğrulama ve örnek onay
+  const clinicForms = Array.from(document.querySelectorAll('[data-clinic-form]'));
+
+  function setFieldError(form, field, message) {
+    if (!field) return;
+    const errEl = form.querySelector(`[data-error-for="${field.id}"]`);
+    const hasError = Boolean(message);
+    field.classList.toggle('is-invalid', hasError);
+    if (hasError) {
+      field.setAttribute('aria-invalid', 'true');
+    } else {
+      field.removeAttribute('aria-invalid');
+    }
+    if (errEl) {
+      errEl.textContent = message || '';
+      errEl.hidden = !hasError;
+    }
+  }
+
+  function validateField(form, field) {
+    if (!field) return true;
+    const name = field.name;
+    const val = field.type === 'checkbox' ? field.checked : field.value.trim();
+
+    if (name === 'name') {
+      const ok = typeof val === 'string' && val.length >= 3;
+      setFieldError(form, field, ok ? '' : form.dataset.msgName || '');
+      return ok;
+    }
+
+    if (name === 'phone') {
+      const digits = typeof val === 'string' ? val.replace(/\D/g, '') : '';
+      const ok = digits.length >= 10 && digits.length <= 15;
+      setFieldError(form, field, ok ? '' : form.dataset.msgPhone || '');
+      return ok;
+    }
+
+    if (name === 'topic') {
+      const ok = typeof val === 'string' && val.length > 0;
+      setFieldError(form, field, ok ? '' : form.dataset.msgTopic || '');
+      return ok;
+    }
+
+    if (name === 'message') {
+      const ok = typeof val === 'string' && val.length >= 10;
+      setFieldError(form, field, ok ? '' : form.dataset.msgMessage || '');
+      return ok;
+    }
+
+    if (name === 'kvkk') {
+      const ok = Boolean(val);
+      setFieldError(form, field, ok ? '' : form.dataset.msgKvkk || '');
+      return ok;
+    }
+
+    return true;
+  }
+
+  clinicForms.forEach((form) => {
+    const statusBox = form.querySelector('[data-form-status]');
+    const statusTitle = form.querySelector('[data-form-status-title]');
+    const statusBody = form.querySelector('[data-form-status-body]');
+    const fields = Array.from(form.querySelectorAll('input, select, textarea'));
+
+    fields.forEach((field) => {
+      if (field.tagName === 'SELECT') {
+        const syncPlaceholder = () => {
+          field.classList.toggle('is-placeholder', field.value === '');
+        };
+        field.addEventListener('change', syncPlaceholder);
+        syncPlaceholder();
+      }
+
+      const evt = field.type === 'checkbox' || field.tagName === 'SELECT' ? 'change' : 'input';
+      field.addEventListener(evt, () => {
+        if (field.classList.contains('is-invalid')) {
+          validateField(form, field);
+        }
+        if (statusBox && !statusBox.hidden) {
+          statusBox.hidden = true;
+        }
+      });
+    });
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+
+      let firstInvalid = null;
+      fields.forEach((field) => {
+        if (!field.required) return;
+        const ok = validateField(form, field);
+        if (!ok && !firstInvalid) {
+          firstInvalid = field;
+        }
+      });
+
+      if (firstInvalid) {
+        if (statusBox) statusBox.hidden = true;
+        firstInvalid.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const template = form.dataset.successTemplate || '';
+      const message = template.replace(/\{(\w+)\}/g, (_, key) => String(data.get(key) || '').trim());
+
+      if (statusBox && statusTitle && statusBody) {
+        statusTitle.textContent = form.dataset.successTitle || '';
+        statusBody.textContent = message;
+        statusBox.hidden = false;
+      }
+    });
+  });
 })();

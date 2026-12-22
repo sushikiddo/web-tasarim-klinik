@@ -16,7 +16,17 @@ module.exports = {
     homeTitle: 'Akıllı Klinik — Muratpaşa / Antalya',
     homeDescription:
       'Akıllı Klinik: 9 bölüm, 4 kat, tek bina. Hangi bölümün hangi katta olduğunu, asansörden muayene odasına giden yolu ve tahlil sonuçlarınızı kliniğe gelmeden önce görün.',
+    cardiologyTitle: 'Kardiyoloji · K2 · Oda 204 — Akıllı Klinik',
+    cardiologyDescription:
+      'Akıllı Klinik Kardiyoloji bölümü (2. Kat, Oda 204–205): muayene, EKG, efor testi, Uzm. Dr. Mehmet Özkan çalışma saatleri, yol tarifi ve randevu formu.',
+    contactTitle: 'İletişim ve Ulaşım — Akıllı Klinik',
+    contactDescription:
+      'Akıllı Klinik adres, telefon, çalışma saatleri, otopark ve toplu taşıma bilgileri, konum krokisi, yazışma formu ve sık sorulan sorular.',
+    notFoundTitle: 'Sayfa Bulunamadı (404) — Akıllı Klinik',
+    notFoundDescription:
+      'Aradığınız sayfa Akıllı Klinik sitesinde bulunamadı. Ana sayfa, Kardiyoloji veya İletişim sayfalarına geçiş yapabilirsiniz.',
   },
+  breadcrumbLabel: 'Sayfa konumu',
   floors: {
     Z: {
       code: 'Z',
@@ -48,49 +58,52 @@ module.exports = {
     mobileMenuLabel: 'Menü',
     mobileNavLabel: 'Mobil menü',
     ctaLabel: 'Randevu Al',
-    ctaHref: '#bolumler',
+    ctaHref: 'kardiyoloji/#randevu',
     navItems: [
-      { slug: 'bolumler', label: 'Bölümler', href: '#bolumler', hasDropdown: true },
-      { slug: 'hekimler', label: 'Hekimler', href: '#hekimler' },
-      { slug: 'yol_bulma', label: 'Binada Yol Bulma', href: '#yol-bulma' },
-      { slug: 'sonuc_sorgula', label: 'Sonuç Sorgula', href: '#sonuc' },
-      { slug: 'iletisim', label: 'İletişim', href: '#iletisim' },
+      { slug: 'bolumler', label: 'Bölümler', href: 'index.html#bolumler', hasDropdown: true },
+      { slug: 'hekimler', label: 'Hekimler', href: 'index.html#hekimler' },
+      { slug: 'yol_bulma', label: 'Binada Yol Bulma', href: 'index.html#yol-bulma' },
+      { slug: 'sonuc_sorgula', label: 'Sonuç Sorgula', href: 'index.html#sonuc' },
+      { slug: 'iletisim', label: 'İletişim', href: 'iletisim/' },
+    ],
+    mobileSubLinks: [
+      { label: 'Kardiyoloji (K2 · Oda 204)', href: 'kardiyoloji/' },
     ],
     dropdown: {
       ariaLabel: 'Bölümler menüsü',
       allLinkLabel: 'Tüm bölümler ve bugünkü saatler →',
-      allLinkHref: '#bolumler',
+      allLinkHref: 'index.html#bolumler',
       elevatorNote: 'Asansör ve merdiven her katta kuzey-batı köşededir.',
       floors: [
         {
           code: 'Z',
           items: [
-            { name: 'Danışma ve Kayıt', room: 'Z01', href: '#bolumler' },
-            { name: 'Laboratuvar / Kan Alma', room: 'Z04', href: '#bolumler' },
-            { name: 'Bekleme Salonu', room: 'Z', href: '#yol-bulma' },
+            { name: 'Danışma ve Kayıt', room: 'Z01', href: 'iletisim/' },
+            { name: 'Laboratuvar / Kan Alma', room: 'Z04', href: 'index.html#bolumler' },
+            { name: 'Bekleme Salonu', room: 'Z', href: 'index.html#yol-bulma' },
           ],
         },
         {
           code: 'K1',
           items: [
-            { name: 'Dahiliye', room: '101–103', href: '#bolumler' },
-            { name: 'Kadın Hastalıkları', room: '106', href: '#bolumler' },
-            { name: 'Göz Hastalıkları', room: '108', href: '#bolumler' },
+            { name: 'Dahiliye', room: '101–103', href: 'index.html#bolumler' },
+            { name: 'Kadın Hastalıkları', room: '106', href: 'index.html#bolumler' },
+            { name: 'Göz Hastalıkları', room: '108', href: 'index.html#bolumler' },
           ],
         },
         {
           code: 'K2',
           items: [
-            { name: 'Kardiyoloji', room: '204–205', href: '#bolumler', highlight: true },
-            { name: 'Çocuk Sağlığı', room: '208–209', href: '#bolumler' },
-            { name: 'Dermatoloji', room: '211', href: '#bolumler' },
+            { name: 'Kardiyoloji', room: '204–205', href: 'kardiyoloji/', highlight: true },
+            { name: 'Çocuk Sağlığı', room: '208–209', href: 'index.html#bolumler' },
+            { name: 'Dermatoloji', room: '211', href: 'index.html#bolumler' },
           ],
         },
         {
           code: 'K3',
           items: [
-            { name: 'Görüntüleme · Röntgen', room: '301–303', href: '#bolumler' },
-            { name: 'Fizik Tedavi', room: '306', href: '#bolumler' },
+            { name: 'Görüntüleme · Röntgen', room: '301–303', href: 'index.html#bolumler' },
+            { name: 'Fizik Tedavi', room: '306', href: 'index.html#bolumler' },
           ],
         },
       ],
@@ -142,7 +155,7 @@ module.exports = {
         doctor: 'Uzm. Dr. Selin Kaya',
         hours: '08:00 – 11:00',
         slot: '09:15',
-        href: '#iletisim',
+        href: 'iletisim/',
       },
       {
         slug: 'dahiliye',
@@ -152,7 +165,7 @@ module.exports = {
         doctor: 'Uzm. Dr. Ahmet Yılmaz',
         hours: '08:30 – 17:30',
         slot: '10:00',
-        href: '#iletisim',
+        href: 'iletisim/',
       },
       {
         slug: 'kadin_hastaliklari',
@@ -162,7 +175,7 @@ module.exports = {
         doctor: 'Op. Dr. Zeynep Arslan',
         hours: '09:00 – 17:00',
         slot: '11:30',
-        href: '#iletisim',
+        href: 'iletisim/',
       },
       {
         slug: 'goz',
@@ -172,7 +185,7 @@ module.exports = {
         doctor: 'Op. Dr. Burak Demir',
         hours: '09:00 – 18:00',
         slot: '10:45',
-        href: '#iletisim',
+        href: 'iletisim/',
       },
       {
         slug: 'kardiyoloji',
@@ -182,7 +195,7 @@ module.exports = {
         doctor: 'Uzm. Dr. Mehmet Özkan',
         hours: '08:30 – 16:30',
         slot: '13:30',
-        href: '#iletisim',
+        href: 'kardiyoloji/',
       },
       {
         slug: 'cocuk_sagligi',
@@ -192,7 +205,7 @@ module.exports = {
         doctor: 'Uzm. Dr. Elif Çelik',
         hours: '08:30 – 18:00',
         slot: '09:45',
-        href: '#iletisim',
+        href: 'iletisim/',
       },
       {
         slug: 'dermatoloji',
@@ -202,7 +215,7 @@ module.exports = {
         doctor: 'Uzm. Dr. Deniz Aydın',
         hours: '10:00 – 18:00',
         slot: '14:00',
-        href: '#iletisim',
+        href: 'iletisim/',
       },
       {
         slug: 'goruntuleme',
@@ -212,7 +225,7 @@ module.exports = {
         doctor: 'Uzm. Dr. Hakan Koç',
         hours: '08:30 – 19:00',
         slot: '10:15',
-        href: '#iletisim',
+        href: 'iletisim/',
       },
       {
         slug: 'fizik_tedavi',
@@ -222,7 +235,7 @@ module.exports = {
         doctor: 'Uzm. Dr. Ayşe Şahin',
         hours: '09:00 – 17:00',
         slot: '15:00',
-        href: '#iletisim',
+        href: 'iletisim/',
       },
     ],
     floorPanels: {
@@ -410,7 +423,7 @@ module.exports = {
     dayShort: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'],
     dayFull: ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
     actionLabel: 'Randevu →',
-    actionHref: '#bolumler',
+    actionHref: 'iletisim/',
     items: [
       {
         name: 'Uzm. Dr. Ahmet Yılmaz',
@@ -419,6 +432,7 @@ module.exports = {
         floor: 'K1',
         room: '101',
         days: [1, 1, 1, 1, 1, 0],
+        href: 'iletisim/',
       },
       {
         name: 'Op. Dr. Zeynep Arslan',
@@ -427,6 +441,7 @@ module.exports = {
         floor: 'K1',
         room: '106',
         days: [1, 0, 1, 1, 1, 0],
+        href: 'iletisim/',
       },
       {
         name: 'Op. Dr. Burak Demir',
@@ -435,6 +450,7 @@ module.exports = {
         floor: 'K1',
         room: '108',
         days: [1, 1, 1, 1, 0, 1],
+        href: 'iletisim/',
       },
       {
         name: 'Uzm. Dr. Mehmet Özkan',
@@ -443,6 +459,7 @@ module.exports = {
         floor: 'K2',
         room: '204',
         days: [0, 1, 1, 1, 1, 0],
+        href: 'kardiyoloji/',
       },
       {
         name: 'Uzm. Dr. Elif Çelik',
@@ -451,6 +468,7 @@ module.exports = {
         floor: 'K2',
         room: '208',
         days: [1, 1, 1, 0, 1, 1],
+        href: 'iletisim/',
       },
       {
         name: 'Uzm. Dr. Deniz Aydın',
@@ -459,6 +477,7 @@ module.exports = {
         floor: 'K2',
         room: '211',
         days: [1, 1, 1, 1, 0, 0],
+        href: 'iletisim/',
       },
     ],
   },
@@ -534,32 +553,355 @@ module.exports = {
       {
         title: 'KLİNİK',
         links: [
-          { label: 'Bölümler', href: '#bolumler' },
-          { label: 'Hekimler', href: '#hekimler' },
-          { label: 'Binada Yol Bulma', href: '#yol-bulma' },
-          { label: 'Çalışma Saatleri', href: '#iletisim' },
+          { label: 'Bölümler', href: 'index.html#bolumler' },
+          { label: 'Hekimler', href: 'index.html#hekimler' },
+          { label: 'Binada Yol Bulma', href: 'index.html#yol-bulma' },
+          { label: 'Çalışma Saatleri', href: 'iletisim/#saatler' },
         ],
       },
       {
         title: 'HASTA İŞLEMLERİ',
         links: [
-          { label: 'Randevu Al', href: '#bolumler' },
-          { label: 'Sonuç Sorgula', href: '#sonuc' },
-          { label: 'Mobil Uygulama', href: '#mobil' },
-          { label: 'Anlaşmalı Sigortalar', href: '#iletisim' },
+          { label: 'Randevu Al', href: 'kardiyoloji/#randevu' },
+          { label: 'Sonuç Sorgula', href: 'index.html#sonuc' },
+          { label: 'Mobil Uygulama', href: 'index.html#mobil' },
+          { label: 'Anlaşmalı Sigortalar', href: 'iletisim/#ulasim' },
         ],
       },
       {
         title: 'BİLGİ VE YASAL',
         links: [
-          { label: 'KVKK Aydınlatma Metni', href: '#iletisim' },
-          { label: 'Hasta Hakları', href: '#iletisim' },
-          { label: 'Çerez Politikası', href: '#iletisim' },
-          { label: 'İletişim', href: '#iletisim' },
+          { label: 'KVKK Aydınlatma Metni', href: 'iletisim/#bize-yazin' },
+          { label: 'Hasta Hakları', href: 'iletisim/' },
+          { label: 'Çerez Politikası', href: 'iletisim/' },
+          { label: 'İletişim', href: 'iletisim/' },
         ],
       },
     ],
     copyright: '© 2026 Akıllı Klinik · Muratpaşa / Antalya',
     schoolNote: 'KVKK Aydınlatma Metni · Okul projesi için örnek veriler içerir.',
+  },
+  cardiology: {
+    breadcrumb: [
+      { label: 'Ana Sayfa', href: 'index.html' },
+      { label: 'Bölümler', href: 'index.html#bolumler' },
+      { label: 'Kardiyoloji' },
+    ],
+    eyebrow: '2. KAT · ODA 204 · EKG / EFOR: ODA 205',
+    title: 'Kardiyoloji · K2 · Oda 204',
+    lead: 'Kalp ve damar hastalıkları muayenesi, dinlenme EKG kaydı ve efor testi 2. kattaki 204 ve 205 numaralı odalarda yapılır. Kayıt işlemi zemin katta Z01 bankosunda tamamlanır.',
+    primaryCta: { label: 'Randevu Al', href: '#randevu' },
+    secondaryCta: { label: 'Oda 204 Yol Tarifi', href: '#yol-tarifi' },
+    summaryAriaLabel: 'Kardiyoloji özet bilgileri',
+    summaryRows: [
+      { key: 'KONUM', val: '2. Kat (K2) · Oda 204', strong: false },
+      { key: 'EKG / EFOR', val: 'Oda 205 (bitişik oda)', strong: false },
+      { key: 'HEKİM', val: 'Uzm. Dr. Mehmet Özkan', strong: false },
+      { key: 'GÜNLER', val: 'Salı – Cuma · 08:30–16:30', strong: false },
+      { key: 'İLK BOŞ', val: '30 Aralık Çarşamba · 13:30', strong: true },
+    ],
+    symptoms: {
+      code: '01',
+      title: 'Ne zaman gelinir?',
+      rightNote: 'Bilgilendirme amaçlıdır, tanı yerine geçmez',
+      items: [
+        { num: '01', text: 'Göğüste baskı, sıkışma veya yürüyüş ve merdivenle artan ağrı hissedildiğinde' },
+        { num: '02', text: 'Çarpıntı, düzensiz kalp atımı veya açıklanamayan baş dönmesi yaşandığında' },
+        { num: '03', text: 'Günlük efor sırasında çabuk yorulma ve nefes darlığı oluştuğunda' },
+        { num: '04', text: 'Tansiyon ölçümleri düzenli olarak yüksek çıktığında veya ilaç takibi gerektiğinde' },
+        { num: '05', text: 'Ayak bileklerinde ve bacaklarda tekrarlayan şişlik görüldüğünde' },
+        { num: '06', text: 'Ailede erken yaşta kalp hastalığı öyküsü bulunanların periyodik kontrolünde' },
+      ],
+      noteTitle: 'Hekim değerlendirmesi hakkında',
+      noteBody:
+        'Bu belirtiler tek başına bir hastalık tanısı anlamına gelmez. Hangi tetkikin (EKG, efor testi veya kan tahlili) gerekli olduğuna muayene sonrasında hekim karar verir. Önceki raporlarınızı yanınızda getirmeniz değerlendirmeyi hızlandırır.',
+      emergencyText:
+        "Ani başlayan şiddetli göğüs ağrısı, soğuk terleme veya bayılma durumunda 112'yi arayın; kliniğimizde acil servis yoktur.",
+    },
+    procedures: {
+      code: '02',
+      title: 'Yapılan işlemler',
+      rightNote: 'Süreler ortalama muayene akışına göredir',
+      columns: {
+        name: 'İŞLEM',
+        scope: 'KAPSAM',
+        room: 'KAT / ODA',
+        dur: 'SÜRE',
+      },
+      rows: [
+        {
+          name: 'Kardiyoloji Muayenesi',
+          scope: 'Tıbbi öykü alma, tansiyon ölçümü, kalp ve akciğer dinleme, düzenli ilaçların gözden geçirilmesi.',
+          room: 'Oda 204',
+          dur: '20 – 25 dk',
+        },
+        {
+          name: 'Elektrokardiyografi (EKG)',
+          scope: 'Dinlenme hâlinde 12 derivasyonlu kalp ritmi kaydı; aynı gün hekim tarafından değerlendirilir.',
+          room: 'Oda 205',
+          dur: '10 dk',
+        },
+        {
+          name: 'Efor Testi (Treadmill)',
+          scope: 'Koşu bandında kontrollü yük altında kalp ritmi ve kan basıncı izlemi; randevu ile yapılır.',
+          room: 'Oda 205',
+          dur: '30 – 40 dk',
+        },
+        {
+          name: 'Kontrol Muayenesi',
+          scope: 'EKG, efor ve laboratuvar sonuçlarının birlikte değerlendirilmesi ve takip planı.',
+          room: 'Oda 204',
+          dur: '15 dk',
+        },
+      ],
+      footnote:
+        'Gerekli görülen kan tahlilleri zemin kattaki Laboratuvar (Z04) biriminde 08:00–11:00 saatleri arasında alınır.',
+    },
+    doctor: {
+      code: '03',
+      title: 'Bölüm hekimi ve haftalık saatler',
+      name: 'Uzm. Dr. Mehmet Özkan',
+      role: 'Kardiyoloji Uzmanı',
+      roomInfo: 'Oda 204 · EKG / Efor: 205',
+      areasLabel: 'ÇALIŞMA ALANLARI',
+      areasText:
+        'Erişkin kardiyoloji muayenesi, hipertansiyon takibi, ritim değerlendirmesi, EKG ve efor testi yorumlama.',
+      scheduleAriaLabel: 'Uzm. Dr. Mehmet Özkan haftalık çalışma saatleri',
+      schedule: [
+        { day: 'Pazartesi', hours: 'Muayene yok', note: '—', active: false, today: false },
+        { day: 'Salı', hours: '08:30 – 16:30', note: 'Oda 204 · EKG / Efor: 205', active: true, today: false },
+        { day: 'Çarşamba (Bugün · 30 Aralık)', hours: '08:30 – 16:30', note: 'İlk boş: 13:30', active: true, today: true },
+        { day: 'Perşembe', hours: '08:30 – 16:30', note: 'Oda 204 · EKG / Efor: 205', active: true, today: false },
+        { day: 'Cuma', hours: '08:30 – 16:30', note: 'Oda 204 · EKG / Efor: 205', active: true, today: false },
+        { day: 'Cumartesi', hours: 'Muayene yok', note: '—', active: false, today: false },
+      ],
+    },
+    prep: {
+      code: '04',
+      title: 'Muayeneye hazırlık',
+      left: [
+        {
+          num: '01',
+          title: '15 dakika önce danışmaya uğrayın',
+          body: 'T.C. kimlik kartınızla zemin kat Z01 bankosunda kayıt yaptırıp sıra numaranızı alın.',
+        },
+        {
+          num: '02',
+          title: 'Kullandığınız ilaçların listesini getirin',
+          body: 'Düzenli aldığınız tüm ilaçların adlarını ve günlük dozlarını not ederek yanınızda bulundurun.',
+        },
+        {
+          num: '03',
+          title: 'Eski EKG ve tahlil belgeleriniz',
+          body: 'Son 6 aya ait EKG, ekokardiyografi veya kan tahlili sonuçlarınız varsa muayeneye getirin.',
+        },
+      ],
+      right: [
+        {
+          num: '04',
+          title: 'Efor testi için uygun kıyafet',
+          body: 'Efor testi planlandıysa yürüyüş ayakkabısı ve göğüs elektrotları için iki parçalı rahat kıyafet giyin.',
+        },
+        {
+          num: '05',
+          title: 'Test öncesi yeme ve içme',
+          body: 'Efor testinden 2 saat önce ağır yemek, kahve ve sigaradan kaçının; su içebilirsiniz.',
+        },
+        {
+          num: '06',
+          title: 'İlaçlarınızı hekim onayı olmadan kesmeyin',
+          body: 'Hekiminiz özellikle belirtmedikçe tansiyon veya kalp ilaçlarınızı randevu günü bırakmayın.',
+        },
+      ],
+    },
+    route: {
+      code: '05',
+      title: '2. Kat · Oda 204 yol tarifi',
+      rightNote: 'Asansör kuzey-batı köşededir',
+      steps: [
+        {
+          num: '1',
+          title: 'Zemin katta kayıt (Z01)',
+          body: 'Girişten hemen sonra danışma bankosunda kimliğinizle kaydınızı tamamlayın.',
+        },
+        {
+          num: '2',
+          title: 'Asansörle 2. kata (K2) çıkın',
+          body: 'Kuzey-batı köşedeki asansör ve merdiven doğrudan mavi K2 katına çıkar.',
+        },
+        {
+          num: '3',
+          title: '35 metre düz ilerleyin',
+          body: 'Asansörden çıkınca koridoru takip edin; Kardiyoloji (Oda 204) sağda, EKG/efor (Oda 205) bitişiğindedir.',
+        },
+      ],
+      stripTitle: '2. Kat · Kardiyoloji (Oda 204) ve EKG / Efor (Oda 205)',
+      stripMeta: 'ASANSÖR → ODA 204 · 35 m',
+      imageAlt:
+        '2. Kat planı: kuzey-batı asansörden 204 numaralı Kardiyoloji ve 205 numaralı EKG / Efor odasına 35 metrelik yürüyüş rotası',
+      pinElevator: 'Asansör · Merdiven',
+      pinRoom: 'Oda 204 · Kardiyoloji',
+      caption:
+        'Yürüyüş yaklaşık 1 dakika. Tekerlekli sandalye erişimi asansör ve koridor boyunca kesintisizdir.',
+    },
+    form: {
+      code: '06',
+      title: 'Kardiyoloji randevu formu',
+      deptHeading: 'Kardiyoloji · Oda 204',
+      infoLines: [
+        'Hekim: Uzm. Dr. Mehmet Özkan',
+        'En yakın boş saat: 30 Aralık Çarşamba · 13:30',
+        'Randevu onayı SMS ile telefonunuza gönderilir.',
+      ],
+      phoneLabel: 'TELEFONLA RANDEVU',
+      fields: {
+        nameLabel: 'AD SOYAD',
+        namePlaceholder: 'Ayşe Kaya',
+        phoneLabel: 'TELEFON',
+        phonePlaceholder: '0 (5XX) XXX XX XX',
+        procedureLabel: 'İŞLEM TÜRÜ',
+        procedureOptions: [
+          'Kardiyoloji Muayenesi (Oda 204)',
+          'Elektrokardiyografi (EKG) (Oda 205)',
+          'Efor Testi (Treadmill) (Oda 205)',
+          'Kontrol Muayenesi (Oda 204)',
+        ],
+        slotLabel: 'TARİH VE SAAT',
+        slotOptions: [
+          '30 Aralık Çarşamba · 13:30',
+          '30 Aralık Çarşamba · 14:30',
+          '31 Aralık Perşembe · 09:30',
+          '31 Aralık Perşembe · 11:00',
+          '2 Ocak Cuma · 10:00',
+        ],
+        noteLabel: 'KISA NOT (İSTEĞE BAĞLI)',
+        notePlaceholder: 'Varsa önceki EKG veya ilaç bilgisini kısaca belirtebilirsiniz',
+        kvkkLabel: 'KVKK aydınlatma metnini okudum, randevu kaydım için onaylıyorum.',
+      },
+      submitLabel: 'Randevuyu Onayla',
+      callLabel: 'Telefonla Ara',
+      successTitle: 'Randevu talebiniz alındı (örnek gösterim)',
+      successTemplate:
+        '{name} adına {procedure} için {slot} saatine ön kayıt oluşturuldu. Bu site okul projesidir; gerçek gönderim yapılmaz.',
+    },
+  },
+  contactPage: {
+    breadcrumb: [
+      { label: 'Ana Sayfa', href: 'index.html' },
+      { label: 'İletişim' },
+    ],
+    title: 'İletişim ve ulaşım',
+    lead: 'Tek bina, 4 kat. Danışma ve hasta kayıt bankosu zemin katta Z01 numaralı noktadadır.',
+    strip: {
+      addressLabel: 'ADRES',
+      phoneEmailLabel: 'TELEFON VE E-POSTA',
+      deskLabel: 'DANIŞMA VE KAYIT',
+      deskLines: ['Zemin Kat · Banko Z01', 'Kimliğinizle 15 dk önce başvurun'],
+    },
+    hoursAndTransit: {
+      code: '01',
+      title: 'Çalışma saatleri ve ulaşım',
+      hoursLabel: 'ÇALIŞMA SAATLERİ',
+      hoursRows: [
+        { day: 'Pazartesi – Cuma', val: '08:00 – 20:00', muted: false, badge: null },
+        { day: 'Cumartesi', val: '09:00 – 14:00', muted: false, badge: null },
+        { day: 'Pazar', val: 'Kapalı', muted: true, badge: null },
+        { day: 'Kan Alma / Laboratuvar (Z04)', val: '08:00 – 11:00', muted: false, badge: 'Z' },
+      ],
+      transitLabel: 'ULAŞIM VE SİGORTA',
+      transitRows: [
+        {
+          key: 'OTOPARK',
+          body: 'Otopark girişi binanın arkasındadır (tek bina, arka sokaktan giriş). Hastalar için ilk 2 saat ücretsizdir.',
+        },
+        {
+          key: 'TOPLU TAŞIMA',
+          body: 'Otobüs: Lara Cad. üzerindeki durakta inin; ana giriş cadde tarafındadır.',
+        },
+        {
+          key: 'SİGORTA',
+          body: 'SGK ve anlaşmalı özel sigortalar; poliçenizi danışmaya sorun.',
+        },
+      ],
+      floorSummaryLabel: 'TEK BİNA · 4 KAT YÖNLENDİRME ÖZETİ',
+    },
+    form: {
+      code: '02',
+      title: 'Bize yazın',
+      replyTitle: 'Yanıt süresi',
+      replyBody:
+        'Yazışma formundan gelen sorular hafta içi 08:30–18:00 saatleri arasında danışma ekibi tarafından yanıtlanır.',
+      medicalTitle: 'Tıbbi danışma notu',
+      medicalBody:
+        'Bu form üzerinden tanı veya ilaç önerisi verilmez. Muayene ve tetkik için randevu alabilir veya danışmayı arayabilirsiniz.',
+      fields: {
+        nameLabel: 'AD SOYAD',
+        namePlaceholder: 'Adınız ve soyadınız',
+        phoneLabel: 'TELEFON',
+        phonePlaceholder: '0 (5XX) XXX XX XX',
+        topicLabel: 'KONU',
+        topicPlaceholder: 'Konu seçin · Randevu / Tahlil Sonucu / Ulaşım / Diğer',
+        topicOptions: ['Randevu', 'Tahlil Sonucu', 'Ulaşım ve Otopark', 'Diğer'],
+        messageLabel: 'MESAJINIZ',
+        messagePlaceholder: 'Sorunuzu veya talebinizi kısaca yazın',
+        kvkkLabel: 'KVKK aydınlatma metnini okudum, tarafıma dönüş yapılmasını onaylıyorum.',
+      },
+      submitLabel: 'Mesajı Gönder',
+      successTitle: 'Mesajınız alındı (örnek gösterim)',
+      successTemplate:
+        '{name}, "{topic}" konusundaki mesajınız danışma kaydına işlendi. Bu site okul projesidir; gerçek gönderim yapılmaz.',
+    },
+    faq: {
+      code: '03',
+      title: 'Sık sorulan sorular',
+      items: [
+        {
+          num: '01',
+          q: 'Kan tahlili için aç gelmek gerekir mi?',
+          a: 'Kan alma birimi (Z04) 08:00–11:00 saatleri arasında çalışır. Açlık kan şekeri ve kolesterol testleri için 8–10 saat açlık gerekir; su içebilirsiniz.',
+        },
+        {
+          num: '02',
+          q: 'Randevuya geç kalırsam ne olur?',
+          a: 'Randevunuzdan 15 dakika önce zemin kat danışmada (Z01) kayıt yaptırmanız gerekir. 15 dakikayı aşan gecikmelerde sıranız bir sonraki uygun saate aktarılır.',
+        },
+        {
+          num: '03',
+          q: 'Kontrol muayenesi ücretsiz mi?',
+          a: 'Aynı bölümde ilk muayeneden sonraki 10 gün içinde yapılan sonuç değerlendirme ve kontrol muayenesi ücretsizdir.',
+        },
+        {
+          num: '04',
+          q: 'Otopark ve engelli erişimi nasıl sağlanır?',
+          a: 'Otopark girişi binanın arkasındadır ve hastalar için ilk 2 saat ücretsizdir. Zemin kat girişi düz ayaktır; kuzey-batı köşedeki asansör tüm katlara çıkar.',
+        },
+      ],
+    },
+  },
+  notFound: {
+    breadcrumb: [
+      { label: 'Ana Sayfa', href: 'index.html' },
+      { label: '404' },
+    ],
+    plateTop: 'HATA',
+    plateCode: '404',
+    eyebrow: 'SAYFA BULUNAMADI',
+    title: 'Aradığınız sayfa klinikte bulunamadı.',
+    lead: 'Bağlantı taşınmış ya da adres hatalı yazılmış olabilir. Ana sayfaya dönebilir, Kardiyoloji bölümüne geçebilir veya iletişim sayfasından danışmaya ulaşabilirsiniz.',
+    primaryCta: { label: 'Ana Sayfaya Dön', href: 'index.html' },
+    secondaryCta: { label: 'İletişim ve Ulaşım', href: 'iletisim/' },
+    quickTitle: 'HIZLI YÖNLENDİRME',
+    quickLinks: [
+      { code: 'Z', label: 'Ana Sayfa · 9 bölüm ve 3B bina kesiti', href: 'index.html' },
+      { code: 'K2', label: 'Kardiyoloji · K2 · Oda 204 ve randevu formu', href: 'kardiyoloji/' },
+      { code: 'Z', label: 'İletişim, çalışma saatleri ve ulaşım krokisi', href: 'iletisim/' },
+    ],
+  },
+  formValidation: {
+    requiredName: 'Lütfen adınızı ve soyadınızı yazın (en az 3 karakter).',
+    requiredPhone: 'Lütfen geçerli bir telefon numarası girin (ör. 0 5XX XXX XX XX).',
+    requiredTopic: 'Lütfen bir konu seçin.',
+    requiredMessage: 'Lütfen mesajınızı kısaca yazın (en az 10 karakter).',
+    requiredKvkk: 'Devam etmek için KVKK aydınlatma onayını işaretleyin.',
   },
 };

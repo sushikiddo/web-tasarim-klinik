@@ -62,11 +62,22 @@ function siteHeader({ t, basePath = '', activeNav = null }) {
   const mobileLinksHtml = t.header.navItems
     .map((item) => {
       const href = resolveHref(item.href, basePath);
-      return `<a href="${escapeHtml(href)}">${escapeHtml(item.label)}</a>`;
+      const isActive = activeNav === item.slug;
+      const mainLink = `<a href="${escapeHtml(href)}"${isActive ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`;
+      if (item.hasDropdown && t.header.mobileSubLinks && t.header.mobileSubLinks.length > 0) {
+        const subLinks = t.header.mobileSubLinks
+          .map(
+            (sub) =>
+              `<a class="mobile-menu-sub" href="${escapeHtml(resolveHref(sub.href, basePath))}">${escapeHtml(sub.label)}</a>`
+          )
+          .join('\n          ');
+        return `${mainLink}\n          ${subLinks}`;
+      }
+      return mainLink;
     })
     .join('\n          ');
 
-  const brandHref = basePath ? `${basePath}index.html` : '#';
+  const brandHref = basePath ? `${basePath}index.html` : './';
 
   return `<header class="site-header">
   <div class="container header-inner">

@@ -1,0 +1,1282 @@
+/* =========================================================================
+   İç sayfalar: Kardiyoloji (web-icsayfa1), İletişim (web-icsayfa2), 404
+   Mobile First: 390 -> 768 -> 1120 / 1440 (12 kolon ızgara)
+   ========================================================================= */
+
+/* =========================================================================
+   Ortak iç sayfa başlık kabuğu
+   ========================================================================= */
+.page-hero > .container {
+  padding-top: 24px;
+  padding-bottom: 40px;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center bottom / calc(100% - 2 * var(--gutter-x)) 1px no-repeat;
+}
+
+.floor-strip {
+  width: 100%;
+  height: 4px;
+  margin-top: 20px;
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 37px;
+  font-weight: 700;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+}
+
+.page-lead {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--ink-secondary);
+}
+
+/* =========================================================================
+   Kardiyoloji · 02. Bölüm başlığı ve sağ özet rayı
+   ========================================================================= */
+.dept-hero-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 32px;
+  align-items: start;
+}
+
+.dept-hero-left,
+.dept-hero-rail {
+  min-width: 0;
+}
+
+.dept-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dept-eyebrow__text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+}
+
+.dept-hero-cta {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn--dept-primary {
+  flex: 1 1 150px;
+  height: 48px;
+}
+
+.btn--dept-secondary {
+  flex: 1 1 170px;
+  height: 48px;
+}
+
+.summary-rail {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--ink);
+}
+
+.summary-rail tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-rail th,
+.summary-rail td {
+  height: 42px;
+  padding: 6px 0;
+  vertical-align: middle;
+}
+
+.summary-rail th {
+  width: 112px;
+  padding-right: 8px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+}
+
+.summary-rail td {
+  text-align: right;
+  font-size: 13.5px;
+  line-height: 18px;
+  color: var(--ink);
+}
+
+.summary-rail td.is-strong {
+  font-weight: 600;
+}
+
+/* =========================================================================
+   Kardiyoloji · 01. Ne zaman gelinir?
+   ========================================================================= */
+.symptoms-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 32px;
+  align-items: start;
+}
+
+.symptom-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.symptom-list li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.symptom-num {
+  padding-top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.symptom-text {
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+.eval-box {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 18px;
+  min-width: 0;
+}
+
+.eval-box h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.eval-box__body {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-secondary);
+}
+
+/* =========================================================================
+   Kardiyoloji · 02. Yapılan işlemler tablosu
+   ========================================================================= */
+.proc-table {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--ink);
+  min-width: 680px;
+}
+
+.proc-table thead th {
+  height: 40px;
+  padding: 0 12px 0 0;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+.proc-table thead th:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.proc-col-name { width: 25.5%; }
+.proc-col-scope { width: 42.4%; }
+.proc-col-room { width: 17.0%; }
+.proc-col-dur { width: 15.1%; }
+
+.proc-table tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.proc-table tbody tr:last-child {
+  border-bottom-color: var(--line-strong);
+}
+
+.proc-table tbody td {
+  height: 68px;
+  padding: 10px 12px 10px 0;
+  vertical-align: middle;
+}
+
+.proc-table tbody td:last-child {
+  padding-right: 0;
+}
+
+.proc-cell-name {
+  font-size: 14.5px;
+  line-height: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.proc-cell-scope {
+  font-size: 13.5px;
+  line-height: 19px;
+  color: var(--ink-secondary);
+}
+
+.proc-cell-room {
+  white-space: nowrap;
+}
+
+.proc-cell-room .floor-badge {
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.proc-cell-room .mono-text {
+  font-size: 13.5px;
+  line-height: 18px;
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+.proc-cell-dur {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   Kardiyoloji · 03. Bölüm hekimi ve haftalık saatler
+   ========================================================================= */
+.doctor-detail-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 32px;
+  align-items: start;
+}
+
+.doctor-profile,
+.doctor-schedule {
+  min-width: 0;
+}
+
+.doctor-profile__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.doctor-profile__meta {
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.doctor-profile__meta h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.doctor-profile__role {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.doctor-profile__room {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.doctor-profile__room .mono-text {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink);
+}
+
+.doctor-profile__areas {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.doctor-profile__areas p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-secondary);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--ink);
+  min-width: 480px;
+}
+
+.schedule-table tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.schedule-table tr:last-child {
+  border-bottom-color: var(--line-strong);
+}
+
+.schedule-table tr.is-today {
+  background-color: var(--paper-alt);
+}
+
+.schedule-table th,
+.schedule-table td {
+  height: 44px;
+  padding: 6px 8px 6px 0;
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+.schedule-table th {
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 18px;
+  color: var(--ink-secondary);
+}
+
+.schedule-table tr.is-active th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.schedule-table tr.is-today th {
+  padding-left: 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.schedule-cell-hours {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.schedule-table tr.is-active .schedule-cell-hours {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.schedule-cell-note {
+  padding-right: 10px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.schedule-table tr.is-today .schedule-cell-note {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* =========================================================================
+   Kardiyoloji · 04. Muayeneye hazırlık (2 sütunlu numaralı liste)
+   ========================================================================= */
+.prep-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 0;
+  align-items: start;
+}
+
+.prep-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.prep-list + .prep-list {
+  border-top: 0;
+}
+
+.prep-list li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.prep-num {
+  padding-top: 1px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.prep-list h3 {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prep-list p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--ink-secondary);
+}
+
+/* =========================================================================
+   Kardiyoloji · 05. 2. Kat yol tarifi (ortak .step-list ve .route-map ile)
+   ========================================================================= */
+.route-section-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 32px;
+  align-items: start;
+}
+
+.route-section-left,
+.route-section-right {
+  min-width: 0;
+}
+
+/* =========================================================================
+   Ortak Form bölümü (Kardiyoloji randevu formu + İletişim yazışma formu)
+   ========================================================================= */
+.form-section-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 32px;
+  align-items: start;
+}
+
+.form-aside {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 18px;
+  min-width: 0;
+}
+
+.form-aside__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-aside__head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.form-aside__info {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 22px;
+  color: var(--ink-secondary);
+}
+
+.form-aside__phone-wrap {
+  margin-top: 24px;
+}
+
+.form-aside__phone {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.form-aside__phone:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-aside__block + .form-aside__block {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.form-aside__block h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.form-aside__block p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--ink-secondary);
+}
+
+.clinic-form {
+  min-width: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn--submit-appt {
+  flex: 1 1 180px;
+  height: 48px;
+}
+
+.btn--call-appt {
+  flex: 1 1 150px;
+  height: 48px;
+}
+
+.btn--submit-contact {
+  width: 100%;
+  height: 48px;
+}
+
+/* =========================================================================
+   İletişim · 02. Başlık ve 3 sütunlu iletişim şeridi
+   ========================================================================= */
+.contact-hero-head {
+  margin-top: 20px;
+}
+
+.contact-strip {
+  margin-top: 28px;
+  border-top: 1.5px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.contact-strip__item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.contact-strip__item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.contact-strip__value {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.contact-strip__value--mono {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.contact-strip__value a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-strip__desk {
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contact-strip__desk-text {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* =========================================================================
+   İletişim · 01. Çalışma saatleri, ulaşım ve kroki
+   ========================================================================= */
+.contact-info-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 36px;
+  align-items: start;
+}
+
+.contact-info-left,
+.contact-info-right {
+  min-width: 0;
+}
+
+.contact-hours-table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--ink);
+}
+
+.contact-hours-table tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-hours-table th,
+.contact-hours-table td {
+  height: 42px;
+  padding: 6px 0;
+  vertical-align: middle;
+}
+
+.contact-hours-table th {
+  text-align: left;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.contact-hours-table tr.is-muted th,
+.contact-hours-table tr.is-muted td {
+  font-weight: 400;
+  color: var(--ink-secondary);
+}
+
+.contact-hours-table__day {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-hours-table td {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.transit-block {
+  margin-top: 32px;
+}
+
+.transit-list {
+  margin: 8px 0 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.transit-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.transit-row dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  color: var(--ink-secondary);
+}
+
+.transit-row dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--ink);
+}
+
+.floor-summary {
+  margin-top: 20px;
+}
+
+.floor-summary__list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.floor-summary__list li {
+  display: grid;
+  grid-template-columns: 30px 64px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  min-height: 24px;
+}
+
+.floor-summary__name {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.floor-summary__desc {
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+
+/* =========================================================================
+   İletişim · 03. Sık sorulan sorular (düz liste, kart/akordeon değil)
+   ========================================================================= */
+.faq-list {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.faq-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 8px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item:last-child {
+  border-bottom-color: var(--line-strong);
+}
+
+.faq-q-wrap {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.faq-num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.faq-q {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.faq-a {
+  margin: 0;
+  padding-left: 42px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-secondary);
+}
+
+/* =========================================================================
+   404 Sayfa Bulunamadı (Klinik yönlendirme tabelası dili)
+   ========================================================================= */
+.notfound-section > .container {
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.notfound-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 28px;
+  align-items: start;
+}
+
+.notfound-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 120px;
+  height: 120px;
+  padding: 10px 16px 8px;
+  border-radius: var(--r-paper);
+  background-color: var(--ink);
+  color: var(--paper);
+  user-select: none;
+}
+
+.notfound-plate__top {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-on-dark-muted);
+}
+
+.notfound-plate__divider {
+  width: 100%;
+  height: 1px;
+  margin: 5px 0 4px;
+  background-color: var(--line-on-dark);
+}
+
+.notfound-plate__code {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.notfound-copy {
+  min-width: 0;
+}
+
+.notfound-eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.notfound-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.notfound-actions .btn {
+  flex: 1 1 160px;
+  height: 48px;
+}
+
+.notfound-links {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.notfound-link-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.notfound-link-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.notfound-link-list li:last-child {
+  border-bottom-color: var(--line-strong);
+}
+
+.notfound-link-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 0;
+}
+
+.notfound-link-list a:hover .notfound-link__label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.notfound-link__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.notfound-link__label {
+  font-size: 14.5px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.notfound-link__arrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   Tablet (min-width: 768px)
+   ========================================================================= */
+@media (min-width: 768px) {
+  .page-hero > .container {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .floor-strip {
+    margin-top: 24px;
+  }
+
+  .page-title {
+    font-size: 40px;
+    line-height: 46px;
+  }
+
+  .page-lead {
+    font-size: 15.5px;
+    line-height: 24px;
+  }
+
+  .btn--dept-primary {
+    flex: 0 0 auto;
+    width: 162px;
+  }
+
+  .btn--dept-secondary {
+    flex: 0 0 auto;
+    width: 190px;
+  }
+
+  .doctor-profile__top {
+    gap: 24px;
+  }
+
+  .doctor-profile__meta h3 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 20px;
+  }
+
+  .btn--submit-appt {
+    flex: 0 0 auto;
+    width: 210px;
+  }
+
+  .btn--call-appt {
+    flex: 0 0 auto;
+    width: 170px;
+  }
+
+  .btn--submit-contact {
+    width: 186px;
+  }
+
+  .transit-row {
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .notfound-actions .btn {
+    flex: 0 0 auto;
+    min-width: 180px;
+  }
+}
+
+/* =========================================================================
+   Masaüstü 12 kolon ızgara (min-width: 1120px & 1440px tam uyum)
+   ========================================================================= */
+@media (min-width: 1120px) {
+  .inner-page .section > .container {
+    padding-top: 64px;
+    padding-bottom: 68px;
+  }
+
+  .inner-page .section--last > .container {
+    padding-bottom: 80px;
+  }
+
+  .page-hero > .container {
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+
+  .page-hero--contact > .container {
+    padding-bottom: 24px;
+  }
+
+  .page-title {
+    font-size: 46px;
+    line-height: 52px;
+  }
+
+  /* Kardiyoloji hero: Kolon 1-7 / Kolon 9-12 */
+  .dept-hero-grid {
+    margin-top: 28px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: 0;
+  }
+
+  .dept-hero-left {
+    grid-column: 1 / span 7;
+  }
+
+  .dept-hero-left .page-lead {
+    margin-top: 18px;
+    max-width: 628px;
+  }
+
+  .dept-hero-cta {
+    margin-top: 28px;
+  }
+
+  .dept-hero-rail {
+    grid-column: 9 / span 4;
+  }
+
+  /* Kardiyoloji 01: Kolon 1-7 / Kolon 8-12 */
+  .symptoms-grid {
+    margin-top: 36px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: 0;
+  }
+
+  .symptom-list {
+    grid-column: 1 / span 7;
+  }
+
+  .eval-box {
+    grid-column: 8 / span 5;
+  }
+
+  /* Kardiyoloji 02 */
+  .proc-table {
+    margin-top: 36px;
+  }
+
+  /* Kardiyoloji 03: Kolon 1-5 / Kolon 6-12 */
+  .doctor-detail-grid {
+    margin-top: 36px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: 0;
+  }
+
+  .doctor-profile {
+    grid-column: 1 / span 5;
+  }
+
+  .doctor-schedule {
+    grid-column: 6 / span 7;
+  }
+
+  /* Kardiyoloji 04: Kolon 1-6 / Kolon 7-12 */
+  .prep-grid {
+    margin-top: 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .prep-list + .prep-list {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  /* Kardiyoloji 05: Kolon 1-4 / Kolon 5-12 */
+  .route-section-grid {
+    margin-top: 36px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: 0;
+  }
+
+  .route-section-left {
+    grid-column: 1 / span 4;
+  }
+
+  .route-section-right {
+    grid-column: 5 / span 8;
+  }
+
+  /* Formlar: Kolon 1-4 / Kolon 5-12 */
+  .form-section-grid {
+    margin-top: 36px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: 0;
+  }
+
+  .form-aside {
+    grid-column: 1 / span 4;
+  }
+
+  .clinic-form {
+    grid-column: 5 / span 8;
+  }
+
+  /* İletişim 02: 3 sütunlu şerit (Kolon 1-4 / 5-8 / 9-12) */
+  .contact-hero-head .page-lead {
+    max-width: 737px;
+  }
+
+  .contact-strip {
+    margin-top: 32px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .contact-strip__item {
+    grid-column: span 4;
+    padding: 18px 0 0;
+    border-bottom: 0;
+    position: relative;
+  }
+
+  .contact-strip__item + .contact-strip__item::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 14px;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--line);
+  }
+
+  /* İletişim 01: Kolon 1-5 / Kolon 6-12 */
+  .contact-info-grid {
+    margin-top: 36px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: 0;
+  }
+
+  .contact-info-left {
+    grid-column: 1 / span 5;
+  }
+
+  .contact-info-right {
+    grid-column: 6 / span 7;
+  }
+
+  /* İletişim 03: SSS Kolon 1-5 / Kolon 6-12 */
+  .faq-list {
+    margin-top: 36px;
+  }
+
+  .faq-item {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .faq-q-wrap {
+    grid-column: 1 / span 5;
+  }
+
+  .faq-a {
+    grid-column: 6 / span 7;
+    padding-left: 0;
+  }
+
+  /* 404 */
+  .notfound-section > .container {
+    padding-top: 32px;
+    padding-bottom: 88px;
+  }
+
+  .notfound-grid {
+    margin-top: 40px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: 0;
+  }
+
+  .notfound-plate-col {
+    grid-column: 1 / span 2;
+  }
+
+  .notfound-copy {
+    grid-column: 3 / span 7;
+  }
+}

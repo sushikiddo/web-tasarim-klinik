@@ -196,14 +196,21 @@
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 6px;
+  min-width: 0;
+}
+
+.form-field--checkbox {
+  gap: 4px;
 }
 
 .form-label {
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 600;
-  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  color: var(--ink-secondary);
 }
 
 .form-control {
@@ -229,14 +236,20 @@
   padding: 11px;
 }
 
+.form-control.is-invalid {
+  border: 2px solid var(--ink);
+  padding: 11px;
+}
+
 .form-control.is-filled {
   background-color: var(--paper-alt);
   border-color: var(--ink);
 }
 
 .form-control--textarea {
-  min-height: 112px;
+  min-height: 108px;
   resize: vertical;
+  line-height: 20px;
 }
 
 .form-select-wrap {
@@ -246,9 +259,15 @@
 .form-control--select {
   appearance: none;
   padding-right: 38px;
+  cursor: pointer;
 }
 
-.form-control--select:focus {
+.form-control--select.is-placeholder {
+  color: var(--ink-secondary);
+}
+
+.form-control--select:focus,
+.form-control--select.is-invalid {
   padding-right: 37px;
 }
 
@@ -292,6 +311,10 @@
   flex-shrink: 0;
 }
 
+.form-check__input.is-invalid + .form-check__box {
+  border: 2px solid var(--ink);
+}
+
 .form-check__input:focus-visible + .form-check__box {
   border: 2px solid var(--ink);
   outline: 2px solid var(--ink);
@@ -325,6 +348,270 @@
   color: var(--ink);
   padding-left: 8px;
   border-left: 2px solid var(--ink);
+}
+
+.form-error[hidden] {
+  display: none;
+}
+
+.form-status {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--ink);
+  border-radius: var(--r-paper);
+}
+
+.form-status[hidden] {
+  display: none;
+}
+
+.form-status--k2 {
+  border-left-color: var(--floor-k2);
+}
+
+.form-status__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.form-status__body {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--ink-secondary);
+}
+
+/* =========================================================================
+   Ekmek kırıntısı (web.js drawBreadcrumb)
+   ========================================================================= */
+.breadcrumb {
+  margin: 0;
+}
+
+.breadcrumb__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 20px;
+  color: var(--ink-secondary);
+}
+
+.breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumb__item + .breadcrumb__item::before {
+  content: "/";
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-subtle);
+}
+
+.breadcrumb__item a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumb__item[aria-current="page"] {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* =========================================================================
+   Tek kırmızı uyarı notu (#B3261E yalnız 112 notunda)
+   ========================================================================= */
+.emergency-note {
+  margin: 28px 0 0;
+  padding: 8px 0 8px 14px;
+  border-left: 3px solid var(--emergency);
+  font-size: 13.5px;
+  line-height: 19px;
+  font-weight: 600;
+  color: var(--emergency);
+}
+
+/* =========================================================================
+   Ortak yol tarifi adımları ve 2. kat rota haritası (Ana Sayfa + Kardiyoloji)
+   ========================================================================= */
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.step-list li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.step-list h3 {
+  margin: 1px 0 3px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.step-list p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink-secondary);
+}
+
+.route-strip {
+  min-height: 40px;
+  padding: 8px 0;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.route-strip-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.route-strip-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.route-figure {
+  margin: 12px 0 0;
+}
+
+.route-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1600 / 1000;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-paper);
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.route-map img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.route-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pin-tag {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 5px;
+  background-color: var(--paper);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-paper);
+  font-size: 9px;
+  line-height: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.pin-tag--mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.pin-tag--asansor {
+  left: 16.45%;
+  top: 8.33%;
+}
+
+.pin-tag--rota {
+  left: 29.11%;
+  top: 35.98%;
+}
+
+.pin-tag--oda {
+  left: 48.76%;
+  top: 73.67%;
+  padding-left: 3px;
+}
+
+.pin-tag .floor-badge {
+  width: 20px;
+  height: 14px;
+  font-size: 8.5px;
+}
+
+.route-caption {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 768px) {
+  .pin-tag {
+    height: 26px;
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .pin-tag--oda {
+    height: 30px;
+    padding-left: 4px;
+  }
+
+  .pin-tag .floor-badge {
+    width: 30px;
+    height: 24px;
+    font-size: 12px;
+  }
 }
 
 /* =========================================================================
@@ -410,6 +697,14 @@
   font-weight: 600;
   color: var(--ink);
   border-bottom: 1px solid var(--line);
+}
+
+.mobile-menu-nav a.mobile-menu-sub {
+  padding-left: 28px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--bg);
 }
 
 .mobile-menu-nav a:last-child {
