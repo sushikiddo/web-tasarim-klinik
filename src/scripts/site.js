@@ -498,6 +498,13 @@
         statusBody.textContent = message;
         statusBox.hidden = false;
       }
+
+      // Aynı bilgi iki kez gönderilmesin: düğme, form değişene kadar pasif
+      const submit = form.querySelector('[type="submit"]');
+      if (submit) {
+        submit.disabled = true;
+        form.addEventListener('input', () => { submit.disabled = false; }, { once: true });
+      }
     });
   });
 })();
