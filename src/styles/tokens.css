@@ -1,0 +1,70 @@
+/* Akıllı Klinik tasarım tokenları — tek kaynak (lib/tokens.js & stil_rehberi.jpg) */
+:root {
+  /* Zemin ve kâğıt yüzeyleri */
+  --bg: #F4F1EA;
+  --paper: #FAF8F3;
+  --paper-alt: #ECE8DF;
+  --placeholder: #E7E3D9;
+
+  /* Mürekkep ve metin */
+  --ink: #1C1F1E;
+  --ink-secondary: #5B5F5C;
+  --ink-subtle: #8B8D89;
+  --ink-on-dark: #F4F1EA;
+  --ink-on-dark-muted: #B8B5AE;
+
+  /* İnce çizgiler (gölge yok, yalnız 1 px çizgi) */
+  --line: rgba(28, 31, 30, 0.16);
+  --line-strong: rgba(28, 31, 30, 0.25);
+  --line-dark: rgba(28, 31, 30, 0.48);
+  --line-on-dark: rgba(244, 241, 234, 0.18);
+
+  /* Tek uyarı rengi: yalnız 112 notunda */
+  --emergency: #B3261E;
+
+  /* Kat renkleri: yalnız kat ve bölüm anlamında */
+  --floor-z: #8C8A84;
+  --floor-k1: #2F6B4F;
+  --floor-k2: #2C5D8A;
+  --floor-k3: #B8862A;
+
+  /* Köşe yarıçapları (en fazla 4 px) */
+  --r-none: 0px;
+  --r-paper: 2px;
+  --r-btn: 4px;
+
+  /* Tipografi (Windows: Bahnschrift / Segoe UI / Consolas) */
+  --font-display: Bahnschrift, "Barlow", "DIN Alternate", "Arial Narrow", sans-serif;
+  --font-body: "Segoe UI", "Selawik", system-ui, -apple-system, sans-serif;
+  --font-mono: Consolas, "Inconsolata", "SF Mono", Menlo, monospace;
+
+  /* Boşluk ve ızgara ölçütleri (Mobile First: 390 -> 768 -> 1440) */
+  --container-max: 1440px;
+  --gutter-x: 20px;
+  --grid-gap: 16px;
+  --section-py: 44px;
+  --header-h: 68px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter-x: 36px;
+    --grid-gap: 20px;
+    --section-py: 56px;
+    --header-h: 80px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter-x: 48px;
+    --grid-gap: 24px;
+    --section-py: 72px;
+  }
+}
+
+@media (min-width: 1400px) {
+  :root {
+    --gutter-x: 80px;
+  }
+}

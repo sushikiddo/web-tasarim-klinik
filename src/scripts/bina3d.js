@@ -63,8 +63,8 @@ function initBina3D() {
   const scene = new THREE.Scene();
 
   const initRect = modelBox.getBoundingClientRect();
-  const initW = Math.max(1, Math.round(initRect.width || 528));
-  const initH = Math.max(1, Math.round(initRect.height || 462));
+  const initW = Math.max(1, Math.round(initRect.width || 520));
+  const initH = Math.max(1, Math.round(initRect.height || 455));
   const initAspect = initW / initH;
   const initHalfW = FRUSTUM_HALF_H * initAspect;
 
@@ -84,7 +84,6 @@ function initBina3D() {
   camera.lookAt(0, TARGET_Y, 0);
   renderer.setSize(initW, initH, false);
 
-  // Maket aydınlatması: yumuşak gök/zemin + Blender güneş yönünde ana ışık + hafif dolgu
   const hemiLight = new THREE.HemisphereLight(0xf8f6f1, 0xd4cfc4, 1.38);
   scene.add(hemiLight);
 
@@ -127,7 +126,6 @@ function initBina3D() {
     modelBox.classList.remove('is-dragging');
   });
 
-  // Her kat için 4 dış köşe (ekrandaki en sağ kenara yumuşak geçişle bağlanır)
   const floorAnchors = FLOOR_SPECS.map((spec) => {
     const y = spec.defaultY + SLAB_MID_Y;
     return {
@@ -204,9 +202,9 @@ function initBina3D() {
       const ptY = boxOffsetY + (0.5 - finalNdcY * 0.5) * boxRect.height;
 
       const badgeRect = item.badge.getBoundingClientRect();
-      const lineStartX = (badgeRect.left - stageRect.left) - 10;
-      const badgeCenterY = (badgeRect.top - stageRect.top) + badgeRect.height * 0.5;
-      const elbowX = Math.max(ptX + 18, lineStartX - 28);
+      const lineStartX = badgeRect.left - stageRect.left - 10;
+      const badgeCenterY = badgeRect.top - stageRect.top + badgeRect.height * 0.5;
+      const elbowX = Math.max(ptX + 18, lineStartX - 24);
 
       const poly = item.group.querySelector('polyline');
       const dot = item.group.querySelector('circle');
@@ -272,15 +270,15 @@ function initBina3D() {
     modelBox.classList.remove('is-3d-ready', 'is-dragging');
   });
 
+  const modelUrl = new URL('../assets/3d/bina.glb', import.meta.url).href;
   const loader = new GLTFLoader();
   loader.load(
-    './assets/3d/bina.glb',
+    modelUrl,
     (gltf) => {
       const root = gltf.scene;
       scene.add(root);
       root.updateMatrixWorld(true);
 
-      // Kat düğümlerinin gerçek Y yüksekliğini modelden oku
       for (const item of floorAnchors) {
         const floorNode = root.getObjectByName(item.nodeName);
         if (floorNode) {
@@ -326,7 +324,6 @@ function initBina3D() {
           }
         }
 
-        // Maket kenar çizgileri (Freestyle etkisine yakın ince mürekkep çizgisi)
         if (!isShaft && mesh.geometry) {
           const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 35);
           const edgeLines = new THREE.LineSegments(
@@ -345,7 +342,6 @@ function initBina3D() {
       renderer.render(scene, camera);
       updateLeaders();
 
-      // İlk kare çizildikten sonra PNG'yi gizle (geçişte sıçrama olmaz)
       modelBox.classList.add('is-3d-ready');
 
       controls.addEventListener('change', requestRender);
@@ -357,7 +353,6 @@ function initBina3D() {
     },
     undefined,
     () => {
-      // Model yüklenemezse sessizce PNG görünümünde kal
       renderer.dispose();
     }
   );

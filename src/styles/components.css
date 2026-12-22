@@ -1,0 +1,855 @@
+/* =========================================================================
+   Butonlar (Normal, Hover, Focus, Pasif — stil_rehberi.jpg & bilesenler.js)
+   ========================================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-btn);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn--primary {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--ink-secondary);
+  border-color: var(--ink-secondary);
+}
+
+.btn--primary:disabled,
+.btn--primary[aria-disabled="true"] {
+  background-color: var(--paper-alt);
+  border-color: var(--paper-alt);
+  color: var(--ink-secondary);
+  cursor: not-allowed;
+}
+
+.btn--secondary {
+  background-color: var(--bg);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: var(--paper-alt);
+}
+
+.btn--secondary:disabled,
+.btn--secondary[aria-disabled="true"] {
+  background-color: var(--paper);
+  border-color: var(--line-strong);
+  color: var(--ink-secondary);
+  cursor: not-allowed;
+}
+
+/* =========================================================================
+   Kat kod rozetleri (30 x 24 px standart — bilesenler.js)
+   ========================================================================= */
+.floor-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 24px;
+  border-radius: var(--r-paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.floor-z {
+  background-color: var(--floor-z);
+  color: var(--ink);
+}
+
+.floor-k1 {
+  background-color: var(--floor-k1);
+  color: var(--paper);
+}
+
+.floor-k2 {
+  background-color: var(--floor-k2);
+  color: var(--paper);
+}
+
+.floor-k3 {
+  background-color: var(--floor-k3);
+  color: var(--ink);
+}
+
+/* =========================================================================
+   Kapı tabelası (85 x 85 liste, 120 x 120 detay — kapiTabelasi.js)
+   ========================================================================= */
+.door-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: var(--r-paper);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.door-plate--list {
+  width: 72px;
+  height: 72px;
+  padding: 5px 9px 6px;
+}
+
+.door-plate--detail {
+  width: 108px;
+  height: 108px;
+  padding: 9px 14px 8px;
+}
+
+.door-plate__floor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22%;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
+.door-plate__divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 3px;
+  margin-bottom: 4px;
+  background-color: currentColor;
+  opacity: 0.32;
+}
+
+.door-plate__room {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.door-plate--list.is-long .door-plate__room {
+  font-size: 22px;
+}
+
+.door-plate--detail .door-plate__floor {
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.door-plate--detail .door-plate__room {
+  font-size: 46px;
+}
+
+.door-plate--detail.is-long .door-plate__room {
+  font-size: 36px;
+}
+
+@media (min-width: 768px) {
+  .door-plate--list {
+    width: 85px;
+    height: 85px;
+    padding: 7px 11px 6px;
+  }
+
+  .door-plate--list .door-plate__room {
+    font-size: 33px;
+  }
+
+  .door-plate--list.is-long .door-plate__room {
+    font-size: 26px;
+  }
+
+  .door-plate--detail {
+    width: 120px;
+    height: 120px;
+    padding: 10px 16px 8px;
+  }
+}
+
+/* =========================================================================
+   Form elemanları (stil_rehberi.jpg & bilesenler.js)
+   ========================================================================= */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.form-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-paper);
+  background-color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--ink);
+}
+
+.form-control::placeholder {
+  color: var(--ink-secondary);
+}
+
+.form-control:focus {
+  outline: none;
+  border: 2px solid var(--ink);
+  padding: 11px;
+}
+
+.form-control.is-filled {
+  background-color: var(--paper-alt);
+  border-color: var(--ink);
+}
+
+.form-control--textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.form-select-wrap {
+  position: relative;
+}
+
+.form-control--select {
+  appearance: none;
+  padding-right: 38px;
+}
+
+.form-control--select:focus {
+  padding-right: 37px;
+}
+
+.form-select-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  display: inline-flex;
+  color: var(--ink);
+}
+
+.form-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  position: relative;
+}
+
+.form-check__input {
+  position: absolute;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.form-check__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-paper);
+  background-color: var(--paper);
+  color: transparent;
+  flex-shrink: 0;
+}
+
+.form-check__input:focus-visible + .form-check__box {
+  border: 2px solid var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.form-check__input:checked + .form-check__box {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.form-check__label {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--ink);
+}
+
+.form-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+
+.form-error {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  padding-left: 8px;
+  border-left: 2px solid var(--ink);
+}
+
+/* =========================================================================
+   01. Üst bar ve Bölümler açılır menüsü (web-comp-02_menu_acik)
+   ========================================================================= */
+.site-header {
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line-strong);
+  position: relative;
+  z-index: 30;
+}
+
+.header-inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+}
+
+.main-nav,
+.header-actions {
+  display: none;
+}
+
+.mobile-menu {
+  position: relative;
+}
+
+.mobile-menu-summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-btn);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background-color: var(--bg);
+  cursor: pointer;
+}
+
+.mobile-menu-summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu-nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 240px;
+  background-color: var(--paper);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-paper);
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+}
+
+.mobile-menu-nav a {
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-menu-nav a:last-child {
+  border-bottom: 0;
+}
+
+.mobile-menu-phone {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.mobile-menu-cta {
+  margin: 10px 16px 6px;
+  padding: 10px 14px;
+}
+
+.mega-menu-shell {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .mobile-menu {
+    display: none;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 20px;
+    flex: 1 1 auto;
+    height: 100%;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 13.5px;
+    line-height: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .nav-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nav-link.is-active::after,
+  .nav-dropdown-trigger[aria-expanded="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--ink);
+  }
+
+  .nav-dropdown-trigger[aria-expanded="true"]:hover {
+    text-decoration: none;
+  }
+
+  .nav-chevron {
+    color: var(--ink-secondary);
+    transition: transform 140ms ease;
+  }
+
+  .nav-dropdown-trigger[aria-expanded="true"] .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .header-phone {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .header-phone:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .btn--header {
+    min-height: 40px;
+    width: 136px;
+    height: 40px;
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
+
+  /* Mega açılır menü (web-comp-02_menu_acik.jpg) */
+  .mega-menu-shell {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 50;
+  }
+
+  .mega-menu-shell:not([hidden]) {
+    display: block;
+  }
+
+  .mega-panel {
+    background-color: var(--paper);
+    border: 1px solid var(--line-dark);
+    border-top: 0;
+    border-radius: 0 0 var(--r-paper) var(--r-paper);
+  }
+
+  .mega-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 18px 0 14px;
+  }
+
+  .mega-col {
+    position: relative;
+    padding: 0 24px;
+    min-width: 0;
+  }
+
+  .mega-col + .mega-col {
+    border-left: 1px solid var(--line);
+  }
+
+  .mega-col__bar {
+    height: 3px;
+    width: 100%;
+    margin-bottom: 9px;
+  }
+
+  .mega-col__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .mega-col__title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .mega-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mega-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 36px;
+    padding: 4px 6px;
+    margin: 0 -6px;
+    border-radius: var(--r-paper);
+    transition: background-color 120ms ease;
+  }
+
+  .mega-item:hover,
+  .mega-item.is-highlight {
+    background-color: var(--paper-alt);
+  }
+
+  .mega-item__name {
+    font-size: 13.5px;
+    line-height: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .mega-item.is-highlight .mega-item__name {
+    font-weight: 700;
+  }
+
+  .mega-item__room {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  .mega-foot {
+    margin: 0 24px;
+    min-height: 42px;
+    border-top: 1px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .mega-foot__link {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .mega-foot__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .mega-foot__note {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink-secondary);
+    text-align: right;
+  }
+}
+
+@media (min-width: 1120px) {
+  .main-nav {
+    gap: 28px;
+  }
+
+  .header-actions {
+    gap: 24px;
+  }
+
+  .header-phone {
+    display: inline-flex;
+  }
+}
+
+/* =========================================================================
+   Şematik konum krokisi (lib/kroki.js)
+   ========================================================================= */
+.kroki-wrap {
+  width: 100%;
+}
+
+.kroki-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kroki-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kroki-mono--ink {
+  fill: #1C1F1E;
+}
+
+.kroki-mono--muted {
+  fill: #5B5F5C;
+}
+
+.kroki-mono--paper {
+  fill: #FAF8F3;
+}
+
+.kroki-mono--on-dark {
+  fill: #B8B5AE;
+  font-weight: 400;
+}
+
+.kroki-sans {
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+
+.kroki-sans--ink {
+  fill: #1C1F1E;
+  font-weight: 600;
+}
+
+.kroki-sans--muted {
+  fill: #5B5F5C;
+  font-weight: 400;
+}
+
+.kroki-display {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  fill: #FAF8F3;
+}
+
+/* =========================================================================
+   09. Alt bilgi (Koyu mürekkep zemin, 12 kolon ızgara)
+   ========================================================================= */
+.site-footer {
+  background-color: var(--ink);
+  color: var(--ink-on-dark);
+}
+
+.site-footer > .container {
+  padding-top: 48px;
+  padding-bottom: 26px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 28px;
+  align-items: start;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 17.5px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--ink-on-dark);
+}
+
+.footer-address {
+  margin: 14px 0 0;
+  max-width: 360px;
+  font-size: 12.5px;
+  line-height: 20px;
+  color: var(--ink-on-dark-muted);
+}
+
+.footer-address a:hover,
+.footer-col a:hover {
+  color: var(--ink-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-col h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-on-dark);
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-col a {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-on-dark-muted);
+}
+
+.footer-bottom {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-on-dark-muted);
+}
+
+@media (min-width: 768px) {
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-top {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .footer-brand {
+    grid-column: 1 / span 4;
+  }
+
+  .footer-col--1 {
+    grid-column: 6 / span 2;
+  }
+
+  .footer-col--2 {
+    grid-column: 8 / span 2;
+  }
+
+  .footer-col--3 {
+    grid-column: 10 / span 3;
+  }
+
+  .footer-school-note {
+    text-align: right;
+  }
+}

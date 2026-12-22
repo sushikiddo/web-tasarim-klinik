@@ -1,9 +1,47 @@
 'use strict';
 
 (function () {
-  // 1. Bugün açık bölümler tablosu kat filtresi
+  // 1. Üst bar Bölümler açılır menüsü (web-comp-02_menu_acik)
+  const dropdownTrigger = document.getElementById('bolumler-trigger');
+  const dropdownPanel = document.getElementById('bolumler-dropdown');
+
+  function setDropdownOpen(open) {
+    if (!dropdownTrigger || !dropdownPanel) return;
+    dropdownTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    dropdownPanel.hidden = !open;
+  }
+
+  if (dropdownTrigger && dropdownPanel) {
+    dropdownTrigger.addEventListener('click', () => {
+      const isOpen = dropdownTrigger.getAttribute('aria-expanded') === 'true';
+      setDropdownOpen(!isOpen);
+    });
+
+    dropdownPanel.querySelectorAll('[data-dropdown-close]').forEach((link) => {
+      link.addEventListener('click', () => {
+        setDropdownOpen(false);
+      });
+    });
+
+    document.addEventListener('click', (ev) => {
+      if (dropdownPanel.hidden) return;
+      if (dropdownTrigger.contains(ev.target) || dropdownPanel.contains(ev.target)) return;
+      setDropdownOpen(false);
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && !dropdownPanel.hidden) {
+        setDropdownOpen(false);
+        dropdownTrigger.focus();
+      }
+    });
+  }
+
+  // 2. Bugün açık bölümler kat filtresi + seçili kat planı paneli (web-comp-04_kat_2_secili)
   const filterButtons = Array.from(document.querySelectorAll('.floor-filter .filter-btn'));
   const tableRows = Array.from(document.querySelectorAll('#dept-table tbody tr'));
+  const floorPanels = Array.from(document.querySelectorAll('[data-floor-panel]'));
+  const filterStatus = document.getElementById('filter-status');
 
   function applyFloorFilter(selectedFloor) {
     filterButtons.forEach((btn) => {
@@ -25,6 +63,20 @@
     if (lastVisible) {
       lastVisible.classList.add('is-last-visible');
     }
+
+    let statusText = '';
+    floorPanels.forEach((panel) => {
+      const match = selectedFloor !== 'all' && panel.dataset.floorPanel === selectedFloor;
+      panel.hidden = !match;
+      if (match) {
+        statusText = panel.dataset.status || '';
+      }
+    });
+
+    if (filterStatus) {
+      filterStatus.textContent = statusText;
+      filterStatus.hidden = !statusText;
+    }
   }
 
   if (filterButtons.length > 0 && tableRows.length > 0) {
@@ -33,10 +85,17 @@
         applyFloorFilter(btn.dataset.floor || 'all');
       });
     });
+
+    document.querySelectorAll('[data-filter-reset]').forEach((resetBtn) => {
+      resetBtn.addEventListener('click', () => {
+        applyFloorFilter('all');
+      });
+    });
+
     applyFloorFilter('all');
   }
 
-  // 2. Mobil menü linkine tıklanınca <details> açılır listesini kapat
+  // 3. Mobil menü linkine tıklanınca <details> açılır listesini kapat
   const mobileMenu = document.querySelector('.mobile-menu');
   if (mobileMenu) {
     mobileMenu.querySelectorAll('a').forEach((link) => {
@@ -46,7 +105,7 @@
     });
   }
 
-  // 3. PNG modunda leader çizgilerini akışkan genişliklerde bina-kesit.json noktalarına hizala
+  // 4. PNG modunda leader çizgilerini bina-kesit.json noktalarına hizala
   const PNG_POINTS = {
     K3: [1207.3 / 1600, 366.4 / 1400],
     K2: [1207.3 / 1600, 632.8 / 1400],
@@ -75,11 +134,11 @@
       if (!group || !badge) return;
 
       const badgeRect = badge.getBoundingClientRect();
-      const ptX = (boxRect.left - stageRect.left) + nx * boxRect.width;
-      const ptY = (boxRect.top - stageRect.top) + ny * boxRect.height;
-      const lineStartX = (badgeRect.left - stageRect.left) - 10;
-      const badgeCenterY = (badgeRect.top - stageRect.top) + badgeRect.height * 0.5;
-      const elbowX = Math.max(ptX + 18, lineStartX - 28);
+      const ptX = boxRect.left - stageRect.left + nx * boxRect.width;
+      const ptY = boxRect.top - stageRect.top + ny * boxRect.height;
+      const lineStartX = badgeRect.left - stageRect.left - 10;
+      const badgeCenterY = badgeRect.top - stageRect.top + badgeRect.height * 0.5;
+      const elbowX = Math.max(ptX + 18, lineStartX - 24);
 
       const poly = group.querySelector('polyline');
       const dot = group.querySelector('circle');
@@ -100,12 +159,13 @@
   window.addEventListener('load', syncPngLeaders, { once: true });
   syncPngLeaders();
 
-  // 4. Yerel sunucu (http/https) üzerinden açıldığında 3B bina modülünü yükle;
-  //    file:// protokolünde CORS hatası üretmeden PNG görünümünde kal.
-  if (window.location.protocol !== 'file:') {
+  // 5. HTTP üzerinden açıldığında 3B bina modülünü yükle (file:// protokolünde PNG kalır)
+  const selfScript = document.currentScript;
+  const bina3dSrc = selfScript && selfScript.dataset.bina3d;
+  if (bina3dSrc && modelBox && window.location.protocol !== 'file:') {
     const modScript = document.createElement('script');
     modScript.type = 'module';
-    modScript.src = 'js/bina3d.js';
+    modScript.src = bina3dSrc;
     document.body.appendChild(modScript);
   }
 })();
