@@ -1321,6 +1321,10 @@
     min-width: 0;
   }
 
+  .schedule-cell-note {
+    white-space: normal;
+  }
+
   .prep-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 24px;
@@ -1602,4 +1606,58 @@
   .notfound-copy {
     grid-column: 3 / span 7;
   }
+}
+
+/* Telefon: tablo satırları yana kaydırılmadan, alt alta okunur */
+@media (max-width: 767.98px) {
+  .proc-table,
+  .proc-table tbody,
+  .schedule-table,
+  .schedule-table tbody {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .proc-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .proc-table tbody tr,
+  .schedule-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 6px 12px;
+    height: auto;
+    padding: 12px 0;
+  }
+
+  .proc-table tbody td,
+  .schedule-table th,
+  .schedule-table td {
+    height: auto;
+    min-width: 0;
+    padding: 0;
+    white-space: normal;
+  }
+
+  .proc-table tbody tr { grid-template-areas: "ad sure" "kapsam kapsam" "oda oda"; }
+  .proc-table tbody .proc-cell-name { grid-area: ad; }
+  .proc-table tbody .proc-cell-dur { grid-area: sure; }
+  .proc-table tbody .proc-cell-scope { grid-area: kapsam; }
+  .proc-table tbody .proc-cell-room { grid-area: oda; }
+
+  .schedule-table tr { grid-template-areas: "gun saat" "not not"; }
+  .schedule-table tr.is-today { padding-inline: 8px; }
+  .schedule-table th { grid-area: gun; }
+  .schedule-table .schedule-cell-hours { grid-area: saat; }
+  .schedule-table tr.is-today th { padding-left: 0; }
+  .schedule-table .schedule-cell-note { grid-area: not; text-align: left; }
+  .schedule-table tr:not(.is-active):not(.is-today) .schedule-cell-note { display: none; }
 }

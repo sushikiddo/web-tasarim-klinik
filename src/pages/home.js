@@ -122,13 +122,13 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
 
   const todayRowsHtml = t.today.rows
     .map(
-      (row) => `<tr data-floor="${escapeHtml(row.floor)}">
-              <td class="cell-dept">${escapeHtml(row.dept)}</td>
-              <td class="cell-room">${floorBadge(row.floor)}<span class="mono-text">${escapeHtml(t.site.roomPrefix)} ${escapeHtml(row.room)}</span></td>
-              <td class="cell-doc">${escapeHtml(row.doctor)}</td>
-              <td class="cell-hours">${escapeHtml(row.hours)}</td>
-              <td class="cell-slot">${escapeHtml(row.slot)}</td>
-              <td class="cell-act"><a class="row-link" href="${escapeHtml(resolveHref(row.href, basePath, linkOpts))}">${escapeHtml(t.today.actionLabel)}</a></td>
+      (row) => `<tr role="row" data-floor="${escapeHtml(row.floor)}">
+              <td role="cell" class="cell-dept">${escapeHtml(row.dept)}</td>
+              <td role="cell" class="cell-room">${floorBadge(row.floor)}<span class="mono-text">${escapeHtml(t.site.roomPrefix)} ${escapeHtml(row.room)}</span></td>
+              <td role="cell" class="cell-doc">${escapeHtml(row.doctor)}</td>
+              <td role="cell" class="cell-hours">${escapeHtml(row.hours)}</td>
+              <td role="cell" class="cell-slot" data-label="${escapeHtml(t.today.columns.slot)}">${escapeHtml(row.slot)}</td>
+              <td role="cell" class="cell-act"><a class="row-link" href="${escapeHtml(resolveHref(row.href, basePath, linkOpts))}">${escapeHtml(t.today.actionLabel)}</a></td>
             </tr>`
     )
     .join('\n            ');
@@ -176,11 +176,11 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
         ? `<span class="lab-flag">${escapeHtml(test.flag)}</span>`
         : '<span class="lab-normal">—</span>';
       return `<tr${rowClass}>
-                  <td class="lab-cell-name">${escapeHtml(test.name)}</td>
-                  <td class="lab-cell-val">${escapeHtml(test.val)}</td>
-                  <td class="lab-cell-unit">${escapeHtml(test.unit)}</td>
-                  <td class="lab-cell-ref">${escapeHtml(test.ref)}</td>
-                  <td class="lab-cell-flag">${flagCell}</td>
+                  <td role="cell" class="lab-cell-name">${escapeHtml(test.name)}</td>
+                  <td role="cell" class="lab-cell-val">${escapeHtml(test.val)}</td>
+                  <td role="cell" class="lab-cell-unit">${escapeHtml(test.unit)}</td>
+                  <td role="cell" class="lab-cell-ref">${escapeHtml(test.ref)}</td>
+                  <td role="cell" class="lab-cell-flag">${flagCell}</td>
                 </tr>`;
     })
     .join('\n                ');
@@ -458,15 +458,15 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
       </div>
 
       <div class="table-wrap">
-        <table class="dept-table" id="dept-table">
+        <table role="table" class="dept-table" id="dept-table">
           <thead>
             <tr>
-              <th scope="col" class="col-dept">${escapeHtml(t.today.columns.dept)}</th>
-              <th scope="col" class="col-room">${escapeHtml(t.today.columns.room)}</th>
-              <th scope="col" class="col-doc">${escapeHtml(t.today.columns.doctor)}</th>
-              <th scope="col" class="col-hours">${escapeHtml(t.today.columns.hours)}</th>
-              <th scope="col" class="col-slot">${escapeHtml(t.today.columns.slot)}</th>
-              <th scope="col" class="col-act"><span class="sr-only">${escapeHtml(t.today.columns.actionSr)}</span></th>
+              <th role="columnheader" scope="col" class="col-dept">${escapeHtml(t.today.columns.dept)}</th>
+              <th role="columnheader" scope="col" class="col-room">${escapeHtml(t.today.columns.room)}</th>
+              <th role="columnheader" scope="col" class="col-doc">${escapeHtml(t.today.columns.doctor)}</th>
+              <th role="columnheader" scope="col" class="col-hours">${escapeHtml(t.today.columns.hours)}</th>
+              <th role="columnheader" scope="col" class="col-slot">${escapeHtml(t.today.columns.slot)}</th>
+              <th role="columnheader" scope="col" class="col-act"><span class="sr-only">${escapeHtml(t.today.columns.actionSr)}</span></th>
             </tr>
           </thead>
           <tbody>
@@ -560,14 +560,14 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
           </dl>
 
           <div class="table-wrap">
-            <table class="lab-table">
+            <table role="table" class="lab-table">
               <thead>
                 <tr>
-                  <th scope="col" class="lab-col-test">${escapeHtml(t.lab.columns.test)}</th>
-                  <th scope="col" class="lab-col-val">${escapeHtml(t.lab.columns.val)}</th>
-                  <th scope="col" class="lab-col-unit">${escapeHtml(t.lab.columns.unit)}</th>
-                  <th scope="col" class="lab-col-ref">${escapeHtml(t.lab.columns.ref)}</th>
-                  <th scope="col" class="lab-col-flag">${escapeHtml(t.lab.columns.flag)}</th>
+                  <th role="columnheader" scope="col" class="lab-col-test">${escapeHtml(t.lab.columns.test)}</th>
+                  <th role="columnheader" scope="col" class="lab-col-val">${escapeHtml(t.lab.columns.val)}</th>
+                  <th role="columnheader" scope="col" class="lab-col-unit">${escapeHtml(t.lab.columns.unit)}</th>
+                  <th role="columnheader" scope="col" class="lab-col-ref">${escapeHtml(t.lab.columns.ref)}</th>
+                  <th role="columnheader" scope="col" class="lab-col-flag">${escapeHtml(t.lab.columns.flag)}</th>
                 </tr>
               </thead>
               <tbody>

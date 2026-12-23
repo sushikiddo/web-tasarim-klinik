@@ -39,10 +39,10 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
   const proceduresHtml = c.procedures.rows
     .map(
       (pr) => `<tr>
-              <td class="proc-cell-name">${escapeHtml(pr.name)}</td>
-              <td class="proc-cell-scope">${escapeHtml(pr.scope)}</td>
-              <td class="proc-cell-room">${floorBadge('K2')}<span class="mono-text">${escapeHtml(pr.room)}</span></td>
-              <td class="proc-cell-dur">${escapeHtml(pr.dur)}</td>
+              <td role="cell" class="proc-cell-name">${escapeHtml(pr.name)}</td>
+              <td role="cell" class="proc-cell-scope">${escapeHtml(pr.scope)}</td>
+              <td role="cell" class="proc-cell-room">${floorBadge('K2')}<span class="mono-text">${escapeHtml(pr.room)}</span></td>
+              <td role="cell" class="proc-cell-dur">${escapeHtml(pr.dur)}</td>
             </tr>`
     )
     .join('\n            ');
@@ -51,9 +51,9 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
     .map((row) => {
       const cls = [row.active ? 'is-active' : '', row.today ? 'is-today' : ''].filter(Boolean).join(' ');
       return `<tr${cls ? ` class="${cls}"` : ''}>
-                <th scope="row">${escapeHtml(row.day)}</th>
-                <td class="schedule-cell-hours">${escapeHtml(row.hours)}</td>
-                <td class="schedule-cell-note">${escapeHtml(row.note)}</td>
+                <th role="rowheader" scope="row">${escapeHtml(row.day)}</th>
+                <td role="cell" class="schedule-cell-hours">${escapeHtml(row.hours)}</td>
+                <td role="cell" class="schedule-cell-note">${escapeHtml(row.note)}</td>
               </tr>`;
     })
     .join('\n              ');
@@ -273,13 +273,13 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
       })}
 
       <div class="table-wrap">
-        <table class="proc-table">
+        <table role="table" class="proc-table">
           <thead>
             <tr>
-              <th scope="col" class="proc-col-name">${escapeHtml(c.procedures.columns.name)}</th>
-              <th scope="col" class="proc-col-scope">${escapeHtml(c.procedures.columns.scope)}</th>
-              <th scope="col" class="proc-col-room">${escapeHtml(c.procedures.columns.room)}</th>
-              <th scope="col" class="proc-col-dur">${escapeHtml(c.procedures.columns.dur)}</th>
+              <th role="columnheader" scope="col" class="proc-col-name">${escapeHtml(c.procedures.columns.name)}</th>
+              <th role="columnheader" scope="col" class="proc-col-scope">${escapeHtml(c.procedures.columns.scope)}</th>
+              <th role="columnheader" scope="col" class="proc-col-room">${escapeHtml(c.procedures.columns.room)}</th>
+              <th role="columnheader" scope="col" class="proc-col-dur">${escapeHtml(c.procedures.columns.dur)}</th>
             </tr>
           </thead>
           <tbody>
@@ -323,7 +323,7 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
 
         <div class="doctor-schedule">
           <div class="table-wrap">
-            <table class="schedule-table" aria-label="${escapeHtml(c.doctor.scheduleAriaLabel)}">
+            <table role="table" class="schedule-table" aria-label="${escapeHtml(c.doctor.scheduleAriaLabel)}">
               <tbody>
                 ${scheduleHtml}
               </tbody>
