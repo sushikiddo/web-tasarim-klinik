@@ -196,6 +196,21 @@ const SAHNE = {
     await js(`t.src='/tasarim/son/mobil-ekran3.jpg'`); await sayfa('kardiyoloji/'); await in_('#randevu', 0.56); await bekleKare(0.62); await in_(await js(`${W}.scrollY+420`), 0.74); await bekleKare(0.78);
     await js(`t.style.display='none';tb.style.display='none'`); await sayfa('iletisim/'); await in_('#bize-yazin', 0.88); await in_(await js(`${W}.scrollY+500`), 1);
   },
+  async mobil_dil() {
+    YARDIMCI['/_d'] = `${STIL}<style>#s{position:absolute;top:66px;left:850px;width:390px;height:844px;transform:scale(.855);transform-origin:top left;border:0;border-radius:18px;background:#fff;outline:10px solid #000}h3{position:absolute;top:18px;left:850px}div{position:absolute;left:120px;top:300px;width:600px}h1{font-size:46px;margin-bottom:16px}p{font-size:22px;color:#b8b5ae}</style>
+      <h3>Site · 390 px telefon</h3><div><h1 id="b"></h1><p id="a"></p></div><iframe id="s"></iframe>`;
+    await git('/_d'); await js('__c.remove()');
+    const D = 's.contentDocument', W = 's.contentWindow';
+    const yaziyla = (b, a) => js(`b.textContent=${Q(b)};a.textContent=${Q(a)}`);
+    const hazir = () => js(`(async()=>{${D}.documentElement.style.scrollBehavior='auto';await ${D}.fonts.ready})()`);
+    const ac = async (yol) => { await js(`new Promise(r=>{s.onload=()=>r();s.src=${Q(SITE)}+${Q(yol)}})`); await hazir(); };
+    const in_ = async (hedef, son) => { const y0 = await js(`${W}.scrollY`); const y1 = typeof hedef === 'number' ? hedef : await js(`${D}.querySelector(${Q(hedef)}).getBoundingClientRect().top+${W}.scrollY-80`); await surec(son, (p) => js(`${W}.scrollTo(0,${y0 + (y1 - y0) * p})`)); };
+    await ac('iletisim/'); await yaziyla('Dil değiştirme', 'İletişim → Contact'); await bekleKare(0.1);
+    await js(`new Promise(r=>{s.onload=()=>r();__v('.lang-switch__item[hreflang="en"]',${D}).click()})`); await hazir(); await bekleKare(0.2);
+    await ac('en/'); await yaziyla('İngilizce ana sayfa', '/en/'); await bekleKare(0.27); await in_('.dept-table', 0.36); await bekleKare(0.42);
+    await ac('en/cardiology/'); await yaziyla('İngilizce Kardiyoloji', '/en/cardiology/'); await bekleKare(0.47); await in_('.proc-table', 0.57); await bekleKare(0.64); await in_('.schedule-table', 0.72); await bekleKare(0.76);
+    await js(`new Promise(r=>{s.onload=()=>r();s.src='https://sushikiddo.github.io${SITE}olmayan-sayfa'})`); await bekle(1200); await yaziyla('404 sayfası', 'Olmayan bir adres'); await bekleKare(1);
+  },
   async kod() {
     const tokens = readFileSync(join(KOK, 'src/styles/tokens.css'), 'utf8').split('\n').slice(0, 30).join('\n').replace(/</g, '&lt;');
     YARDIMCI['/_c'] = `${STIL}<style>section{position:absolute;top:40px}</style>
