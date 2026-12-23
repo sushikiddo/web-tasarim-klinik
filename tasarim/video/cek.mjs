@@ -113,6 +113,12 @@ async function tamSayfa(yol, ad) {
   writeFileSync(join(GECICI, ad), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
   await ekran();
 }
+async function telefonGoruntusu(url, ad) {
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await git(url, { adres: false }); await js('__c.remove()'); await bekle(1200);
+  writeFileSync(join(GECICI, ad), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+  await ekran();
+}
 async function karsilastir(tasarim, goruntu, baslik, son) {
   YARDIMCI['/_k'] = `${STIL}<style>.k{position:absolute;top:54px;width:690px;height:756px;overflow:hidden}.k img{width:100%;display:block}h3{position:absolute;top:14px}</style>
     <h3 style="left:20px">PSD tasarımı · ${baslik}</h3><h3 style="left:730px">Canlı site · ${baslik}</h3>
@@ -170,10 +176,9 @@ const SAHNE = {
   },
   async dil() {
     await git('https://sushikiddo.github.io' + SITE + 'olmayan-sayfa'); await bekle(1500); await bekleKare(0.3);   // 404 stil yolunu alan adina gore secer
-    await git(SITE + F + '/'); await bekleKare(0.45);
-    await tikla('.lang-switch__item[hreflang="en"]', 0.55); await bekle(800); await hazirla(); await bekleKare(0.72);
-    await git(SITE + 'en/cardiology/'); await bekleKare(0.85);
-    await git(SITE + 'en/'); await bekleKare(1);
+    await git(SITE + 'en/'); await bekleKare(0.43); await git(SITE + 'en/cardiology/'); await bekleKare(0.55);
+    await git(SITE + F + '/'); await bekleKare(0.64);
+    await tikla('.lang-switch__item[hreflang="en"]', 0.76); await bekle(800); await hazirla(); await bekleKare(1);
   },
   async karsilastirma() {
     await tamSayfa(SITE, 'ana.png'); await tamSayfa(SITE + 'kardiyoloji/', 'kar.png'); await tamSayfa(SITE + F + '/', 'ile.png');
@@ -193,12 +198,16 @@ const SAHNE = {
     await bekleKare(0.12); await in_(1500, 0.28); await in_(0, 0.34);
     await js(`t.src='/tasarim/son/mobil-ekran2.jpg'; __v('[data-mobile-menu-open]',${D}).click()`); await bekleKare(0.5);
     await js(`__v('[data-mobile-menu-close]',${D}).click()`); await bekleKare(0.54);
-    await js(`t.src='/tasarim/son/mobil-ekran3.jpg'`); await sayfa('kardiyoloji/'); await in_('#randevu', 0.56); await bekleKare(0.62); await in_(await js(`${W}.scrollY+420`), 0.74); await bekleKare(0.78);
-    await js(`t.style.display='none';tb.style.display='none'`); await sayfa('iletisim/'); await in_('#bize-yazin', 0.88); await in_(await js(`${W}.scrollY+500`), 1);
+    await js(`t.src='/tasarim/son/mobil-ekran3.jpg'`); await sayfa('kardiyoloji/'); await in_('#randevu', 0.57); await in_(await js(`${W}.scrollY+420`), 0.65);
+    await js(`t.style.display='none';tb.style.display='none'`); await sayfa('iletisim/'); await in_('#bize-yazin', 0.75);
+    const boyut = (baslik, g, y, o) => js(`document.querySelectorAll('h3')[1].textContent=${Q(baslik)};document.querySelectorAll('h3')[1].style.left='${(1440 - g * o) / 2}px';Object.assign(s.style,{width:'${g}px',height:'${y}px',transform:'scale(${o})',left:'${(1440 - g * o) / 2}px'})`);
+    await boyut('Site · 768 px tablet', 768, 1024, 0.7); await sayfa(''); await bekleKare(0.8); await in_('.dept-table', 0.88);
+    await boyut('Site · 1440 px masaüstü', 1440, 850, 0.84); await js(`${W}.scrollTo(0,0)`); await bekleKare(0.91); await in_('.dept-table', 1);
   },
   async mobil_dil() {
-    YARDIMCI['/_d'] = `${STIL}<style>#s{position:absolute;top:66px;left:850px;width:390px;height:844px;transform:scale(.855);transform-origin:top left;border:0;border-radius:18px;background:#fff;outline:10px solid #000}h3{position:absolute;top:18px;left:850px}div{position:absolute;left:120px;top:300px;width:600px}h1{font-size:46px;margin-bottom:16px}p{font-size:22px;color:#b8b5ae}</style>
-      <h3>Site · 390 px telefon</h3><div><h1 id="b"></h1><p id="a"></p></div><iframe id="s"></iframe>`;
+    await telefonGoruntusu('https://sushikiddo.github.io' + SITE + 'olmayan-sayfa', 'm404.png');
+    YARDIMCI['/_d'] = `${STIL}<style>#s,#g{position:absolute;top:66px;left:850px;width:390px;height:844px;transform:scale(.855);transform-origin:top left;border:0;border-radius:18px;background:#fff;outline:10px solid #000}h3{position:absolute;top:18px;left:850px}div{position:absolute;left:120px;top:300px;width:600px}h1{font-size:46px;margin-bottom:16px}p{font-size:22px;color:#b8b5ae}</style>
+      <h3>Site · 390 px telefon</h3><div><h1 id="b"></h1><p id="a"></p></div><iframe id="s"></iframe><img id="g" src="/_g/m404.png" hidden>`;
     await git('/_d'); await js('__c.remove()');
     const D = 's.contentDocument', W = 's.contentWindow';
     const yaziyla = (b, a) => js(`b.textContent=${Q(b)};a.textContent=${Q(a)}`);
@@ -207,9 +216,9 @@ const SAHNE = {
     const in_ = async (hedef, son) => { const y0 = await js(`${W}.scrollY`); const y1 = typeof hedef === 'number' ? hedef : await js(`${D}.querySelector(${Q(hedef)}).getBoundingClientRect().top+${W}.scrollY-80`); await surec(son, (p) => js(`${W}.scrollTo(0,${y0 + (y1 - y0) * p})`)); };
     await ac('iletisim/'); await yaziyla('Dil değiştirme', 'İletişim → Contact'); await bekleKare(0.1);
     await js(`new Promise(r=>{s.onload=()=>r();__v('.lang-switch__item[hreflang="en"]',${D}).click()})`); await hazir(); await bekleKare(0.2);
-    await ac('en/'); await yaziyla('İngilizce ana sayfa', '/en/'); await bekleKare(0.27); await in_('.dept-table', 0.36); await bekleKare(0.42);
-    await ac('en/cardiology/'); await yaziyla('İngilizce Kardiyoloji', '/en/cardiology/'); await bekleKare(0.47); await in_('.proc-table', 0.57); await bekleKare(0.64); await in_('.schedule-table', 0.72); await bekleKare(0.76);
-    await js(`new Promise(r=>{s.onload=()=>r();s.src='https://sushikiddo.github.io${SITE}olmayan-sayfa'})`); await bekle(1200); await yaziyla('404 sayfası', 'Olmayan bir adres'); await bekleKare(1);
+    await ac('en/'); await yaziyla('İngilizce ana sayfa', '/en/'); await bekleKare(0.25); await in_('.dept-table', 0.31); await bekleKare(0.36);
+    await ac('en/cardiology/'); await yaziyla('İngilizce Kardiyoloji', '/en/cardiology/'); await in_('.proc-table', 0.45); await bekleKare(0.58); await in_('.schedule-table', 0.65); await bekleKare(0.74);
+    await js(`s.hidden=true;s.style.display='none';g.hidden=false`); await yaziyla('404 sayfası', 'Olmayan bir adres'); await bekleKare(1);
   },
   async kod() {
     const tokens = readFileSync(join(KOK, 'src/styles/tokens.css'), 'utf8').split('\n').slice(0, 30).join('\n').replace(/</g, '&lt;');
@@ -225,9 +234,9 @@ build.js        sayfaları dist/ klasörüne üretir
 .github/        main → GitHub Pages
 </pre></section>
       <section style="left:720px;width:680px"><h3>src/styles/tokens.css</h3><br><pre style="height:700px;overflow:hidden">${tokens}</pre></section>`;
-    await git('/_c'); await js('__c.remove()'); await bekleKare(0.55);
+    await git('/_c'); await js('__c.remove()'); await bekleKare(0.7);
     YARDIMCI['/_l'] = `${STIL}<h3 style="position:absolute;left:40px;top:30px">Lighthouse · telefon ve masaüstü</h3><img src="/tasarim/rapor/lighthouse-telefon.png" style="position:absolute;left:40px;top:90px;width:660px;max-height:680px;object-fit:contain;object-position:top"><img src="/tasarim/rapor/lighthouse-masaustu.png" style="position:absolute;left:740px;top:90px;width:660px;max-height:680px;object-fit:contain;object-position:top">`;
-    await git('/_l'); await js('__c.remove()'); await bekleKare(0.8);
+    await git('/_l'); await js('__c.remove()'); await bekleKare(0.87);
     YARDIMCI['/_s'] = `${STIL}<div style="height:810px;display:grid;place-content:center;text-align:center;gap:18px"><h1 style="font-size:64px">Akıllı Klinik</h1><p style="font-size:26px">sushikiddo.github.io/web-tasarim-klinik</p><p style="font-size:22px">github.com/sushikiddo/web-tasarim-klinik</p><p>Onur Can Orhan · Web Tasarımının Temelleri</p></div>`;
     await git('/_s'); await js('__c.remove()'); await bekleKare(1);
   },
