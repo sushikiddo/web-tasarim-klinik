@@ -203,7 +203,8 @@ h1('6. Yapay zekâ araçları, skills ve kaynaklar')
 h2('Yapay zekâ araçları')
 veri([['Araç', 'Nerede kullanıldı'],
       ['Claude Code (Anthropic)', 'Planlama, görev dağıtımı, denetim, küçük düzeltmeler, yayın ve rapor'],
-      ['Antigravity CLI · Gemini Neon (Google)', 'Sayfaların ve derleme betiğinin yazımı']], [3600, 6038])
+      ['Antigravity CLI · Gemini Neon (Google)', 'Sayfaların ve derleme betiğinin yazımı'],
+      ['ElevenLabs', 'Tanıtım videosunun seslendirmesi']], [3600, 6038])
 h2('Skills')
 veri([['Skill', 'Amaç'],
       ['superpowers: using-superpowers', 'Çalışma düzeni'],

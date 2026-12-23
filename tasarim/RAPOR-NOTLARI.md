@@ -17,3 +17,5 @@
 
 ## Görsel ve yazı tipi kaynakları
 - README.md "Kaynaklar ve lisanslar" bölümü
+
+- Video: https://youtu.be/DZ-qYA_PAK4 (liste dışı). Üretim: tasarim/video/ (seslendir.py → cek.mjs, Windows). Seslendirme ElevenLabs.

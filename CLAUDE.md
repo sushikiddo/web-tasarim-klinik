@@ -11,4 +11,5 @@ Okul projesi: `~/Projects/grafik-animasyon-klinik` içindeki PSD tasarımını H
 - Site: `src/` (bileşen, sayfa, i18n, stil) → `npm run build` → `dist/` (git'te yok). Güncel tasarım `tasarim/son/`, görev tarifi `tasarim/BRIEF-SITE.md`.
 - Yayın: GitHub Pages, `.github/workflows/yayin.yml`; `main`'e push = yayın. Adres `src/site.config.js`.
 - Kullanıcı 2026-12-22'de aşama sonlarında push'u onayladı.
-- Açık: özel alan adı (kullanıcı Student Pack'ten alacak; gelince Lighthouse tekrar), YouTube videosu, rapora video linki (`tasarim/RAPOR-NOTLARI.md`), teslim zip'i. Telefon numarası ve vesikalık repoya girmez.
+- Video yüklendi (liste dışı): https://youtu.be/DZ-qYA_PAK4; `tasarim/video/` ile Windows'ta yeniden üretilir. Rapor ve zip 2026-12-23'te hazır (Mac `~/Documents/Web-Final/`, Windows masaüstü `Web_Final`).
+- Açık: Teams formu (29 Aralık); alan adı isteğe bağlı (alınırsa Lighthouse, video ve rapor yenilenir).

@@ -4,6 +4,8 @@ Muratpaşa'daki örnek bir kliniğin web sitesi. Web Tasarımının Temelleri fi
 
 **Canlı site:** https://sushikiddo.github.io/web-tasarim-klinik/ (İngilizce: `/en/`)
 
+**Tanıtım videosu:** https://youtu.be/DZ-qYA_PAK4
+
 ## Neler var
 
 - Ana sayfa, Kardiyoloji, İletişim ve 404 sayfaları; her biri Türkçe ve İngilizce
