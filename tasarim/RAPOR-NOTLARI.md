@@ -11,7 +11,7 @@
 ## Rapor
 - `python3 -I tasarim/rapor.py <sablon.docx> <ekran klasörü> <vesikalik> <kimlik.json> <hedef.docx> [youtube]`; çıktı ve kişisel veri repo dışında (Mac `~/Documents/Web-Final/`, Windows `Desktop\Web_Final\`)
 
-## Lighthouse (2026-12-22, canlı site)
+## Lighthouse (2026-12-24, canlı site)
 - 6 sayfa (TR+EN), telefon ve masaüstü: performans, erişilebilirlik, en iyi uygulamalar, SEO hepsi 100 (lighthouse 13.9.1)
 - Görüntüler: `tasarim/rapor/`
 
