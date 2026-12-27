@@ -409,6 +409,11 @@ body.is-menu-open .mobile-tab-bar {
 /* =========================================================================
    02. Giriş (Hero + 3B Bina Kesiti) — Mobile First
    ========================================================================= */
+.hero {
+  background-color: var(--hero);
+  --ink-secondary: var(--ink); /* ikincil gri yeşil pembede 4.5:1 altında kalıyor */
+}
+
 .hero > .container {
   background: linear-gradient(var(--line-strong), var(--line-strong)) center bottom / calc(100% - 2 * var(--gutter-x)) 1px no-repeat;
 }

@@ -17,7 +17,7 @@ Asansör ve merdiven her katta binanın kuzey-batı köşesinde. Otopark girişi
 Kat renkleri yalnız kat/bölüm anlamında kullanılır (rozet, şerit, harita). Süs rengi değildir.
 
 ## Görsel dil
-- Zemin: kâğıt `#F4F1EA`; mürekkep `#1C1F1E`; ince çizgiler `#1C1F1E` %15–25; ikincil metin `#5B5F5C`. Birincil eylem düğmesi: dolu mürekkep siyahı, köşesi 4 px. Tek uyarı rengi kırmızı `#B3261E` yalnız "acil durumda 112" notunda.
+- Renk (2026-12-27, kullanıcı): giriş alanı, sayfa başlığı ve telefonda üst bar pembe `#F4BFC6`; zemin kâğıt `#FBF3EF`; mürekkep çam yeşili `#12372A`; ince çizgiler `#12372A` %16–25; ikincil metin `#4B6157` (pembe üstünde mürekkep kullanılır). Birincil eylem düğmesi: dolu mürekkep, köşesi 4 px. Tek uyarı rengi kırmızı `#B3261E` yalnız "acil durumda 112" notunda.
 - Tipografi (Windows'ta kurulu, Photoshop'ta da var): başlık ve tabela öğeleri **Bahnschrift** (yönlendirme tabelası hissi; büyük punto, sıkı satır aralığı, Light/Regular/SemiBold/Bold ağırlıkları değişken fonttan), gövde **Segoe UI**, oda/saat/kod gibi veriler **Consolas** (tablo hizası için).
 - Düzen: 12 sütun, 1440 px, kenar 80 px. Bölümler kart değil **ince yatay çizgilerle** ayrılır; içerik tablo, liste, numaralı satır. Köşe yarıçapı en fazla 4 px (fiş/kâğıt öğeleri 2 px). Gölge yok; kâğıt üstüne kâğıt hissi için en fazla 1 px çizgi.
 - Bölüm başlıkları tabela gibi: solda kare kat/bölüm kodu (ör. siyah kare içinde "01"), yanında başlık. Üstte küçük renkli etiket hapı yok.

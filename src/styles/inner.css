@@ -195,7 +195,7 @@
 .m-page-subbar {
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
-  background-color: var(--bg);
+  background-color: var(--hero);
 }
 
 .m-page-subbar__inner {
@@ -221,6 +221,11 @@
 /* =========================================================================
    Ortak iç sayfa başlık kabuğu
    ========================================================================= */
+.page-hero {
+  background-color: var(--hero);
+  --ink-secondary: var(--ink);
+}
+
 .page-hero > .container {
   padding-top: 24px;
   padding-bottom: 40px;

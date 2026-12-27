@@ -38,6 +38,19 @@ ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); const b = 
 const cdp = (method, params = {}) => new Promise((a, b) => { bekleyen.set(++sira, [a, b]); ws.send(JSON.stringify({ id: sira, method, params })); });
 const js = async (kod) => { const r = await cdp('Runtime.evaluate', { expression: kod, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description + ' <- ' + kod.slice(0, 120)); return r.result.value; };
 await cdp('Page.enable');
+// Alan adiyla acilan sayfalar (404 stil yolunu alan adina gore secer) da yerel dist/ klasorunden gelir
+await cdp('Fetch.enable', { patterns: [{ urlPattern: 'https://sushikiddo.github.io/*' }] });
+ws.addEventListener('message', async (e) => {
+  const m = JSON.parse(e.data); if (m.method !== 'Fetch.requestPaused') return;
+  const r = await fetch(TABAN + new URL(m.params.request.url).pathname);
+  await cdp('Fetch.fulfillRequest', { requestId: m.params.requestId, responseCode: r.status, responseHeaders: [{ name: 'content-type', value: r.headers.get('content-type') }], body: Buffer.from(await r.arrayBuffer()).toString('base64') });
+});
+// Sayfa saati: __saat() sonrasi 3B dongusu ve CSS gecisleri gercek zamanla degil, kare basina __adim ile ilerler
+await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{let T=null,q=[],no=1e6;const simdi=performance.now.bind(performance),raf=requestAnimationFrame.bind(window),caf=cancelAnimationFrame.bind(window),bas=new WeakSet();
+  performance.now=()=>T??simdi();window.requestAnimationFrame=f=>{if(T===null)return raf(f);q.push([++no,f]);return no};window.cancelAnimationFrame=i=>{q=q.filter(x=>x[0]!==i);caf(i)};
+  window.__saat=()=>{T=simdi()};
+  window.__adim=ms=>{if(T===null)return;T+=ms;const l=q;q=[];l.forEach(x=>x[1](T));
+    for(const a of document.getAnimations()){if(!bas.has(a)){bas.add(a);a.pause();a.currentTime=0;continue}a.currentTime+=ms;if(a.currentTime>=a.effect.getComputedTiming().endTime)a.finish()}};})()` });
 const ekran = () => cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 810, deviceScaleFactor: 4 / 3, mobile: false });
 await ekran();
 
@@ -71,6 +84,7 @@ const sessiz = join(GECICI, 'goruntu.mp4');
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-pix_fmt', 'yuv420p', sessiz], { stdio: ['pipe', 'inherit', 'inherit'] });
 let N = 0, n = 0;
 async function kare() {
+  await js(`window.__adim?.(${1000 / FPS})`);
   const { data } = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 93 });
   if (!ff.stdin.write(Buffer.from(data, 'base64'))) await new Promise((r) => ff.stdin.once('drain', r));
   n++;
@@ -104,12 +118,13 @@ async function yaz(s, metin, son) {
 const sec = (s) => js(`(()=>{const e=__v(${Q(s)});if(e.type==='checkbox'){if(!e.checked)e.click()}else{e.selectedIndex=1;e.dispatchEvent(new Event('change',{bubbles:true}))}})()`);
 
 // ---- yardimci sayfalar
-const STIL = `<meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{width:1440px;height:810px;overflow:hidden;background:#1d1f1e;color:#f4f1ea;font:16px Bahnschrift,Segoe UI,sans-serif}h3{font-size:22px;font-weight:600}pre{font:14px/1.55 Consolas,monospace;background:#111;padding:18px;border-radius:8px}</style>`;
+const STIL = `<meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{width:1440px;height:810px;overflow:hidden;background:#12372A;color:#FBF3EF;font:16px Bahnschrift,Segoe UI,sans-serif}h3{font-size:22px;font-weight:600}pre{font:14px/1.55 Consolas,monospace;background:#0A1F17;padding:18px;border-radius:8px}</style>`;
 async function tamSayfa(yol, ad) {
   await git(yol, { adres: false }); await js('__c.remove()');
   const h = await js('document.documentElement.scrollHeight');
   await cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: h, deviceScaleFactor: 1, mobile: false });
   await bekle(600);
+  await js(`document.querySelectorAll('.route-cover').forEach((e) => e.remove())`);   // yol, ciziminin son haliyle
   writeFileSync(join(GECICI, ad), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
   await ekran();
 }
@@ -137,15 +152,18 @@ const SAHNE = {
     await git(SITE); await bekleKare(0.55); await gotur(900, 420, 0.75); await kaydir(260, 0.9); await kaydir(0, 1);
   },
   async ana_ust() {
-    await git(SITE); await bekleKare(0.2);
-    await uzerine('#bina-model-box', 0.3);
-    for (let i = 0; i < 80; i++) { if (await js('!!document.querySelector("#bina-canvas-host canvas")')) break; await bekle(150); }
-    await bekle(1200); await bekleKare(0.45);
+    await git(SITE); const K2 = '.floor-rail-item:nth-child(2) .floor-rail-btn';
+    await fare('mouseMoved', ...(await merkez('#bina-model-box')));
+    for (let i = 0; i < 80; i++) { if (await js('!!document.querySelector(".hero-model-box.is-3d-ready")')) break; await bekle(150); }
+    await bekle(1000); await js('__saat()');
+    await bekleKare(0.18); await uzerine('.floor-rail-item:nth-child(1) .floor-rail-btn', 0.23); await uzerine('.floor-rail-item:nth-child(4) .floor-rail-btn', 0.33);
+    await tikla(K2, 0.4); await bekleKare(0.52); await tikla(K2, 0.54); await bekleKare(0.59);
+    await uzerine('#bina-model-box', 0.64);
     const [x, y] = imlec;
     await fare('mousePressed', x, y, { button: 'left', clickCount: 1 });
-    await gotur(x + 220, y, 0.66, { button: 'left', buttons: 1 });
-    await gotur(x - 200, y + 20, 0.88, { button: 'left', buttons: 1 });
-    await gotur(x, y, 0.96, { button: 'left', buttons: 1 });
+    await gotur(x + 220, y, 0.76, { button: 'left', buttons: 1 });
+    await gotur(x - 200, y + 20, 0.9, { button: 'left', buttons: 1 });
+    await gotur(x, y, 0.97, { button: 'left', buttons: 1 });
     await fare('mouseReleased', ...imlec, { button: 'left', clickCount: 1 });
     await bekleKare(1);
   },
@@ -157,9 +175,11 @@ const SAHNE = {
     await kaydir('#bolumler', 0.82); await tikla('.floor-filter [data-floor="all"]', 0.9); await uzerine('.floor-filter [data-floor="K1"]', 0.95); await bekleKare(1);
   },
   async ana_alt() {
-    await git(SITE); await js(`scrollTo(0,document.querySelector('#yol-bulma').offsetTop-70)`);
-    await bekleKare(0.2); await kaydir('#sonuc', 0.34); await bekleKare(0.42); await kaydir('#hekimler', 0.52); await bekleKare(0.6);
-    await kaydir('#mobil', 0.7); await bekleKare(0.76); await kaydir('#iletisim', 0.86); await bekleKare(0.9); await kaydir(await js('document.documentElement.scrollHeight-innerHeight'), 1);
+    await git(SITE); await js(`scrollTo(0,document.querySelector('#yol-bulma').offsetTop-720)`);
+    for (let i = 0; i < 40; i++) { if (await js('!!document.querySelector("#yol-bulma .route-cover")')) break; await bekle(150); }
+    await js('__saat()'); await bekleKare(0.04); await kaydir('#yol-bulma', 0.17); await bekleKare(0.42);
+    await kaydir('#sonuc', 0.5); await bekleKare(0.57); await kaydir('#hekimler', 0.63); await bekleKare(0.68);
+    await kaydir('#mobil', 0.74); await bekleKare(0.78); await kaydir('#iletisim', 0.85); await bekleKare(0.9); await kaydir(await js('document.documentElement.scrollHeight-innerHeight'), 1);
   },
   async kardiyoloji() {
     await git(SITE + 'kardiyoloji/'); await bekleKare(0.16);
@@ -206,7 +226,7 @@ const SAHNE = {
   },
   async mobil_dil() {
     await telefonGoruntusu('https://sushikiddo.github.io' + SITE + 'olmayan-sayfa', 'm404.png');
-    YARDIMCI['/_d'] = `${STIL}<style>#s,#g{position:absolute;top:66px;left:850px;width:390px;height:844px;transform:scale(.855);transform-origin:top left;border:0;border-radius:18px;background:#fff;outline:10px solid #000}h3{position:absolute;top:18px;left:850px}div{position:absolute;left:120px;top:300px;width:600px}h1{font-size:46px;margin-bottom:16px}p{font-size:22px;color:#b8b5ae}</style>
+    YARDIMCI['/_d'] = `${STIL}<style>#s,#g{position:absolute;top:66px;left:850px;width:390px;height:844px;transform:scale(.855);transform-origin:top left;border:0;border-radius:18px;background:#fff;outline:10px solid #000}h3{position:absolute;top:18px;left:850px}div{position:absolute;left:120px;top:300px;width:600px}h1{font-size:46px;margin-bottom:16px}p{font-size:22px;color:#B7CBBF}</style>
       <h3>Site · 390 px telefon</h3><div><h1 id="b"></h1><p id="a"></p></div><iframe id="s"></iframe><img id="g" src="/_g/m404.png" hidden>`;
     await git('/_d'); await js('__c.remove()');
     const D = 's.contentDocument', W = 's.contentWindow';

@@ -1,23 +1,25 @@
 /* Akıllı Klinik tasarım tokenları — tek kaynak (lib/tokens.js & stil_rehberi.jpg) */
 :root {
   /* Zemin ve kâğıt yüzeyleri */
-  --bg: #F4F1EA;
-  --paper: #FAF8F3;
-  --paper-alt: #ECE8DF;
-  --placeholder: #E7E3D9;
+  --bg: #FBF3EF;
+  --hero: #F4BFC6; /* karşılama pembesi: giriş, sayfa başlığı, telefonda üst bar */
+  --paper: #FFFAF7;
+  --paper-alt: #F5E3DE;
+  --placeholder: #F0D9D3;
 
   /* Mürekkep ve metin */
-  --ink: #1C1F1E;
-  --ink-secondary: #5B5F5C;
-  --ink-subtle: #8B8D89;
-  --ink-on-dark: #F4F1EA;
-  --ink-on-dark-muted: #B8B5AE;
+  --ink: #12372A;
+  --ink-secondary: #4B6157;
+  --ink-badge: #0A1F17; /* yalnız Z ve K3 rozet yazısı */
+  --ink-subtle: #84958C;
+  --ink-on-dark: #FBF3EF;
+  --ink-on-dark-muted: #B7CBBF;
 
   /* İnce çizgiler (gölge yok, yalnız 1 px çizgi) */
-  --line: rgba(28, 31, 30, 0.16);
-  --line-strong: rgba(28, 31, 30, 0.25);
-  --line-dark: rgba(28, 31, 30, 0.48);
-  --line-on-dark: rgba(244, 241, 234, 0.18);
+  --line: rgba(18, 55, 42, 0.16);
+  --line-strong: rgba(18, 55, 42, 0.25);
+  --line-dark: rgba(18, 55, 42, 0.48);
+  --line-on-dark: rgba(251, 243, 239, 0.18);
 
   /* Tek uyarı rengi: yalnız 112 notunda */
   --emergency: #B3261E;

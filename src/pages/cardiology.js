@@ -134,8 +134,8 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
               decoding="async"
               alt="${escapeHtml(md.routeAlt)}">
             <svg class="m-plan-dots" viewBox="0 0 800 640" aria-hidden="true">
-              <circle cx="161.5" cy="137.8" r="14" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="5.5"/>
-              <circle cx="435.7" cy="439.3" r="16" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="5.5"/>
+              <circle cx="161.5" cy="137.8" r="14" fill="#12372A" stroke="#FFFAF7" stroke-width="5.5"/>
+              <circle cx="435.7" cy="439.3" r="16" fill="#2C5D8A" stroke="#FFFAF7" stroke-width="5.5"/>
             </svg>
           </div>
         </div>
@@ -391,10 +391,10 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
                 alt="${escapeHtml(c.route.imageAlt)}">
 
               <svg class="route-leaders" viewBox="0 0 845 528" aria-hidden="true">
-                <line x1="247.2" y1="98.2" x2="247.2" y2="70" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1"/>
-                <circle cx="247.2" cy="98.2" r="4.5" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="1.5"/>
-                <line x1="436.3" y1="361.0" x2="436.3" y2="389" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1"/>
-                <circle cx="436.3" cy="361.0" r="5" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="1.5"/>
+                <line x1="247.2" y1="98.2" x2="247.2" y2="70" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1"/>
+                <circle cx="247.2" cy="98.2" r="4.5" fill="#12372A" stroke="#FFFAF7" stroke-width="1.5"/>
+                <line x1="436.3" y1="361.0" x2="436.3" y2="389" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1"/>
+                <circle cx="436.3" cy="361.0" r="5" fill="#2C5D8A" stroke="#FFFAF7" stroke-width="1.5"/>
               </svg>
 
               <span class="pin-tag pin-tag--mono pin-tag--asansor">${escapeHtml(c.route.pinElevator)}</span>

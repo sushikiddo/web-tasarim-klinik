@@ -145,7 +145,7 @@ govde.append(par(calis('Aralık 2026', renk='666666'), '<w:spacing w:before="600
 h1('1. Proje')
 p('Grafik Animasyon 1 dersinin finalinde tasarlanan **Akıllı Klinik** arayüzü, çalışan, iki dilli ve yayında bir web sitesine dönüştürüldü. Klinik, hekimler ve veriler örnektir; formlar gerçek gönderim yapmaz.')
 madde('**Sayfalar:** Ana sayfa, Kardiyoloji, İletişim (form), 404; her biri Türkçe ve İngilizce. Dil düğmesi aynı sayfanın diğer diline gider.')
-madde('**Etkileşimler:** Bölümler menüsü, düğme durumları (normal, hover, odak, pasif), kata göre tablo filtresi ve kat planı, döndürülebilir 3D bina modeli, form doğrulaması, telefonda hamburger menü.')
+madde('**Etkileşimler:** Bölümler menüsü, düğme durumları (normal, hover, odak, pasif), kata göre tablo filtresi ve kat planı, döndürülebilir 3D bina modeli, kat koduna basınca binadan öne çıkan kat, ekrana gelince asansörden odaya çizilen yol, form doğrulaması, telefonda hamburger menü.')
 madde('**Görünümler:** 390, 768 ve 1440 px; yatay kaydırma yok.')
 h2('Kod yapısı')
 veri([['Dosya / klasör', 'Görevi'],
@@ -158,6 +158,7 @@ veri([['Dosya / klasör', 'Görevi'],
 h2('Tasarımdan farklar')
 madde('Bahnschrift, Segoe UI ve Consolas yalnız Windows’ta bulunduğu için diğer cihazlarda yedekleri (Barlow, Selawik, Inconsolata) yüklenir.')
 madde('3D model sayfa hızını korumak için üzerine gelinince ya da dokununca yüklenir; o ana kadar aynı açıdan görseli durur.')
+madde('Katın öne çıkması ve yolun çizilmesi yalnız harekettir; durağan hâlleri tasarımla aynıdır. Hareket azaltma tercihinde yol çizili durur.')
 madde('404 sayfası tasarımda yoktu; stil rehberine uygun olarak eklendi.')
 madde('İngilizce sayfadaki “Mobil uygulama” görseli, tasarımdaki Türkçe ekranın kendisidir.')
 

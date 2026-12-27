@@ -107,7 +107,8 @@ function pageLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <meta name="theme-color" content="#F4F1EA">
+  <meta name="theme-color" content="#F4BFC6" media="(max-width: 767px)">
+  <meta name="theme-color" content="#FBF3EF">
   <link rel="icon" type="image/svg+xml" href="${escapeHtml(`${basePath}assets/img/favicon.svg`)}">
 ${metaLines.join('\n')}
 ${jsonLdBlock}${prefixBlock}${styleBlock}${extraHeadBlock}</head>

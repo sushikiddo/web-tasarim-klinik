@@ -79,7 +79,7 @@
 
 .floor-z {
   background-color: var(--floor-z);
-  color: var(--ink);
+  color: var(--ink-badge);
 }
 
 .floor-k1 {
@@ -94,7 +94,7 @@
 
 .floor-k3 {
   background-color: var(--floor-k3);
-  color: var(--ink);
+  color: var(--ink-badge);
 }
 
 /* =========================================================================
@@ -686,6 +686,13 @@
   z-index: 30;
 }
 
+@media (max-width: 767.98px) {
+  .site-header {
+    background-color: var(--hero);
+    --ink-secondary: var(--ink);
+  }
+}
+
 body.is-menu-open .site-header {
   z-index: 120;
 }
@@ -965,7 +972,9 @@ a.lang-switch__item:hover {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 12px;
+  margin: -12px calc(-1 * var(--gutter-x)) 0;
+  padding: 12px var(--gutter-x);
+  background-color: var(--hero);
   border-bottom: 1px solid var(--line-strong);
 }
 
@@ -1449,19 +1458,19 @@ a.lang-switch__item:hover {
 }
 
 .kroki-mono--ink {
-  fill: #1C1F1E;
+  fill: #12372A;
 }
 
 .kroki-mono--muted {
-  fill: #5B5F5C;
+  fill: #4B6157;
 }
 
 .kroki-mono--paper {
-  fill: #FAF8F3;
+  fill: #FFFAF7;
 }
 
 .kroki-mono--on-dark {
-  fill: #B8B5AE;
+  fill: #B7CBBF;
   font-weight: 400;
 }
 
@@ -1471,12 +1480,12 @@ a.lang-switch__item:hover {
 }
 
 .kroki-sans--ink {
-  fill: #1C1F1E;
+  fill: #12372A;
   font-weight: 600;
 }
 
 .kroki-sans--muted {
-  fill: #5B5F5C;
+  fill: #4B6157;
   font-weight: 400;
 }
 
@@ -1484,7 +1493,7 @@ a.lang-switch__item:hover {
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
-  fill: #FAF8F3;
+  fill: #FFFAF7;
 }
 
 /* =========================================================================

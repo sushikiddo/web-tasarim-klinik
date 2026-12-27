@@ -38,16 +38,16 @@ function renderFloorPanel({ code, panel, t, basePath }) {
         decoding="async"
         alt="${escapeHtml(panel.planAlt)}">
       <svg class="floor-panel__pins" viewBox="0 0 416 260" aria-hidden="true">
-        <circle cx="121.7" cy="48.4" r="4" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="1.5"/>
-        <circle cx="214.8" cy="177.7" r="4.5" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="1.5"/>
-        <rect x="223" y="169" width="34" height="18" rx="2" fill="#FAF8F3" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1"/>
-        <text x="240" y="182" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#1C1F1E">204</text>
-        <circle cx="197.2" cy="80.6" r="4.5" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="1.5"/>
-        <rect x="205" y="72" width="34" height="18" rx="2" fill="#FAF8F3" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1"/>
-        <text x="222" y="85" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#1C1F1E">208</text>
-        <circle cx="323.7" cy="130.5" r="4.5" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="1.5"/>
-        <rect x="332" y="122" width="34" height="18" rx="2" fill="#FAF8F3" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1"/>
-        <text x="349" y="135" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#1C1F1E">211</text>
+        <circle cx="121.7" cy="48.4" r="4" fill="#12372A" stroke="#FFFAF7" stroke-width="1.5"/>
+        <circle cx="214.8" cy="177.7" r="4.5" fill="#2C5D8A" stroke="#FFFAF7" stroke-width="1.5"/>
+        <rect x="223" y="169" width="34" height="18" rx="2" fill="#FFFAF7" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1"/>
+        <text x="240" y="182" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#12372A">204</text>
+        <circle cx="197.2" cy="80.6" r="4.5" fill="#2C5D8A" stroke="#FFFAF7" stroke-width="1.5"/>
+        <rect x="205" y="72" width="34" height="18" rx="2" fill="#FFFAF7" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1"/>
+        <text x="222" y="85" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#12372A">208</text>
+        <circle cx="323.7" cy="130.5" r="4.5" fill="#2C5D8A" stroke="#FFFAF7" stroke-width="1.5"/>
+        <rect x="332" y="122" width="34" height="18" rx="2" fill="#FFFAF7" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1"/>
+        <text x="349" y="135" text-anchor="middle" font-family="Consolas, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#12372A">211</text>
       </svg>
     </div>`
     : '';
@@ -323,8 +323,8 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
               decoding="async"
               alt="${escapeHtml(mh.ticket.planAlt)}">
             <svg class="m-plan-dots" viewBox="0 0 800 640" aria-hidden="true">
-              <circle cx="161.5" cy="137.8" r="17" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="7"/>
-              <circle cx="435.7" cy="439.3" r="19" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="7"/>
+              <circle cx="161.5" cy="137.8" r="17" fill="#12372A" stroke="#FFFAF7" stroke-width="7"/>
+              <circle cx="435.7" cy="439.3" r="19" fill="#2C5D8A" stroke="#FFFAF7" stroke-width="7"/>
             </svg>
           </div>
           <div class="m-ticket__route">
@@ -421,20 +421,20 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
 
             <svg class="hero-leaders" id="hero-leaders" viewBox="0 0 737 554" preserveAspectRatio="none" aria-hidden="true">
               <g data-leader="K3">
-                <polyline points="534,108 510,108 392.4,180.9" fill="none" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
-                <circle cx="392.4" cy="180.9" r="4" fill="#B8862A" stroke="#F4F1EA" stroke-width="1.5"/>
+                <polyline points="534,108 510,108 392.4,180.9" fill="none" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+                <circle cx="392.4" cy="180.9" r="4" fill="#B8862A" stroke="#FBF3EF" stroke-width="1.5"/>
               </g>
               <g data-leader="K2">
-                <polyline points="534,212 510,212 392.4,267.4" fill="none" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
-                <circle cx="392.4" cy="267.4" r="4" fill="#2C5D8A" stroke="#F4F1EA" stroke-width="1.5"/>
+                <polyline points="534,212 510,212 392.4,267.4" fill="none" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+                <circle cx="392.4" cy="267.4" r="4" fill="#2C5D8A" stroke="#FBF3EF" stroke-width="1.5"/>
               </g>
               <g data-leader="K1">
-                <polyline points="534,316 510,316 392.4,354.0" fill="none" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
-                <circle cx="392.4" cy="354.0" r="4" fill="#2F6B4F" stroke="#F4F1EA" stroke-width="1.5"/>
+                <polyline points="534,316 510,316 392.4,354.0" fill="none" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+                <circle cx="392.4" cy="354.0" r="4" fill="#2F6B4F" stroke="#FBF3EF" stroke-width="1.5"/>
               </g>
               <g data-leader="Z">
-                <polyline points="534,420 510,420 392.4,440.6" fill="none" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
-                <circle cx="392.4" cy="440.6" r="4" fill="#8C8A84" stroke="#F4F1EA" stroke-width="1.5"/>
+                <polyline points="534,420 510,420 392.4,440.6" fill="none" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+                <circle cx="392.4" cy="440.6" r="4" fill="#8C8A84" stroke="#FBF3EF" stroke-width="1.5"/>
               </g>
             </svg>
 
@@ -522,10 +522,10 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
                 alt="${escapeHtml(t.wayfinding.routeImageAlt)}">
 
               <svg class="route-leaders" viewBox="0 0 845 528" aria-hidden="true">
-                <line x1="247.2" y1="98.2" x2="247.2" y2="70" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1"/>
-                <circle cx="247.2" cy="98.2" r="4.5" fill="#1C1F1E" stroke="#FAF8F3" stroke-width="1.5"/>
-                <line x1="436.3" y1="361.0" x2="436.3" y2="389" stroke="rgba(28, 31, 30, 0.48)" stroke-width="1"/>
-                <circle cx="436.3" cy="361.0" r="5" fill="#2C5D8A" stroke="#FAF8F3" stroke-width="1.5"/>
+                <line x1="247.2" y1="98.2" x2="247.2" y2="70" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1"/>
+                <circle cx="247.2" cy="98.2" r="4.5" fill="#12372A" stroke="#FFFAF7" stroke-width="1.5"/>
+                <line x1="436.3" y1="361.0" x2="436.3" y2="389" stroke="rgba(18, 55, 42, 0.48)" stroke-width="1"/>
+                <circle cx="436.3" cy="361.0" r="5" fill="#2C5D8A" stroke="#FFFAF7" stroke-width="1.5"/>
               </svg>
 
               <span class="pin-tag pin-tag--mono pin-tag--asansor">${escapeHtml(t.wayfinding.pinElevator)}</span>

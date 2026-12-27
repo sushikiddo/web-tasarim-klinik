@@ -3,8 +3,8 @@
 const { escapeHtml } = require('./html');
 
 function logoMark({ size = 36, inverted = false, className = 'logo-mark' } = {}) {
-  const bg = inverted ? '#FAF8F3' : '#1C1F1E';
-  const cross = inverted ? '#1C1F1E' : '#FAF8F3';
+  const bg = inverted ? '#FFFAF7' : '#12372A';
+  const cross = inverted ? '#12372A' : '#FFFAF7';
   return `<svg class="${escapeHtml(className)}" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">
   <rect width="32" height="32" rx="2" fill="${bg}"/>
   <rect x="13.75" y="8" width="4.5" height="16" fill="${cross}"/>
