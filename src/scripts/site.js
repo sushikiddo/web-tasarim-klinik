@@ -289,6 +289,73 @@
   window.addEventListener('load', syncPngLeaders, { once: true });
   syncPngLeaders();
 
+  // Kat rehberi: basılan kat modelde öne çıkar, ikinci basışta yerine döner (hareket bina3d.js'te)
+  const heroLeaders = svg;
+  const floorButtons = Array.from(document.querySelectorAll('.floor-rail-btn'));
+  floorButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const wasPressed = btn.getAttribute('aria-pressed') === 'true';
+      floorButtons.forEach((other) => other.setAttribute('aria-pressed', 'false'));
+      if (wasPressed) {
+        delete heroLeaders.dataset.secili;
+      } else {
+        btn.setAttribute('aria-pressed', 'true');
+        heroLeaders.dataset.secili = btn.closest('[data-floor]').dataset.floor;
+      }
+      heroLeaders.dispatchEvent(new Event('kat-secildi'));
+    });
+  });
+
+  // Rota haritası görününce yol asansörden odaya doğru çizilir. Görselin kendisi değişmez:
+  // üstüne yolsuz parça konur ve maskesi yol boyunca açılır.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const routeMaps = document.querySelectorAll('.route-map[data-rota-bos]');
+  if (!reduceMotion && routeMaps.length && typeof IntersectionObserver !== 'undefined') {
+    const drawIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          drawIo.unobserve(entry.target);
+          const cover = entry.target.querySelector('.route-cover');
+          if (!cover) return;
+          cover.addEventListener('transitionend', () => cover.remove(), { once: true });
+          cover.classList.add('is-drawing');
+        });
+      },
+      { threshold: 0.6 }
+    );
+    // Parça, harita ekrana girmeden hazır olmalı; yetişmezse yol çizili kalır
+    const loadIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const map = entry.target;
+          loadIo.unobserve(map);
+          const base = map.querySelector('img');
+          const patch = new Image();
+          patch.src = map.dataset.rotaBos;
+          base.loading = 'eager';
+          Promise.all([base.decode(), patch.decode()]).then(() => {
+            if (map.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+            base.insertAdjacentHTML(
+              'afterend',
+              `<svg class="route-cover" viewBox="0 0 1600 1000" aria-hidden="true">
+                <mask id="rota-maske" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1000">
+                  <rect width="1600" height="1000" fill="#fff"/>
+                  <path d="M423 240V275L382 345L911 548L838 690" pathLength="1" fill="none" stroke="#000" stroke-width="84" stroke-linejoin="round"/>
+                </mask>
+                <image href="${map.dataset.rotaBos}" x="340" y="220" width="620" height="500" mask="url(#rota-maske)"/>
+              </svg>`
+            );
+            drawIo.observe(map);
+          }).catch(() => {});
+        });
+      },
+      { rootMargin: '900px 0px' }
+    );
+    routeMaps.forEach((map) => loadIo.observe(map));
+  }
+
   // 5. 3B bina modülünü sayfa yüklendikten sonra ve yalnız gerektiğinde yükle (file:// protokolünde PNG/WebP kalır)
   const selfScript = document.currentScript;
   const bina3dSrc = selfScript && selfScript.dataset.bina3d;
@@ -369,6 +436,10 @@
       io.observe(modelBox);
     } else {
       modelVisible = true;
+    }
+
+    if (heroLeaders) {
+      heroLeaders.addEventListener('kat-secildi', () => request3dLoad({ immediate: true }));
     }
 
     if (!pageLoaded) {

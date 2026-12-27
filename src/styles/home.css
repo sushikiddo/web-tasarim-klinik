@@ -586,10 +586,42 @@ body.is-menu-open .mobile-tab-bar {
   min-width: 0;
 }
 
-.floor-rail-item {
+.floor-rail-btn {
   display: flex;
   align-items: flex-start;
   gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.floor-rail-btn:hover .floor-rail-name,
+.floor-rail-btn[aria-pressed="true"] .floor-rail-name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Bir kat öne çıkınca ötekilerin çizgisi geri çekilir */
+.hero-leaders [data-leader] {
+  transition: opacity 0.3s;
+}
+
+.hero-leaders[data-secili="K3"] [data-leader]:not([data-leader="K3"]),
+.hero-leaders[data-secili="K2"] [data-leader]:not([data-leader="K2"]),
+.hero-leaders[data-secili="K1"] [data-leader]:not([data-leader="K1"]),
+.hero-leaders[data-secili="Z"] [data-leader]:not([data-leader="Z"]) {
+  opacity: 0.25;
+}
+
+.floor-rail-item {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }

@@ -381,7 +381,7 @@ function renderCardiologyPage({ t, basePath = '../', langSwitchHref = '' }) {
           </div>
 
           <figure class="route-figure">
-            <div class="route-map">
+            <div class="route-map" data-rota-bos="${escapeHtml(`${basePath}assets/3d/kat-2-rota-bos.webp`)}">
               <img
                 src="${escapeHtml(`${basePath}assets/3d/kat-2-rota.webp`)}"
                 width="1280"

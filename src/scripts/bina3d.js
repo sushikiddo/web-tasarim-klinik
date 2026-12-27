@@ -12,6 +12,8 @@ const HALF_X = 11.03;                     // 22/2 + 0.03 şerit taşması
 const HALF_Z = 6.53;                      // 13/2 + 0.03 şerit taşması
 const SLAB_MID_Y = 0.21;                  // 0.42 döşeme kalınlığının ortası
 const EDGE_BLEND_NDC = 0.06;
+const FLOOR_SLIDE = 7;                    // seçilen katın yana kayma payı (metre)
+const FLOOR_LIFT = 1.2;                   // kayarken yükselme; zemin kat alttan kesilmesin
 
 const FLOOR_SPECS = [
   { code: 'K3', nodeName: 'kat_K3', defaultY: 28.8 },
@@ -139,6 +141,9 @@ function initBina3D() {
         new THREE.Vector3(-HALF_X, y, HALF_Z),
         new THREE.Vector3(HALF_X, y, HALF_Z),
       ],
+      node: null,
+      offset: new THREE.Vector3(),
+      goal: new THREE.Vector3(),
       group: svg.querySelector(`[data-leader="${spec.code}"]`),
       badge: stage.querySelector(`.floor-rail-item[data-floor="${spec.code}"] .floor-badge`),
     };
@@ -223,21 +228,54 @@ function initBina3D() {
     }
   }
 
+  // Seçilen kat, ekranda etiketlere (sağa) en yakın duran bina ekseninde kayar
+  function syncSelectedFloor() {
+    const selected = svg.dataset.secili;
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const axis = Math.abs(right.x) >= Math.abs(right.z)
+      ? new THREE.Vector3(Math.sign(right.x), 0, 0)
+      : new THREE.Vector3(0, 0, Math.sign(right.z));
+    for (const item of floorAnchors) {
+      item.goal.set(0, 0, 0);
+      if (item.code === selected) item.goal.copy(axis).multiplyScalar(FLOOR_SLIDE).setY(FLOOR_LIFT);
+    }
+    lastStep = performance.now();
+    requestRender();
+  }
+
+  function stepFloors() {
+    const now = performance.now();
+    const k = reducedMotion ? 1 : 1 - Math.exp(-(now - lastStep) / 130);
+    lastStep = now;
+    for (const item of floorAnchors) {
+      if (!item.node || item.offset.equals(item.goal)) continue;
+      const before = item.offset.clone();
+      item.offset.lerp(item.goal, k);
+      if (item.offset.distanceTo(item.goal) < 0.01) item.offset.copy(item.goal);
+      const delta = item.offset.clone().sub(before);
+      item.node.position.add(delta);
+      item.corners.forEach((c) => c.add(delta));
+      dirty = true;
+    }
+  }
+
+  let lastStep = 0;
   let rafId = 0;
   let dirty = false;
   const lastCamPos = new THREE.Vector3();
 
   function renderFrame() {
     rafId = 0;
+    dirty = false;
     lastCamPos.copy(camera.position);
     controls.update();
+    stepFloors();
     camera.updateMatrixWorld();
     renderer.render(scene, camera);
     updateLeaders();
 
     const moved = lastCamPos.distanceToSquared(camera.position) > 1e-8;
     if (dirty || moved) {
-      dirty = false;
       rafId = window.requestAnimationFrame(renderFrame);
     }
   }
@@ -284,6 +322,7 @@ function initBina3D() {
       for (const item of floorAnchors) {
         const floorNode = root.getObjectByName(item.nodeName);
         if (floorNode) {
+          item.node = floorNode;
           const y = floorNode.position.y + SLAB_MID_Y;
           for (const c of item.corners) {
             c.y = y;
@@ -347,6 +386,8 @@ function initBina3D() {
       modelBox.classList.add('is-3d-ready');
 
       controls.addEventListener('change', requestRender);
+      svg.addEventListener('kat-secildi', syncSelectedFloor);
+      syncSelectedFloor();
       modelBox.addEventListener('keydown', (ev) => {
         if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
         ev.preventDefault();

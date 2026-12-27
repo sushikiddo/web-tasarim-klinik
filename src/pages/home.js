@@ -100,11 +100,13 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
       const floor = t.floors[code];
       const depts = floor.shortLines.map(escapeHtml).join('<br>');
       return `<li class="floor-rail-item" data-floor="${escapeHtml(code)}">
-                ${floorBadge(code)}
-                <div class="floor-rail-text">
-                  <span class="floor-rail-name">${escapeHtml(floor.label)}</span>
-                  <span class="floor-rail-depts">${depts}</span>
-                </div>
+                <button type="button" class="floor-rail-btn" aria-pressed="false">
+                  ${floorBadge(code)}
+                  <span class="floor-rail-text">
+                    <span class="floor-rail-name">${escapeHtml(floor.label)}</span>
+                    <span class="floor-rail-depts">${depts}</span>
+                  </span>
+                </button>
               </li>`;
     })
     .join('\n              ');
@@ -510,7 +512,7 @@ function renderHomePage({ t, basePath = '', langSwitchHref = '' }) {
           </div>
 
           <figure class="route-figure">
-            <div class="route-map">
+            <div class="route-map" data-rota-bos="${escapeHtml(`${basePath}assets/3d/kat-2-rota-bos.webp`)}">
               <img
                 src="${escapeHtml(`${basePath}assets/3d/kat-2-rota.webp`)}"
                 width="1280"

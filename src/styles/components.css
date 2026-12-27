@@ -563,6 +563,25 @@
   object-fit: contain;
 }
 
+/* Yolu örten yolsuz parça: maskesi asansörden odaya doğru açılır, bitince kaldırılır */
+.route-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.route-cover path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.route-cover.is-drawing path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.45, 0, 0.3, 1);
+}
+
 .route-leaders {
   position: absolute;
   inset: 0;
